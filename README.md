@@ -1,557 +1,201 @@
 <div align="center">
 
-<img src="profile-assets/hero/hero-banner.svg" alt="Debajit Goswami — Founder &amp; CEO" width="100%" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-banner-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/hero-banner-light.svg" />
+  <img src="assets/hero-banner-dark.svg" alt="Debajit Goswami — Founder and CEO, Singularity Horizon Technologies Pvt. Ltd." width="100%" />
+</picture>
 
-<br>
+<br /><br />
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=20&pause=1000&color=D4AF37&center=true&vCenter=true&repeat=true&width=900&height=45&lines=Building+ORION+HELIX+AI;Founder+%26+CEO+%E2%80%94+Singularity+Horizon+Technologies;AI+Systems+Engineer+%7C+Autonomous+Workflows;Systems+Over+Demos+%E2%80%94+Architecting+Sovereign+AI;Bridging+Model+Intelligence+with+Autonomous+Systems" alt="Typing Animation" />
-
-<br>
-
-<img src="https://img.shields.io/badge/DEBAJIT_GOSWAMI-Founder_%26_CEO-0B0714?style=for-the-badge&labelColor=1A1030&color=D4AF37" alt="Founder & CEO" />
-<img src="https://img.shields.io/badge/VENTURE-Singularity_Horizon_Technologies-0B0714?style=for-the-badge&labelColor=1A1030&color=7C3AED" alt="Singularity Horizon" />
-<img src="https://img.shields.io/badge/FLAGSHIP-ORION_HELIX_AI-0B0714?style=for-the-badge&labelColor=140D24&color=00E5FF" alt="ORION HELIX AI" />
-<img src="https://img.shields.io/badge/B.Tech_CSE_AI_%26_ML-LPU_Class_of_2029-0B0714?style=for-the-badge&labelColor=140D24&color=5B21B6" alt="LPU 2029" />
-
-<br><br>
-
-<a href="https://github.com/debajit-ai"><img src="https://img.shields.io/badge/Personal_GitHub-debajit--ai-140D24?style=for-the-badge&logo=github&logoColor=D4AF37" alt="GitHub" /></a>
-<a href="https://github.com/SingularityHorizon"><img src="https://img.shields.io/badge/Organization-SingularityHorizon-140D24?style=for-the-badge&logo=github&logoColor=7C3AED" alt="Singularity Horizon" /></a>
-<a href="https://www.linkedin.com/in/debajit-goswami-363a8b317/"><img src="https://img.shields.io/badge/LinkedIn-Debajit_Goswami-140D24?style=for-the-badge&logo=linkedin&logoColor=D4AF37" alt="LinkedIn" /></a>
-<a href="https://x.com/debajit_go60813"><img src="https://img.shields.io/badge/X-debajit__go60813-140D24?style=for-the-badge&logo=x&logoColor=D4AF37" alt="X" /></a>
-<a href="mailto:debajit.singularity@proton.me"><img src="https://img.shields.io/badge/Secure_Email-debajit.singularity%40proton.me-140D24?style=for-the-badge&logo=protonmail&logoColor=D4AF37" alt="Email" /></a>
-
-<br><br>
-
-<img src="https://komarev.com/ghpvc/?username=debajit-ai&label=FOUNDER+PORTFOLIO+VIEWS&color=D4AF37&labelColor=1A1030&style=for-the-badge" alt="Profile Views" />
-
-<br><br>
-
-<p><i>"The founder is the architect. The company is the venture. The software is the engineering proof."</i></p>
+<a href="https://github.com/SingularityHorizon"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dock-github-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/dock-github-light.svg" /><img src="assets/dock-github-dark.svg" alt="GitHub Organization — SingularityHorizon" width="150" /></picture></a>
+<a href="https://www.linkedin.com/in/debajit-goswami-363a8b317/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dock-linkedin-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/dock-linkedin-light.svg" /><img src="assets/dock-linkedin-dark.svg" alt="LinkedIn — Debajit Goswami" width="150" /></picture></a>
+<a href="https://x.com/debajit_go60813"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dock-x-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/dock-x-light.svg" /><img src="assets/dock-x-dark.svg" alt="X — @debajit_go60813" width="150" /></picture></a>
+<a href="mailto:debajit.singularity@proton.me"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dock-email-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/dock-email-light.svg" /><img src="assets/dock-email-dark.svg" alt="Proton Mail — debajit.singularity@proton.me" width="150" /></picture></a>
+<a href="https://debajit-goswami.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dock-site-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/dock-site-light.svg" /><img src="assets/dock-site-dark.svg" alt="Website — debajit-goswami.vercel.app" width="150" /></picture></a>
 
 </div>
 
 ---
 
-## ◈ SYSTEM TELEMETRY & FOUNDER IDENTITY
-
-```text
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│ // EXECUTIVE TELEMETRY & FOUNDER PROFILE — OPERATOR MATRIX                             │
-├────────────────────────────────────────────────────────────────────────────────────────┤
-│                                                                                        │
-│  FOUNDER        │ Debajit Goswami                                                      │
-│  EXECUTIVE ROLE │ Founder & CEO                                                        │
-│  VENTURE ENTITY │ Singularity Horizon Technologies Pvt. Ltd.                           │
-│  CORE DISCIPLINE│ AI Systems Engineer · AI/ML Developer · Distributed Systems          │
-│  ACADEMICS      │ B.Tech Computer Science & Engineering (Artificial Intelligence & ML) │
-│                 │ Lovely Professional University · Class of 2029                       │
-│  BASE STATION   │ Punjab, India [31.25°N, 75.70°E]                                     │
-│                                                                                        │
-│ ────────────────┼───────────────────────────────────────────────────────────────────── │
-│                                                                                        │
-│  FLAGSHIP BUILD │ ORION HELIX AI — Generative & Agentic Intelligence Platform          │
-│  CORE FOCUS     │ Multi-Agent Task Orchestration · Stateful AI Infrastructure          │
-│                 │ Dual-LLM Routing (Groq + Gemini) · Dynamic Replanning Architecture   │
-│                 │ Human-in-the-Loop Safe Execution · 3D Spatial Graphics (WebGL/GLSL)  │
-│                                                                                        │
-│  COMPUTE RIG    │ Acer Nitro V15 · AMD Ryzen 5 · NVIDIA GeForce RTX 3050 (AI Compute)  │
-│  ENVIRONMENT    │ Windows 11 Pro + WSL2 (Ubuntu Linux) · VS Code · Git / GitHub Actions│
-│                                                                                        │
-│  CORE AXIOM     │ SYSTEMS OVER DEMOS.                                                  │
-│                 │ Ship working software. Zero mock data. Build for compounding leverage│
-│                                                                                        │
-└────────────────────────────────────────────────────────────────────────────────────────┘
-```
-
----
-
-## ◈ THE FOUNDER-CENTRIC TECHNOLOGY ECOSYSTEM
+## FOUNDER IDENTITY
 
 <div align="center">
 
-<img src="profile-assets/ecosystem/founder-ecosystem.svg" alt="The Founder-Centric Technology Ecosystem" width="100%" />
-
-</div>
-
-<br>
-
-The engineering initiatives across this portfolio originate from a unified founder-led vision: **transitioning artificial intelligence from disposable, single-turn prompts into sovereign, stateful, autonomous systems.**
-
-The visual hierarchy is explicit:
-$$\text{DEBAJIT GOSWAMI (Founder \& CEO)} \;\longrightarrow\; \text{SINGULARITY HORIZON TECHNOLOGIES (The Venture)} \;\longrightarrow\; \text{PRODUCT FLEET}$$
-
-### ◈ Strategic Product Fleet
-
-* **🧠 ORION HELIX AI** — Flagship generative AI platform evolving toward agentic intelligence. Engineered with dual-LLM routing, real-time WebSocket token streaming, and an artifact canvas UI.
-* **⚡ CAMPVION (PROJECT 55)** — Intelligent Campus Operations platform featuring verified agentic task decomposition and a stateful human-in-the-loop approval gate.
-* **⬛ BLACK-WEB** — Personal AI operating system powered by ORION Core, featuring a three-column cyber-operator console, real backend memory endpoints, and an uncompromising zero-mock telemetry principle.
-* **🌐 SINGULARITY HORIZON 3D EXPERIENCE** — Official company digital identity engineered as a spatial, scroll-driven 3D web experience with custom WebGL GLSL shaders and lightweight Zustand state architecture.
-* **◈ NEXORA** — Exploratory research laboratory investigating distributed architectures, state synchronization, and high-concurrency software.
-
-<div align="center">
-
-<a href="https://github.com/SingularityHorizon">
-<img src="https://img.shields.io/badge/Venture_Organization-SingularityHorizon-140D24?style=for-the-badge&logo=github&logoColor=7C3AED" alt="Singularity Horizon Org" />
-</a>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/founder-card-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/founder-card-light.svg" />
+  <img src="assets/founder-card-dark.svg" alt="Founder Identity Card — Debajit Goswami, Founder and CEO of Singularity Horizon Technologies" width="100%" />
+</picture>
 
 </div>
 
 ---
 
-## 🧠 FLAGSHIP PRODUCT: ORION HELIX AI
-### *The Multiverse of Artificial Intelligence*
+## ECOSYSTEM MAP
 
 <div align="center">
 
-<img src="profile-assets/orion/orion-core-visual.svg" alt="ORION HELIX AI Intelligence Core" width="100%" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/ecosystem-map-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/ecosystem-map-light.svg" />
+  <img src="assets/ecosystem-map-dark.svg" alt="Founder-Centric Ecosystem Map connecting Debajit Goswami to ORION HELIX AI, CampVion, BLACK-WEB, Singularity Horizon 3D Experience, and NEXORA" width="100%" />
+</picture>
 
 </div>
 
-<br>
+All five product initiatives originate under **Singularity Horizon Technologies Pvt. Ltd. (`SiHo`)**, moving artificial intelligence from stateless single-turn prompts toward persistent, accountable engineering systems.
 
-**ORION HELIX AI** represents the primary technical investment under Singularity Horizon Technologies. It is engineered to eliminate the fundamental limitation of contemporary AI apps: **architectural statelessness**.
+| Initiative | Focus & Architecture | Status | Link |
+|:---|:---|:---:|:---|
+| **ORION HELIX AI** | Flagship generative AI platform evolving toward agentic intelligence — dual-LLM routing, Socket.io streaming, Artifact Canvas V4 | `FLAGSHIP` | [Showcase](https://github.com/debajit-ai/orion-helix-showcase) · [Docs](https://github.com/SingularityHorizon/orion-helix-docs) |
+| **CampVion (Project 55)** | Campus operations platform with structured goal decomposition and stateful human-in-the-loop approval gates | `PROTOTYPE` | [`debajit-ai/CampVion`](https://github.com/debajit-ai/CampVion) |
+| **BLACK-WEB** | Personal AI operating system powered by ORION Core with a three-column operator console and live backend telemetry | `IN PROGRESS` | Private (`SingularityHorizon`) |
+| **Singularity Horizon 3D Experience** | Official company digital identity built as a scroll-driven spatial 3D experience with Three.js, R3F, GLSL, Zustand, and GSAP | `IN PROGRESS` | Private (`SingularityHorizon`) |
+| **NEXORA** | Exploratory systems laboratory investigating distributed architectures and high-concurrency state synchronization | `EXPLORATORY` | Research (`SingularityHorizon`) |
 
-<br>
+---
+
+## FLAGSHIP: ORION HELIX AI
+
+**ORION HELIX AI** is a **generative AI platform evolving toward agentic intelligence** — not a fully autonomous agent system. Capabilities below are strictly separated into what is shipped today versus active engineering work and longer-term roadmap milestones.
+
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/orion-architecture-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/orion-architecture-light.svg" />
+  <img src="assets/orion-architecture-dark.svg" alt="ORION HELIX AI 4-tier architecture covering Client Surface, Dual-LLM Router, Agentic Orchestration, and Persistent Memory" width="100%" />
+</picture>
+
+</div>
 
 <details>
-<summary><b>◈ Architectural Specification — 4-Tier Systems Matrix (Click to expand)</b></summary>
+<summary><b>Capability Classification Matrix — Verified Implementation State (Expand)</b></summary>
 
-<br>
+<br />
 
-<div align="center">
-<img src="profile-assets/orion/orion-architecture.svg" alt="ORION HELIX AI System Architecture Matrix" width="100%" />
-</div>
-
-<br>
-
-The platform decouples raw model inference from systems-level execution across 4 distinct layers:
-1. **Client & Surface Layer:** Side-by-side artifact rendering canvas (`Artifact Canvas V4 Engine`), modular application launcher (`OrionHelixOS`), and low-latency bidirectional streaming (`Socket.io`).
-2. **API Gateway & Routing Layer:** Dynamic switching between low-latency inference (`Groq API`, 500+ tokens/sec) and deep multimodal analysis (`Google Gemini API`), coordinated by asynchronous FastAPI microservices and Supabase authentication.
-3. **Agentic Reasoning & Orchestration Layer:** Directed acyclic graph (DAG) goal decomposition, schema-enforced tool sandboxing, dynamic replanning, and human-in-the-loop approval gates.
-4. **Persistent Memory & Data Subsystem:** Multi-tiered memory architecture coupling short-term conversational caches with long-term vector embeddings and structured MySQL/PostgreSQL relational state.
+| Subsystem | Capability & Role | Classification | Verification & Stack |
+|:---|:---|:---:|:---|
+| **Dual-LLM Router** | Dynamic switching between low-latency inference and multimodal reasoning | `IMPLEMENTED` | Groq API + Google Gemini API dual-backend integration |
+| **Streaming Engine** | Full-duplex bidirectional token and artifact event streaming | `IMPLEMENTED` | Socket.io WebSocket transport |
+| **Chat & Auth Foundation** | Full-stack application with persistent session history and user authentication | `IMPLEMENTED` | Node.js, Express, MySQL, Supabase Auth |
+| **Artifact Canvas V4** | Side-by-side workspace canvas for real-time code and artifact rendering | `IMPLEMENTED` | React, Tailwind CSS |
+| **OrionHelixOS Hub** | Multi-workspace switcher, application launcher, and telemetry surface | `IN DEVELOPMENT` | Modular TypeScript workspace architecture |
+| **Python Services** | Asynchronous microservice layer for AI computation and structured schemas | `IN DEVELOPMENT` | Python, FastAPI, Pydantic |
+| **Agent Infrastructure** | Goal DAG decomposition, tool execution registry, and schema validation | `IN DEVELOPMENT` | Task planning engine and tool sandbox |
+| **Persistent Memory** | Cross-session semantic recall and vector embedding retrieval | `PLANNED` | Session cache paired with vector store |
+| **Unified Multimodal** | Synchronized audio, vision, and text context streaming | `PLANNED` | Unified multimodal pipeline |
+| **Autonomous Multi-Agent** | Coordinated multi-agent execution loops with self-healing recovery | `PLANNED` | Multi-agent consensus and replanning |
+| **Production API Gateway** | Public tenant-isolated gateway with containerized execution sandboxes | `LONG-TERM RESEARCH` | Distributed edge routing and isolation |
 
 </details>
 
-<br>
-
-### ◈ ORION HELIX AI — Verified Capability Classification Matrix
-
-To preserve strict technical accuracy, capabilities are classified by their verified state:
-
-| Subsystem / Layer | Capability & Architecture | Classification | Stack & Verification |
-|:---|:---|:---:|:---|
-| **Dual-LLM Router** | Dynamic routing between low-latency inference and multimodal analysis | `IMPLEMENTED` | Groq API + Google Gemini API dual-backend integration |
-| **Streaming Engine** | Full-duplex bidirectional streaming of reasoning tokens and artifacts | `IMPLEMENTED` | Socket.io WebSocket architecture & event handling |
-| **Chat Foundation** | Full-stack chat application with session history and authentication | `IMPLEMENTED` | Node.js, Express, MySQL database, Supabase Auth |
-| **Artifact Canvas V4** | Side-by-side workspace canvas for real-time code and artifact rendering | `IMPLEMENTED` | React component engine, Tailwind CSS, Composer toolbar |
-| **OrionHelixOS** | Multi-workspace switcher, application launcher, and telemetry center | `IN DEVELOPMENT` | Modular `OrionHelixOS` class architecture in TypeScript |
-| **Python Services** | High-performance asynchronous microservice for AI computation | `IN DEVELOPMENT` | FastAPI, Pydantic schemas, Python 3.11+ runtime |
-| **Agent Infrastructure** | Goal decomposition, tool registry, structured output validation | `IN DEVELOPMENT` | DAG task planning engine & schema-enforced tool execution |
-| **Persistent Memory** | Cross-session semantic recall and vector embedding storage | `PLANNED` | Multi-tiered memory combining session cache with vector store |
-| **Unified Multimodal** | Unified streaming context synchronizing audio, vision, and text | `PLANNED` | Real-time multimodal streaming pipeline |
-| **Autonomous Multi-Agent** | Coordinated multi-agent loops with automated self-healing | `PLANNED` | Decentralized agent execution loops & consensus protocol |
-| **Production API Gateway** | Public tenant-isolated gateway with compute sandboxes | `LONG-TERM RESEARCH` | Distributed edge routing and containerized isolation |
-
-<div align="center">
-
-<a href="https://github.com/debajit-ai/orion-helix-showcase">
-<img src="https://img.shields.io/badge/Public_Showcase-debajit--ai%2Forion--helix--showcase-140D24?style=for-the-badge&logo=github&logoColor=D4AF37" alt="ORION HELIX Showcase" />
-</a>
-<a href="https://github.com/SingularityHorizon/orion-helix-docs">
-<img src="https://img.shields.io/badge/Architecture_Docs-SingularityHorizon%2Forion--helix--docs-140D24?style=for-the-badge&logo=gitbook&logoColor=7C3AED" alt="ORION HELIX Docs" />
-</a>
-
-</div>
+- **Showcase:** [`debajit-ai/orion-helix-showcase`](https://github.com/debajit-ai/orion-helix-showcase)
+- **Architecture Docs:** [`SingularityHorizon/orion-helix-docs`](https://github.com/SingularityHorizon/orion-helix-docs)
 
 ---
 
-## ⚡ CAMPVION (PROJECT 55) — VERIFIED AGENTIC WORKFLOW
-### *Intelligent Campus Operations & Human-in-the-Loop Architecture*
+## CAMPVION (PROJECT 55)
 
 <div align="center">
 
-<img src="profile-assets/campvion/campvion-workflow.svg" alt="CampVion Human-in-the-Loop State Machine" width="100%" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/campvion-workflow-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/campvion-workflow-light.svg" />
+  <img src="assets/campvion-workflow-dark.svg" alt="CampVion Project 55 5-step human-in-the-loop workflow highlighting the Suspended Approval Gate" width="100%" />
+</picture>
 
 </div>
 
-<br>
+**CampVion (Project 55)** eliminates silent cascading errors in multi-step campus automation by forcing consequential actions through a deterministic **Human-in-the-Loop (HITL) approval gate**:
 
-**CampVion (Project 55)** is an Intelligent Campus Operations assistant engineered to address the critical failure mode of traditional AI chatbots: **silent cascading errors during consequential multi-step tasks**.
+1. **Request:** Captures multi-step campus requests (lab reservations, equipment bookings, administrative workflows) from the Next.js interface.
+2. **Decomposition:** Breaks goals into a validated tool-execution DAG and evaluates policy thresholds in FastAPI.
+3. **Suspended (Gold Gate):** Automatically halts execution on consequential state changes, serializing workflow context and approval tokens into SQLite.
+4. **Approval:** Resumes only after an authorized administrator inspects parameters and triggers `POST /api/approve/{workflow_id}`.
+5. **Execution & Tracing:** Restores serialized state, executes external tool invocations, and persists a complete execution trace.
 
-Instead of assuming complete autonomous execution, CampVion implements an intentional, production-grade **Human-in-the-Loop (HITL) approval architecture**:
-
-1. **Autonomous Request Parsing:** Ingests complex campus workflows (e.g., equipment reservation, laboratory scheduling, administrative leave).
-2. **Goal Decomposition & Tool Selection:** Decomposes instructions into a structured tool-execution DAG.
-3. **Consequential Action Detection:** When a tool call modifies external state or requires official authorization, the engine automatically **suspends workflow execution**.
-4. **State Serialization:** Execution context, intermediate parameters, and approval tokens are serialized into a local SQLite database.
-5. **Human Approval Gate:** The workflow halts until an authorized administrator verifies parameters and submits a `POST /api/approve/{workflow_id}` request.
-6. **Resumption & Audit Tracing:** The engine restores state, completes external API invocations, and produces a tamper-evident execution trace.
-
-- **Stack:** Next.js &bull; Python &bull; FastAPI &bull; SQLite &bull; RESTful Endpoints
-- **Status:** Verified Working Prototype
+- **Stack:** Next.js · TypeScript · Python · FastAPI · SQLite
 - **Repository:** [`debajit-ai/CampVion`](https://github.com/debajit-ai/CampVion)
 
 ---
 
-## 🚀 FEATURED ENGINEERING REPOSITORIES
-
-<table width="100%">
-<tr>
-<td width="50%" valign="top">
-
-### 🧠 ORION HELIX AI — Public Showcase
-
-<img src="https://img.shields.io/badge/Status-ACTIVE_SHOWCASE-D4AF37?style=flat-square&labelColor=1A1030" alt="Active" />
-<img src="https://img.shields.io/badge/Domain-AI_Systems_Architecture-7C3AED?style=flat-square&labelColor=1A1030" alt="Domain" />
-
-<br><br>
-
-Public-facing architecture, roadmap, and technical design showcase for the **ORION HELIX AI** platform. Documents system-level routing, component matrices, and interface design while proprietary core engines remain in active development.
-
-- **Stack:** React &bull; Node.js &bull; Express &bull; FastAPI &bull; Socket.io &bull; MySQL &bull; Supabase
-- **Key Contribution:** Specification of dual-model routing, modular artifact canvas rendering, and agent infrastructure roadmap.
-- **Repository:** [`debajit-ai/orion-helix-showcase`](https://github.com/debajit-ai/orion-helix-showcase)
-
-</td>
-<td width="50%" valign="top">
-
-### ⚡ CampVion (Project 55)
-
-<img src="https://img.shields.io/badge/Status-SHIPPED_PROTOTYPE-D4AF37?style=flat-square&labelColor=1A1030" alt="Shipped" />
-<img src="https://img.shields.io/badge/Domain-Agentic_Operations-00E5FF?style=flat-square&labelColor=1A1030" alt="Agentic" />
-
-<br><br>
-
-Intelligent Campus Operations platform engineered with a **genuine agentic architecture**. Replaces static chatbots with autonomous multi-step workflow execution, API interactions, dynamic replanning, and human approval gates.
-
-- **Stack:** Next.js &bull; Python &bull; FastAPI &bull; SQLite &bull; Execution Tracing
-- **Key Contribution:** Implemented autonomous goal decomposition, runtime tool failure recovery, and strict human-in-the-loop approval gates.
-- **Repository:** [`debajit-ai/CampVion`](https://github.com/debajit-ai/CampVion)
-
-</td>
-</tr>
-
-<tr>
-<td width="50%" valign="top">
-
-### ⬛ BLACK-WEB
-
-<img src="https://img.shields.io/badge/Status-IN_DEVELOPMENT-7C3AED?style=flat-square&labelColor=1A1030" alt="In Development" />
-<img src="https://img.shields.io/badge/Domain-Personal_AI_OS-5B21B6?style=flat-square&labelColor=1A1030" alt="AI OS" />
-
-<br><br>
-
-A personal AI operating system powered by the **ORION Core** backend. Built with a three-column cyber-operator console, real backend memory endpoints, and an uncompromising zero-mock telemetry principle.
-
-- **Stack:** React &bull; Vite &bull; Framer Motion &bull; FastAPI &bull; PostgreSQL &bull; ORION Core
-- **Key Contribution:** Engineered real backend memory endpoints, responsive telemetry chips, and modular CommandConsole UI.
-- **Repository:** Private &bull; In active development under Singularity Horizon
-
-</td>
-<td width="50%" valign="top">
-
-### 🌐 Singularity Horizon — 3D Experience
-
-<img src="https://img.shields.io/badge/Status-IN_DEVELOPMENT-7C3AED?style=flat-square&labelColor=1A1030" alt="In Development" />
-<img src="https://img.shields.io/badge/Domain-Spatial_3D_Identity-5B21B6?style=flat-square&labelColor=1A1030" alt="Spatial" />
-
-<br><br>
-
-The official digital identity for Singularity Horizon Technologies — engineered as a cinematic, spatially navigable 3D digital experience. Features scroll-driven chapters, manager pattern state store, and GPU shader effects.
-
-- **Stack:** React &bull; Vite &bull; TypeScript &bull; Three.js &bull; R3F &bull; GSAP &bull; Tailwind &bull; Zustand &bull; GLSL
-- **Key Contribution:** Custom GLSL WebGL shader pipeline and lightweight Zustand state synchronization for seamless 3D rendering.
-- **Repository:** Private &bull; In active development
-
-</td>
-</tr>
-
-<tr>
-<td width="50%" valign="top">
-
-### 🌌 Hacking Portfolio
-
-<img src="https://img.shields.io/badge/Status-SHIPPED-D4AF37?style=flat-square&labelColor=1A1030" alt="Shipped" />
-<img src="https://img.shields.io/badge/Live-Demo_Available-7C3AED?style=flat-square&labelColor=1A1030" alt="Live Demo" />
-
-<br><br>
-
-Cinematic 3D developer portfolio featuring real-time WebGL physics simulations, black hole accretion disk shaders, particle fields, and hardware-accelerated post-processing.
-
-- **Stack:** Next.js &bull; React &bull; TypeScript &bull; Three.js &bull; R3F &bull; Framer Motion &bull; GSAP &bull; Lenis
-- **Key Contribution:** Procedural accretion disk shader algorithms, smooth physics scrolling, and interactive 3D scene optimization.
-- **Repository:** [`debajit-ai/hacking-portfolio`](https://github.com/debajit-ai/hacking-portfolio) &bull; **Live:** [hacking-portfolio.vercel.app](https://hacking-portfolio.vercel.app)
-
-</td>
-<td width="50%" valign="top">
-
-### 🔋 SmartParkEV
-
-<img src="https://img.shields.io/badge/Status-SHIPPED-D4AF37?style=flat-square&labelColor=1A1030" alt="Shipped" />
-<img src="https://img.shields.io/badge/Build-24_Hour_Hackathon-9F1239?style=flat-square&labelColor=1A1030" alt="24hr Hackathon" />
-
-<br><br>
-
-Smart EV parking and charging management platform designed and shipped end-to-end in 24 hours during an intensive hackathon. Demonstrates rapid product delivery under extreme constraints.
-
-- **Stack:** HTML5 &bull; CSS3 &bull; JavaScript &bull; REST API Integration
-- **Key Contribution:** Real-time parking slot visualizer, EV charging telemetry dashboard, and station reservation mechanics.
-- **Repository:** [`debajit-ai/SmartParkE.V`](https://github.com/debajit-ai/SmartParkE.V)
-
-</td>
-</tr>
-</table>
-
----
-
-## 📅 FOUNDER DEVELOPMENT TIMELINE
-
-```text
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│ // CHRONOLOGICAL ENGINEERING MILESTONES & PLATFORM EVOLUTION                           │
-├────────────────────────────────────────────────────────────────────────────────────────┤
-│                                                                                        │
-│  2025  FOUNDATIONAL SYSTEMS & RESEARCH                                                 │
-│        • Rigorous algorithmic fundamentals & systems programming (Python, C/C++, Java) │
-│        • Theoretical & applied machine learning foundations (PyTorch, TensorFlow)     │
-│        • Shipped SmartParkEV in a 24-hour hackathon sprint (Real-time telemetry)       │
-│        • Attained Google Foundations of AI & ML Certification                          │
-│                                                                                        │
-│  2026  VENTURE INCEPTION & SOVEREIGN PLATFORM BUILDS                                   │
-│        • Founded Singularity Horizon Technologies Pvt. Ltd.                            │
-│        • Architected ORION HELIX AI flagship platform & public showcase repo           │
-│        • Shipped ORION HELIX Chat Application (Node.js, Express, Socket.io, MySQL)     │
-│        • Engineered CampVion (Project 55) human-in-the-loop agentic workflow prototype │
-│        • Developed BLACK-WEB personal AI OS with cyber-operator telemetry interface   │
-│        • Engineered Singularity Horizon 3D cinematic digital identity with GLSL shaders│
-│        • Matriculated B.Tech CSE (AI & ML) at Lovely Professional University ('29)     │
-│                                                                                        │
-│  2027+ HORIZON SCALE & AUTONOMOUS ORCHESTRATION                                        │
-│        • ORION HELIX multi-session persistent vector memory engine                     │
-│        • Synchronous multimodal streaming intelligence (Audio + Vision + Text)         │
-│        • Decentralized autonomous agent orchestration loops & consensus models         │
-│                                                                                        │
-└────────────────────────────────────────────────────────────────────────────────────────┘
-```
-
----
-
-## 🛠 TECHNICAL CAPABILITY MATRIX
+## ENGINEERING COMMAND CENTER
 
 <div align="center">
 
-### ◈ CORE PROGRAMMING LANGUAGES
-<img src="https://skillicons.dev/icons?i=python,ts,js,c,cpp,java,html,css" alt="Languages" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stats-overview-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/stats-overview-light.svg" />
+  <img src="assets/stats-overview-dark.svg" alt="Engineering Command Center live GitHub metrics, streak status, and owned repository top languages" width="100%" />
+</picture>
 
-<br>
+<br /><br />
 
-`Python (AI/ML & Distributed Backends)` &bull; `TypeScript (Full-Stack & Systems)` &bull; `JavaScript (Universal Runtime)` &bull; `C / C++ (Low-Level Systems & DSA)` &bull; `Java (Object-Oriented Design)`
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stats-heatmap-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/stats-heatmap-light.svg" />
+  <img src="assets/stats-heatmap-dark.svg" alt="53-week GitHub contribution calendar heatmap and royal snake trajectory" width="100%" />
+</picture>
 
-<br><br>
+</div>
 
-### ◈ AI, AGENTIC SYSTEMS & DISTRIBUTED INFRASTRUCTURE
-<img src="https://skillicons.dev/icons?i=pytorch,tensorflow,fastapi,nodejs,express,postgres,mysql,sqlite,supabase" alt="AI & Backend" />
+*All telemetry and language ratios above are generated directly from live GitHub API data via [`.github/workflows/update-profile.yml`](.github/workflows/update-profile.yml) and [`scripts/generate_stats.mjs`](scripts/generate_stats.mjs) — zero mock numbers.*
 
-<br>
+---
 
-| Engineering Domain | Specialized Capabilities & Subsystems |
+## TECH STACK
+
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/tech-stack-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/tech-stack-light.svg" />
+  <img src="assets/tech-stack-dark.svg" alt="Grouped monochrome gold and ivory technical stack covering AI/ML, Backend, Frontend/3D, and Infrastructure" width="100%" />
+</picture>
+
+</div>
+
+<details>
+<summary><b>Grouped Technology Inventory (Text Index)</b></summary>
+
+<br />
+
+| Domain | Core Technologies |
 |:---|:---|
-| **AI & Machine Learning** | Python &bull; PyTorch &bull; TensorFlow &bull; Hugging Face Transformers &bull; Neural Network Architectures &bull; Model Evaluation |
-| **Generative AI & LLMs** | Multi-Model Routing (Groq API, Google Gemini API) &bull; Prompt Engineering &bull; Structured Outputs &bull; Context Window Optimization |
-| **Agentic Workflows** | Autonomous Goal Decomposition &bull; Dynamic Replanning &bull; Tool Orchestration &bull; Execution Tracing &bull; Human-in-the-Loop Gates |
-| **Backend & Distributed Systems**| Node.js &bull; Express.js &bull; FastAPI &bull; RESTful API Design &bull; Socket.io (WebSockets) &bull; Supabase BaaS &bull; Microservices |
-| **Databases & Data Modeling** | PostgreSQL &bull; MySQL &bull; SQLite &bull; Relational Data Architecture &bull; Vector Embeddings &bull; Semantic Search Indices |
+| **AI / ML** | Python · Groq · Gemini |
+| **Backend & Data** | FastAPI · Node.js · Express · Socket.io · MySQL · SQLite · Supabase |
+| **Frontend & 3D** | TypeScript · React · Next.js · Vite · Three.js / R3F · GLSL · Zustand · GSAP · Framer Motion |
+| **Infra & Tools** | Docker · Git · GitHub Actions · WSL2 |
 
-<br><br>
-
-### ◈ FRONTEND, 3D GRAPHICS & DEVOPS INFRASTRUCTURE
-<img src="https://skillicons.dev/icons?i=react,nextjs,tailwind,threejs,vite,git,github,githubactions,vercel" alt="Frontend & DevOps" />
-
-<br>
-
-| Engineering Domain | Specialized Capabilities & Subsystems |
-|:---|:---|
-| **Frontend Engineering** | React &bull; Next.js &bull; Tailwind CSS &bull; Framer Motion &bull; GSAP &bull; Lenis &bull; Zustand Lightweight State Store |
-| **3D Web & Computer Graphics** | Three.js &bull; React Three Fiber (R3F) &bull; WebGL &bull; Custom GLSL Shaders &bull; Post-Processing Rendering Pipelines |
-| **DevOps & Infrastructure** | Git &bull; GitHub &bull; GitHub Actions CI/CD Automation &bull; Vercel Cloud Deployment &bull; WSL2 / Ubuntu Linux &bull; VS Code |
-
-</div>
+</details>
 
 ---
 
-## 📊 ENGINEERING COMMAND CENTER
+## FEATURED REPOSITORIES
 
+<!-- FEATURED_REPOS:START -->
 <div align="center">
 
-<img src="profile-assets/engineering/command-center-header.svg" alt="Engineering Command Center" width="100%" />
-
-<br>
-
-<table width="100%">
-<tr>
-<td width="50%" align="center" valign="middle">
-<b>COMMIT STREAK &amp; RESILIENCE</b><br><br>
-<img src="https://github-readme-streak-stats-eight.vercel.app?user=debajit-ai&hide_border=true&background=0B0714&ring=D4AF37&fire=D4AF37&currStreakNum=FFFFFF&sideNums=FFFFFF&currStreakLabel=D4AF37&sideLabels=7C3AED&dates=9CA3AF" alt="Streak Stats" width="100%" />
-</td>
-<td width="50%" align="center" valign="middle">
-<b>OVERALL REPOSITORY METRICS</b><br><br>
-<img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=debajit-ai&theme=dracula" alt="Profile Summary Stats" width="100%" />
-</td>
-</tr>
-<tr>
-<td width="50%" align="center" valign="middle">
-<b>LANGUAGE DISTRIBUTION (REPOSITORIES)</b><br><br>
-<img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=debajit-ai&theme=dracula" alt="Language by Repos" width="100%" />
-</td>
-<td width="50%" align="center" valign="middle">
-<b>COMMIT FREQUENCY BY LANGUAGE</b><br><br>
-<img src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=debajit-ai&theme=dracula" alt="Language by Commits" width="100%" />
-</td>
-</tr>
-</table>
-
-<br>
-
-### ◈ 3D CONTRIBUTION TIMELINE VISUALIZATION
-*Automated daily generation via GitHub Actions CI/CD workflow*
-
-<img width="100%" src="https://raw.githubusercontent.com/debajit-ai/debajit-ai/main/profile-3d-contrib/profile-night-rainbow.svg" alt="3D Contribution Graph" />
-
-<br><br>
-
-<img src="https://img.shields.io/badge/Achievement-Pull_Shark-140D24?style=flat-square&labelColor=0B0714&color=D4AF37" alt="Pull Shark" />
-<img src="https://img.shields.io/badge/Achievement-Pair_Extraordinaire-140D24?style=flat-square&labelColor=0B0714&color=7C3AED" alt="Pair Extraordinaire" />
-<img src="https://img.shields.io/badge/Workflow-3D_Contrib_Cron_Active-140D24?style=flat-square&labelColor=0B0714&color=5B21B6" alt="Cron Active" />
+<a href="https://github.com/debajit-ai/debajit-ai"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/repo-card-1-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/repo-card-1-light.svg" /><img src="assets/repo-card-1-dark.svg" alt="debajit-ai — AI Systems Engineer • Founder of SINGULARITY HORIZON (3 stars)" width="388" /></picture></a>
+<a href="https://github.com/debajit-ai/orion-helix-showcase"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/repo-card-2-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/repo-card-2-light.svg" /><img src="assets/repo-card-2-dark.svg" alt="orion-helix-showcase — Public architecture, roadmap, and showcase for ORION HELIX AI. (3 stars)" width="388" /></picture></a>
+<a href="https://github.com/debajit-ai/SmartParkE.V"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/repo-card-3-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/repo-card-3-light.svg" /><img src="assets/repo-card-3-dark.svg" alt="SmartParkE.V — Smart EV parking & charging management platform built during a 24-hour hackathon featuring real-time parking visualization, charging dashboards, booking systems, and futuristic UI/UX. (3 stars)" width="388" /></picture></a>
+<a href="https://github.com/debajit-ai/goswamidebajitsbm-stack.github.io"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/repo-card-4-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/repo-card-4-light.svg" /><img src="assets/repo-card-4-dark.svg" alt="goswamidebajitsbm-stack.github.io — GitHub repository (2 stars)" width="388" /></picture></a>
+<a href="https://github.com/debajit-ai/debajit-goswami-portfolio"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/repo-card-5-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/repo-card-5-light.svg" /><img src="assets/repo-card-5-dark.svg" alt="debajit-goswami-portfolio — A cinematic AAA cyberpunk portfolio built with Next.js, React Three Fiber, Three.js and modern web technologies. (2 stars)" width="388" /></picture></a>
+<a href="https://github.com/debajit-ai/CampVion"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/repo-card-6-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/repo-card-6-light.svg" /><img src="assets/repo-card-6-dark.svg" alt="CampVion — An agentic AI assistant for multi-step campus service workflows, featuring tool orchestration, failure recovery, human approval, and execution tracing. (2 stars)" width="388" /></picture></a>
 
 </div>
-
----
-
-## ⚡ ACTIVE ENGINEERING RADAR
-
-```text
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│ // ACTIVE ENGINEERING FOCUS & LIVE DEVELOPMENT TELEMETRY                               │
-├────────────────────────────────────────────────────────────────────────────────────────┤
-│                                                                                        │
-│  [● ACTIVE BUILD]      ORION HELIX AI — Agent Infrastructure & Task Routing Layer      │
-│                        FastAPI microservices, tool execution sandbox, and Gemini API.  │
-│                                                                                        │
-│  [● ACTIVE BUILD]      Singularity Horizon — Cinematic 3D Spatial Digital Identity     │
-│                        Scroll-driven WebGL scene chapters, custom GLSL lighting shaders│
-│                                                                                        │
-│  [◐ IN PROGRESS]       BLACK-WEB — Personal AI OS (ORION Core)                         │
-│                        Operator dashboard styling and live PostgreSQL telemetry feeds. │
-│                                                                                        │
-│  [◐ IN PROGRESS]       NEXORA — Systems Architecture Experiment                        │
-│                        Distributed compute & state synchronization research.           │
-│                                                                                        │
-│  [○ UPCOMING R&D]      ORION HELIX — Persistent Long-Term Memory Subsystem             │
-│                        Multi-session vector embedding recall and context caching.      │
-│                                                                                        │
-│  [○ UPCOMING R&D]      Unified Multimodal Processing Pipeline                          │
-│                        Synchronous audio and visual streaming integration.             │
-│                                                                                        │
-└────────────────────────────────────────────────────────────────────────────────────────┘
-```
-
----
-
-## 🧭 FOUNDER STORY & ENGINEERING PHILOSOPHY
-
-<div align="center">
-
-<img src="https://img.shields.io/badge/CORE_AXIOM-SYSTEMS_OVER_DEMOS-0B0714?style=for-the-badge&labelColor=1A1030&color=D4AF37" alt="Systems over Demos" />
-
-</div>
-
-<br>
-
-> **"A model call wrapped in a chat interface is a demo. A resilient, stateful, self-recovering workflow is a system."**
-
-As a founder and AI systems engineer, my commitment is to build technology that compounds over time. The era of building superficial model wrappers has passed; the real engineering challenge is building the **systems architecture** that enables artificial intelligence to become genuinely sovereign, reliable, and collaborative:
-
-1. **Systems Over Demos:** Flashy demonstrations fade when subjected to real-world edge cases. We prioritize robust architecture, error boundaries, and state consistency.
-2. **Strict Telemetry & Zero Mock Data:** Honesty is our foundational engineering discipline. What is shipped is labeled shipped. What is in development is labeled in development. Never fake metrics, uptime, or capabilities.
-3. **Fault Tolerance & Dynamic Replanning:** Real-world network calls fail, APIs change, and models hallucinate. Resilient systems integrate deterministic human-in-the-loop approval gates, fallback inference routes, and execution audit trails.
-4. **State & Memory as Primitives:** Real collaboration requires memory across sessions. A software partner that forgets context upon disconnect is merely a calculator; true intelligence requires persistent recall.
-5. **Continuous Execution & Compounding Leverage:** Great systems are engineered through daily disciplined commits, automated CI/CD pipelines, and relentless shipping in public.
-
----
-
-## 🎓 ACADEMIC BACKGROUND & CERTIFICATIONS
-
-<table width="100%">
-<tr>
-<td width="50%" valign="top">
-
-### 🎓 Academic Degree
-**Bachelor of Technology (B.Tech)**  
-*Computer Science & Engineering — Artificial Intelligence & Machine Learning*  
-**Lovely Professional University**, Punjab, India  
-**Duration:** 2025 – 2029 (Expected)
-
-Core focus areas include: Advanced Data Structures & Algorithms, Deep Learning Architectures, Distributed Systems, Operating Systems, Database Management Systems, and Natural Language Processing.
-
-</td>
-<td width="50%" valign="top">
-
-### 🎖 Verified Certifications
-| Credential | Domain & Scope |
-|:---|:---|
-| **Google Foundations of AI & ML** | Machine learning concepts & Google AI infrastructure |
-| **Data Science Specialist** | Statistical modeling, data pipelines & visualization |
-| **Cyber Security Fundamentals** | Network protocols, threat modeling & security basics |
-
-</td>
-</tr>
-</table>
-
----
-
-## 🌐 VERIFIED COORDINATES & CONNECT
-
-<div align="center">
-
-Open to strategic collaborations, deep engineering discussions on agentic architectures, and enterprise conversations regarding Singularity Horizon Technologies.
-
-<br>
-
-<a href="https://github.com/debajit-ai">
-<img src="https://img.shields.io/badge/Personal_GitHub-debajit--ai-140D24?style=for-the-badge&logo=github&logoColor=D4AF37" alt="Personal GitHub" />
-</a>
-<a href="https://github.com/SingularityHorizon">
-<img src="https://img.shields.io/badge/Company_GitHub-SingularityHorizon-140D24?style=for-the-badge&logo=github&logoColor=7C3AED" alt="Company GitHub" />
-</a>
-<a href="https://www.linkedin.com/in/debajit-goswami-363a8b317/">
-<img src="https://img.shields.io/badge/LinkedIn-Debajit_Goswami-140D24?style=for-the-badge&logo=linkedin&logoColor=D4AF37" alt="LinkedIn" />
-</a>
-<a href="https://x.com/debajit_go60813">
-<img src="https://img.shields.io/badge/X-debajit__go60813-140D24?style=for-the-badge&logo=x&logoColor=D4AF37" alt="X" />
-</a>
-<a href="mailto:debajit.singularity@proton.me">
-<img src="https://img.shields.io/badge/Email-debajit.singularity%40proton.me-140D24?style=for-the-badge&logo=protonmail&logoColor=D4AF37" alt="Email" />
-</a>
-
-</div>
-
-<br>
+<!-- FEATURED_REPOS:END -->
 
 ---
 
 <div align="center">
 
-<img src="profile-assets/footer/footer-banner.svg" alt="Systems Over Demos — Singularity Horizon Technologies" width="100%" />
-
-<br>
-
-```text
-DEBAJIT GOSWAMI
-Founder & CEO — Singularity Horizon Technologies Pvt. Ltd.
-Engineering the Sovereign Systems Layer of Tomorrow.
-```
-
-<img src="https://img.shields.io/badge/Singularity_Horizon_Technologies_Pvt._Ltd.-2026-0B0714?style=flat-square&labelColor=1A1030&color=9CA3AF" alt="Copyright" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/footer-banner-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/footer-banner-light.svg" />
+  <img src="assets/footer-banner-dark.svg" alt="The founder is the architect. The company is the venture. The software is the engineering proof. — Systems Over Demos." width="100%" />
+</picture>
 
 </div>
