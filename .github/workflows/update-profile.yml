@@ -1,0 +1,46 @@
+name: Update Profile Command Center
+
+on:
+  schedule:
+    # Daily at 18:00 UTC (23:30 IST)
+    - cron: "0 18 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-profile-telemetry
+  cancel-in-progress: true
+
+jobs:
+  update-stats:
+    name: Generate Royal Command Deck SVGs
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Generate telemetry and featured repo SVGs
+        env:
+          GH_STATS_TOKEN: ${{ secrets.GH_STATS_TOKEN || github.token }}
+          GITHUB_USERNAME: debajit-ai
+        run: node scripts/generate_stats.mjs
+
+      - name: Commit and push updated assets if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/ README.md
+          if git diff --cached --quiet; then
+            echo "No telemetry changes detected; skipping commit."
+            exit 0
+          fi
+          git commit -m "chore(profile): refresh live GitHub telemetry SVGs"
+          git push
