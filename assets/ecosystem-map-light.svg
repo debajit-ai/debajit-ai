@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 548" width="100%" role="img" aria-label="Founder-Centric Ecosystem Map orbiting Debajit Goswami">
+  
+  <defs>
+    <linearGradient id="eco-light-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FAF7F2"/>
+      <stop offset="50%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#FAF7F2"/>
+    </linearGradient>
+    <radialGradient id="eco-light-glow" cx="50%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#6D28D9" stop-opacity="0.14"/>
+      <stop offset="55%" stop-color="#4B1FA8" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#FAF7F2" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="eco-light-royal" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4B1FA8"/>
+      <stop offset="100%" stop-color="#6D28D9"/>
+    </linearGradient>
+    <linearGradient id="eco-light-gold-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#B88E1E"/>
+      <stop offset="55%" stop-color="#7D5B07"/>
+      <stop offset="100%" stop-color="#684A05"/>
+    </linearGradient>
+    <linearGradient id="eco-light-beam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6D28D9" stop-opacity="0"/>
+      <stop offset="25%" stop-color="#6D28D9" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#B88E1E" stop-opacity="1"/>
+      <stop offset="75%" stop-color="#6D28D9" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#6D28D9" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="eco-light-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#DDD3EE" stroke-width="0.75" stroke-opacity="0.55"/>
+    </pattern>
+    <filter id="eco-light-softglow" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+  </defs>
+
+  <rect width="1200" height="548" rx="12" fill="url(#eco-light-bg)"/>
+  <rect width="1200" height="548" rx="12" fill="url(#eco-light-grid)"/>
+  <rect width="1200" height="548" rx="12" fill="url(#eco-light-glow)"/>
+
+  <!-- Double hairline chassis -->
+  <rect x="16" y="16" width="1168" height="516" rx="10" fill="none" stroke="#D7C9EE" stroke-width="1.2"/>
+  <rect x="20" y="20" width="1160" height="508" rx="7" fill="none" stroke="#6D28D9" stroke-width="0.6" stroke-opacity="0.35"/>
+
+  <!-- Imperial Gold Corner Brackets -->
+  <path d="M 12 36 L 12 12 L 36 12" fill="none" stroke="#7D5B07" stroke-width="2" stroke-linecap="square"/>
+  <circle cx="12" cy="12" r="2.5" fill="#B88E1E"/>
+
+  <path d="M 1164 12 L 1188 12 L 1188 36" fill="none" stroke="#7D5B07" stroke-width="2" stroke-linecap="square"/>
+  <circle cx="1188" cy="12" r="2.5" fill="#B88E1E"/>
+
+  <path d="M 12 512 L 12 536 L 36 536" fill="none" stroke="#7D5B07" stroke-width="2" stroke-linecap="square"/>
+  <circle cx="12" cy="536" r="2.5" fill="#B88E1E"/>
+
+  <path d="M 1164 536 L 1188 536 L 1188 512" fill="none" stroke="#7D5B07" stroke-width="2" stroke-linecap="square"/>
+  <circle cx="1188" cy="536" r="2.5" fill="#B88E1E"/>
+
+  
+  <g transform="translate(48, 48)">
+    <polygon points="8,2 16,10 8,18 0,10" fill="#7D5B07" />
+    <polygon points="8,5 13,10 8,15 3,10" fill="#B88E1E" />
+    <text x="28" y="16" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="800" letter-spacing="2.5" fill="#140E1F">ECOSYSTEM TOPOLOGY // VENTURE GRAPH</text>
+    <text x="28" y="38" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" letter-spacing="1.2" fill="#5B5273">FOUNDER-LED PRODUCT FLEET · SINGULARITY HORIZON TECHNOLOGIES</text>
+  </g>
+  <g transform="translate(954, 48)">
+    <rect width="198" height="32" rx="6" fill="#EFE9FC" stroke="#7C3AED" stroke-width="1"/>
+    <circle cx="15" cy="16" r="4" fill="#7D5B07">
+      <animate attributeName="opacity" values="0.45;1;0.45" dur="2.8s" repeatCount="indefinite"/>
+    </circle>
+    <text x="109" y="20" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" letter-spacing="1.2" fill="#4B1FA8">5 ACTIVE INITIATIVES</text>
+  </g>
+  <line x1="48" y1="100" x2="1152" y2="100" stroke="#D7C9EE" stroke-width="1"/>
+
+
+  <!-- Orbital Rings -->
+  <ellipse cx="600" cy="288" rx="410" ry="145" fill="none" stroke="#D7C9EE" stroke-width="1.2" stroke-dasharray="6 6"/>
+  <ellipse cx="600" cy="288" rx="235" ry="86" fill="none" stroke="#6D28D9" stroke-width="0.9" stroke-opacity="0.35"/>
+
+  <!-- Animated Conduits -->
+  
+  <path d="M 534 252 C 470 210, 420 185, 388 182" fill="none" stroke="#B88E1E" stroke-width="1.5" stroke-opacity="0.28"/>
+  <path d="M 534 252 C 470 210, 420 185, 388 182" fill="none" stroke="#B88E1E" stroke-width="2" stroke-dasharray="10 14" stroke-linecap="round">
+    <animate attributeName="stroke-dashoffset" from="48" to="0" dur="3.2s" repeatCount="indefinite"/>
+  </path>
+  <path d="M 666 252 C 730 210, 780 185, 812 182" fill="none" stroke="#7D5B07" stroke-width="1.5" stroke-opacity="0.28"/>
+  <path d="M 666 252 C 730 210, 780 185, 812 182" fill="none" stroke="#7D5B07" stroke-width="2" stroke-dasharray="10 14" stroke-linecap="round">
+    <animate attributeName="stroke-dashoffset" from="48" to="0" dur="3.6s" repeatCount="indefinite"/>
+  </path>
+  <path d="M 534 318 C 470 358, 420 385, 388 398" fill="none" stroke="#6D28D9" stroke-width="1.5" stroke-opacity="0.28"/>
+  <path d="M 534 318 C 470 358, 420 385, 388 398" fill="none" stroke="#6D28D9" stroke-width="2" stroke-dasharray="10 14" stroke-linecap="round">
+    <animate attributeName="stroke-dashoffset" from="48" to="0" dur="4.0s" repeatCount="indefinite"/>
+  </path>
+  <path d="M 666 318 C 730 358, 780 385, 812 398" fill="none" stroke="#6D28D9" stroke-width="1.5" stroke-opacity="0.28"/>
+  <path d="M 666 318 C 730 358, 780 385, 812 398" fill="none" stroke="#6D28D9" stroke-width="2" stroke-dasharray="10 14" stroke-linecap="round">
+    <animate attributeName="stroke-dashoffset" from="48" to="0" dur="4.4s" repeatCount="indefinite"/>
+  </path>
+  <path d="M 600 356 L 600 426" fill="none" stroke="#5B5273" stroke-width="1.5" stroke-opacity="0.28"/>
+  <path d="M 600 356 L 600 426" fill="none" stroke="#5B5273" stroke-width="2" stroke-dasharray="10 14" stroke-linecap="round">
+    <animate attributeName="stroke-dashoffset" from="48" to="0" dur="4.8s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- Central Node: Debajit Goswami -->
+  <g transform="translate(600, 284)">
+    <circle cx="0" cy="0" r="88" fill="#6D28D9" fill-opacity="0.08"/>
+    <circle cx="0" cy="0" r="76" fill="#FFFFFF" stroke="#7D5B07" stroke-width="2.2"/>
+    <circle cx="0" cy="0" r="67" fill="#F6F1FC" stroke="#6D28D9" stroke-width="1.2">
+      <animate attributeName="r" values="66;70;66" dur="3.4s" repeatCount="indefinite"/>
+    </circle>
+    <polygon points="0,-54 -7,-42 7,-42" fill="#B88E1E"/>
+    <text x="0" y="-16" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="900" letter-spacing="1.2" fill="#140E1F">DEBAJIT</text>
+    <text x="0" y="3" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="900" letter-spacing="1.2" fill="#140E1F">GOSWAMI</text>
+    <line x1="-46" y1="13" x2="46" y2="13" stroke="#7D5B07" stroke-width="0.9" stroke-opacity="0.7"/>
+    <text x="0" y="31" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#7D5B07">FOUNDER &amp; CEO</text>
+    <text x="0" y="48" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#5B5273">SiHo HUB</text>
+  </g>
+
+  <!-- 4 Corner Nodes -->
+  
+  <g transform="translate(48, 124)">
+    <rect width="344" height="112" rx="8" fill="#F6F1FC" stroke="#7D5B07" stroke-width="1.3"/>
+    <rect x="0" y="0" width="4" height="112" rx="2" fill="#7D5B07"/>
+    <text x="18" y="28" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="800" fill="#140E1F">ORION HELIX AI</text>
+    
+  <g transform="translate(226, 12)">
+    <rect width="106" height="24" rx="4" fill="#FBF3DC" stroke="#B88E1E" stroke-width="1"/>
+    <text x="53" y="16" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" letter-spacing="0.8" fill="#755509">FLAGSHIP</text>
+  </g>
+
+    <text x="18" y="54" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#3A2F52">Generative AI platform evolving</text>
+    <text x="18" y="72" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#3A2F52">toward agentic intelligence</text>
+    <text x="18" y="96" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#5B5273">Groq · Gemini · Socket.io · FastAPI</text>
+  </g>
+  <g transform="translate(808, 124)">
+    <rect width="344" height="112" rx="8" fill="#F6F1FC" stroke="#7D5B07" stroke-width="1.3"/>
+    <rect x="0" y="0" width="4" height="112" rx="2" fill="#7D5B07"/>
+    <text x="18" y="28" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="800" fill="#140E1F">CAMPVION (P55)</text>
+    
+  <g transform="translate(226, 12)">
+    <rect width="106" height="24" rx="4" fill="#FBF3DC" stroke="#B88E1E" stroke-width="1"/>
+    <text x="53" y="16" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" letter-spacing="0.8" fill="#755509">PROTOTYPE</text>
+  </g>
+
+    <text x="18" y="54" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#3A2F52">Campus workflow orchestration with</text>
+    <text x="18" y="72" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#3A2F52">human-in-the-loop approval gate</text>
+    <text x="18" y="96" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#5B5273">Next.js · Python · FastAPI · SQLite</text>
+  </g>
+  <g transform="translate(48, 356)">
+    <rect width="344" height="112" rx="8" fill="#F6F1FC" stroke="#7C3AED" stroke-width="1.3"/>
+    <rect x="0" y="0" width="4" height="112" rx="2" fill="#6D28D9"/>
+    <text x="18" y="28" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="800" fill="#140E1F">BLACK-WEB</text>
+    
+  <g transform="translate(226, 12)">
+    <rect width="106" height="24" rx="4" fill="#EFE9FC" stroke="#7C3AED" stroke-width="1"/>
+    <text x="53" y="16" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" letter-spacing="0.8" fill="#4B1FA8">IN PROGRESS</text>
+  </g>
+
+    <text x="18" y="54" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#3A2F52">Personal AI OS powered by ORION</text>
+    <text x="18" y="72" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#3A2F52">with zero-mock operator telemetry</text>
+    <text x="18" y="96" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#5B5273">React · Vite · FastAPI · PostgreSQL</text>
+  </g>
+  <g transform="translate(808, 356)">
+    <rect width="344" height="112" rx="8" fill="#F6F1FC" stroke="#7C3AED" stroke-width="1.3"/>
+    <rect x="0" y="0" width="4" height="112" rx="2" fill="#6D28D9"/>
+    <text x="18" y="28" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="800" fill="#140E1F">SIHO 3D EXPERIENCE</text>
+    
+  <g transform="translate(226, 12)">
+    <rect width="106" height="24" rx="4" fill="#EFE9FC" stroke="#7C3AED" stroke-width="1"/>
+    <text x="53" y="16" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" letter-spacing="0.8" fill="#4B1FA8">IN PROGRESS</text>
+  </g>
+
+    <text x="18" y="54" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#3A2F52">Official Singularity Horizon</text>
+    <text x="18" y="72" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#3A2F52">spatial 3D web identity &amp; shaders</text>
+    <text x="18" y="96" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#5B5273">Three.js · R3F · GLSL · Zustand · GSAP</text>
+  </g>
+
+  <!-- 5th Bottom-Center Node: NEXORA -->
+  <g transform="translate(416, 426)">
+    <rect width="368" height="94" rx="8" fill="#F6F1FC" stroke="#8D84A8" stroke-width="1.2"/>
+    <rect x="0" y="0" width="4" height="94" rx="2" fill="#5B5273"/>
+    <text x="18" y="28" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="800" fill="#140E1F">NEXORA</text>
+    
+  <g transform="translate(242, 12)">
+    <rect width="114" height="24" rx="4" fill="#ECE8F3" stroke="#8D84A8" stroke-width="1"/>
+    <text x="57" y="16" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" letter-spacing="0.8" fill="#4E4666">EXPLORATORY</text>
+  </g>
+
+    <text x="18" y="54" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#3A2F52">Distributed architecture &amp; state sync R&amp;D lab</text>
+    <text x="18" y="76" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#5B5273">High-Concurrency Systems · State Sync</text>
+  </g>
+</svg>

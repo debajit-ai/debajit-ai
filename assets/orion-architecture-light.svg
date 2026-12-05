@@ -1,0 +1,289 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 664" width="100%" role="img" aria-label="ORION HELIX AI — System Architecture Matrix">
+  
+  <defs>
+    <linearGradient id="orion-light-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FAF7F2"/>
+      <stop offset="50%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#FAF7F2"/>
+    </linearGradient>
+    <radialGradient id="orion-light-glow" cx="50%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#6D28D9" stop-opacity="0.14"/>
+      <stop offset="55%" stop-color="#4B1FA8" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#FAF7F2" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="orion-light-royal" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4B1FA8"/>
+      <stop offset="100%" stop-color="#6D28D9"/>
+    </linearGradient>
+    <linearGradient id="orion-light-gold-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#B88E1E"/>
+      <stop offset="55%" stop-color="#7D5B07"/>
+      <stop offset="100%" stop-color="#684A05"/>
+    </linearGradient>
+    <linearGradient id="orion-light-beam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6D28D9" stop-opacity="0"/>
+      <stop offset="25%" stop-color="#6D28D9" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#B88E1E" stop-opacity="1"/>
+      <stop offset="75%" stop-color="#6D28D9" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#6D28D9" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="orion-light-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#DDD3EE" stroke-width="0.75" stroke-opacity="0.55"/>
+    </pattern>
+    <filter id="orion-light-softglow" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+  </defs>
+
+  <rect width="1200" height="664" rx="12" fill="url(#orion-light-bg)"/>
+  <rect width="1200" height="664" rx="12" fill="url(#orion-light-grid)"/>
+  <rect width="1200" height="664" rx="12" fill="url(#orion-light-glow)"/>
+
+  <!-- Double hairline chassis -->
+  <rect x="16" y="16" width="1168" height="632" rx="10" fill="none" stroke="#D7C9EE" stroke-width="1.2"/>
+  <rect x="20" y="20" width="1160" height="624" rx="7" fill="none" stroke="#6D28D9" stroke-width="0.6" stroke-opacity="0.35"/>
+
+  <!-- Imperial Gold Corner Brackets -->
+  <path d="M 12 36 L 12 12 L 36 12" fill="none" stroke="#7D5B07" stroke-width="2" stroke-linecap="square"/>
+  <circle cx="12" cy="12" r="2.5" fill="#B88E1E"/>
+
+  <path d="M 1164 12 L 1188 12 L 1188 36" fill="none" stroke="#7D5B07" stroke-width="2" stroke-linecap="square"/>
+  <circle cx="1188" cy="12" r="2.5" fill="#B88E1E"/>
+
+  <path d="M 12 628 L 12 652 L 36 652" fill="none" stroke="#7D5B07" stroke-width="2" stroke-linecap="square"/>
+  <circle cx="12" cy="652" r="2.5" fill="#B88E1E"/>
+
+  <path d="M 1164 652 L 1188 652 L 1188 628" fill="none" stroke="#7D5B07" stroke-width="2" stroke-linecap="square"/>
+  <circle cx="1188" cy="652" r="2.5" fill="#B88E1E"/>
+
+  
+  <g transform="translate(48, 48)">
+    <polygon points="8,2 16,10 8,18 0,10" fill="#7D5B07" />
+    <polygon points="8,5 13,10 8,15 3,10" fill="#B88E1E" />
+    <text x="28" y="16" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="800" letter-spacing="2.5" fill="#140E1F">FLAGSHIP // ORION HELIX AI ARCHITECTURE</text>
+    <text x="28" y="38" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" letter-spacing="1.2" fill="#5B5273">GENERATIVE AI PLATFORM EVOLVING TOWARD AGENTIC INTELLIGENCE</text>
+  </g>
+  <g transform="translate(954, 48)">
+    <rect width="198" height="32" rx="6" fill="#EFE9FC" stroke="#7C3AED" stroke-width="1"/>
+    <circle cx="15" cy="16" r="4" fill="#7D5B07">
+      <animate attributeName="opacity" values="0.45;1;0.45" dur="2.8s" repeatCount="indefinite"/>
+    </circle>
+    <text x="109" y="20" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" letter-spacing="1.2" fill="#4B1FA8">STATUS: ACTIVE BUILD</text>
+  </g>
+  <line x1="48" y1="100" x2="1152" y2="100" stroke="#D7C9EE" stroke-width="1"/>
+
+
+  <!-- Classification Legend Strip -->
+  <g transform="translate(48, 114)">
+    <text x="0" y="18" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#5B5273">CAPABILITY CLASSIFICATION:</text>
+    
+  <g transform="translate(214, 2)">
+    <rect width="118" height="24" rx="4" fill="#FBF3DC" stroke="#B88E1E" stroke-width="1"/>
+    <text x="59" y="16" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" letter-spacing="0.8" fill="#755509">IMPLEMENTED</text>
+  </g>
+
+    
+  <g transform="translate(344, 2)">
+    <rect width="136" height="24" rx="4" fill="#EFE9FC" stroke="#7C3AED" stroke-width="1"/>
+    <text x="68" y="16" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" letter-spacing="0.8" fill="#4B1FA8">IN DEVELOPMENT</text>
+  </g>
+
+    
+  <g transform="translate(492, 2)">
+    <rect width="164" height="24" rx="4" fill="#ECE8F3" stroke="#8D84A8" stroke-width="1"/>
+    <text x="82" y="16" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" letter-spacing="0.8" fill="#4E4666">PLANNED / RESEARCH</text>
+  </g>
+
+    <text x="1104" y="18" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#7D5B07">DUAL-LLM ROUTER · SOCKET.IO · CANVAS V4</text>
+  </g>
+
+  <!-- TIER 01: CLIENT AND WORKSPACE -->
+  <g transform="translate(48, 152)">
+    <rect width="1104" height="108" rx="8" fill="#F6F1FC" stroke="#D7C9EE" stroke-width="1"/>
+    <text x="16" y="24" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" letter-spacing="1.6" fill="#7D5B07">[01] CLIENT &amp; WORKSPACE SURFACE</text>
+    
+    <g transform="translate(16, 34)">
+      <rect width="348" height="64" rx="6" fill="#F2ECF8" stroke="#7D5B07" stroke-width="1.1"/>
+      <circle cx="16" cy="24" r="4" fill="#B88E1E"/>
+      <text x="28" y="29" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="800" fill="#140E1F">Artifact Canvas V4</text>
+      
+  <g transform="translate(224, 12)">
+    <rect width="112" height="24" rx="4" fill="#FBF3DC" stroke="#B88E1E" stroke-width="1"/>
+    <text x="56" y="16" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" letter-spacing="0.8" fill="#755509">IMPLEMENTED</text>
+  </g>
+
+      <text x="16" y="56" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#3A2F52">Side-by-side workspace · React · Tailwind</text>
+    </g>
+    
+    <g transform="translate(378, 34)">
+      <rect width="348" height="64" rx="6" fill="#F2ECF8" stroke="#7D5B07" stroke-width="1.1"/>
+      <circle cx="16" cy="24" r="4" fill="#B88E1E"/>
+      <text x="28" y="29" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="800" fill="#140E1F">Streaming Engine</text>
+      
+  <g transform="translate(224, 12)">
+    <rect width="112" height="24" rx="4" fill="#FBF3DC" stroke="#B88E1E" stroke-width="1"/>
+    <text x="56" y="16" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" letter-spacing="0.8" fill="#755509">IMPLEMENTED</text>
+  </g>
+
+      <text x="16" y="56" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#3A2F52">Full-duplex Socket.io token &amp; artifact bus</text>
+    </g>
+    
+    <g transform="translate(740, 34)">
+      <rect width="348" height="64" rx="6" fill="#F2ECF8" stroke="#7C3AED" stroke-width="1.1"/>
+      <circle cx="16" cy="24" r="4" fill="#5B21B6"/>
+      <text x="28" y="29" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="800" fill="#140E1F">OrionHelixOS Hub</text>
+      
+  <g transform="translate(206, 12)">
+    <rect width="130" height="24" rx="4" fill="#EFE9FC" stroke="#7C3AED" stroke-width="1"/>
+    <text x="65" y="16" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" letter-spacing="0.8" fill="#4B1FA8">IN DEVELOPMENT</text>
+  </g>
+
+      <text x="16" y="56" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#3A2F52">Workspace switcher &amp; telemetry · TS</text>
+    </g>
+  </g>
+
+  <!-- Connector 1 -> 2 -->
+  <line x1="600" y1="260" x2="600" y2="282" stroke="#7D5B07" stroke-width="2" stroke-dasharray="4 3">
+    <animate attributeName="stroke-dashoffset" from="14" to="0" dur="1.8s" repeatCount="indefinite"/>
+  </line>
+  <polygon points="600,286 595,277 605,277" fill="#7D5B07"/>
+
+  <!-- TIER 02: DUAL-LLM ROUTER AND GATEWAY -->
+  <g transform="translate(48, 286)">
+    <rect width="1104" height="108" rx="8" fill="#F6F1FC" stroke="#D7C9EE" stroke-width="1"/>
+    <text x="16" y="24" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" letter-spacing="1.6" fill="#7D5B07">[02] DUAL-LLM ROUTER &amp; API GATEWAY</text>
+    
+    <g transform="translate(16, 34)">
+      <rect width="348" height="64" rx="6" fill="#F2ECF8" stroke="#7D5B07" stroke-width="1.1"/>
+      <circle cx="16" cy="24" r="4" fill="#B88E1E"/>
+      <text x="28" y="29" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="800" fill="#140E1F">Dual-LLM Router</text>
+      
+  <g transform="translate(224, 12)">
+    <rect width="112" height="24" rx="4" fill="#FBF3DC" stroke="#B88E1E" stroke-width="1"/>
+    <text x="56" y="16" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" letter-spacing="0.8" fill="#755509">IMPLEMENTED</text>
+  </g>
+
+      <text x="16" y="56" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#3A2F52">Groq (low-latency) + Gemini (multimodal)</text>
+    </g>
+    
+    <g transform="translate(378, 34)">
+      <rect width="348" height="64" rx="6" fill="#F2ECF8" stroke="#7D5B07" stroke-width="1.1"/>
+      <circle cx="16" cy="24" r="4" fill="#B88E1E"/>
+      <text x="28" y="29" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="800" fill="#140E1F">Chat &amp; Auth Core</text>
+      
+  <g transform="translate(224, 12)">
+    <rect width="112" height="24" rx="4" fill="#FBF3DC" stroke="#B88E1E" stroke-width="1"/>
+    <text x="56" y="16" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" letter-spacing="0.8" fill="#755509">IMPLEMENTED</text>
+  </g>
+
+      <text x="16" y="56" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#3A2F52">Node.js · Express · MySQL · Supabase Auth</text>
+    </g>
+    
+    <g transform="translate(740, 34)">
+      <rect width="348" height="64" rx="6" fill="#F2ECF8" stroke="#7C3AED" stroke-width="1.1"/>
+      <circle cx="16" cy="24" r="4" fill="#5B21B6"/>
+      <text x="28" y="29" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="800" fill="#140E1F">Python Services</text>
+      
+  <g transform="translate(206, 12)">
+    <rect width="130" height="24" rx="4" fill="#EFE9FC" stroke="#7C3AED" stroke-width="1"/>
+    <text x="65" y="16" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" letter-spacing="0.8" fill="#4B1FA8">IN DEVELOPMENT</text>
+  </g>
+
+      <text x="16" y="56" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#3A2F52">Async FastAPI compute &amp; Pydantic schemas</text>
+    </g>
+  </g>
+
+  <!-- Connector 2 -> 3 -->
+  <line x1="600" y1="394" x2="600" y2="416" stroke="#5B21B6" stroke-width="2" stroke-dasharray="4 3">
+    <animate attributeName="stroke-dashoffset" from="14" to="0" dur="1.8s" repeatCount="indefinite"/>
+  </line>
+  <polygon points="600,420 595,411 605,411" fill="#5B21B6"/>
+
+  <!-- TIER 03: AGENTIC ORCHESTRATION AND INFRA -->
+  <g transform="translate(48, 420)">
+    <rect width="1104" height="108" rx="8" fill="#F6F1FC" stroke="#D7C9EE" stroke-width="1"/>
+    <text x="16" y="24" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" letter-spacing="1.6" fill="#5B21B6">[03] AGENTIC ORCHESTRATION &amp; RUNTIME</text>
+    
+    <g transform="translate(16, 34)">
+      <rect width="348" height="64" rx="6" fill="#F2ECF8" stroke="#7C3AED" stroke-width="1.1"/>
+      <circle cx="16" cy="24" r="4" fill="#5B21B6"/>
+      <text x="28" y="29" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="800" fill="#140E1F">Agent Infra</text>
+      
+  <g transform="translate(206, 12)">
+    <rect width="130" height="24" rx="4" fill="#EFE9FC" stroke="#7C3AED" stroke-width="1"/>
+    <text x="65" y="16" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" letter-spacing="0.8" fill="#4B1FA8">IN DEVELOPMENT</text>
+  </g>
+
+      <text x="16" y="56" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#3A2F52">Goal DAG · Tool registry · Schema checks</text>
+    </g>
+    
+    <g transform="translate(378, 34)">
+      <rect width="348" height="64" rx="6" fill="#F2ECF8" stroke="#8D84A8" stroke-width="1.1"/>
+      <circle cx="16" cy="24" r="4" fill="#5B5273"/>
+      <text x="28" y="29" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="800" fill="#140E1F">Multi-Agent Loops</text>
+      
+  <g transform="translate(244, 12)">
+    <rect width="92" height="24" rx="4" fill="#ECE8F3" stroke="#8D84A8" stroke-width="1"/>
+    <text x="46" y="16" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" letter-spacing="0.8" fill="#4E4666">PLANNED</text>
+  </g>
+
+      <text x="16" y="56" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#3A2F52">Coordinated execution &amp; self-healing</text>
+    </g>
+    
+    <g transform="translate(740, 34)">
+      <rect width="348" height="64" rx="6" fill="#F2ECF8" stroke="#8D84A8" stroke-width="1.1"/>
+      <circle cx="16" cy="24" r="4" fill="#5B5273"/>
+      <text x="28" y="29" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="800" fill="#140E1F">Tenant API Gateway</text>
+      
+  <g transform="translate(174, 12)">
+    <rect width="162" height="24" rx="4" fill="#ECE8F3" stroke="#8D84A8" stroke-width="1"/>
+    <text x="81" y="16" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" letter-spacing="0.8" fill="#4E4666">LONG-TERM RESEARCH</text>
+  </g>
+
+      <text x="16" y="56" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#3A2F52">Edge routing &amp; isolated sandboxes</text>
+    </g>
+  </g>
+
+  <!-- Connector 3 -> 4 -->
+  <line x1="600" y1="528" x2="600" y2="546" stroke="#5B21B6" stroke-width="2" stroke-dasharray="4 3">
+    <animate attributeName="stroke-dashoffset" from="14" to="0" dur="1.8s" repeatCount="indefinite"/>
+  </line>
+  <polygon points="600,550 595,541 605,541" fill="#5B21B6"/>
+
+  <!-- TIER 04: MEMORY AND MULTIMODAL SUBSYSTEM -->
+  <g transform="translate(48, 550)">
+    <rect width="1104" height="96" rx="8" fill="#F6F1FC" stroke="#D7C9EE" stroke-width="1"/>
+    <text x="16" y="22" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" letter-spacing="1.6" fill="#7D5B07">[04] PERSISTENT MEMORY &amp; MULTIMODAL SUBSYSTEM</text>
+    
+    <g transform="translate(16, 30)">
+      <rect width="528" height="58" rx="6" fill="#F2ECF8" stroke="#7D5B07" stroke-width="1.1"/>
+      <circle cx="16" cy="24" r="4" fill="#B88E1E"/>
+      <text x="28" y="29" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="800" fill="#140E1F">Session Context &amp; Relational State</text>
+      
+  <g transform="translate(404, 12)">
+    <rect width="112" height="24" rx="4" fill="#FBF3DC" stroke="#B88E1E" stroke-width="1"/>
+    <text x="56" y="16" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" letter-spacing="0.8" fill="#755509">IMPLEMENTED</text>
+  </g>
+
+      <text x="16" y="56" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#3A2F52">Active dialogue buffer · MySQL session history &amp; auth</text>
+    </g>
+    
+    <g transform="translate(560, 30)">
+      <rect width="528" height="58" rx="6" fill="#F2ECF8" stroke="#8D84A8" stroke-width="1.1"/>
+      <circle cx="16" cy="24" r="4" fill="#5B5273"/>
+      <text x="28" y="29" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="800" fill="#140E1F">Vector Recall &amp; Unified Multimodal</text>
+      
+  <g transform="translate(424, 12)">
+    <rect width="92" height="24" rx="4" fill="#ECE8F3" stroke="#8D84A8" stroke-width="1"/>
+    <text x="46" y="16" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" letter-spacing="0.8" fill="#4E4666">PLANNED</text>
+  </g>
+
+      <text x="16" y="56" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#3A2F52">Cross-session semantic embeddings · Audio / Vision sync</text>
+    </g>
+  </g>
+</svg>

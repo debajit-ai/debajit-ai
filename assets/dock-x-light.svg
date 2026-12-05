@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 232 62" width="100%" role="img" aria-label="X — @debajit_go60813">
+  <defs>
+    <linearGradient id="dock-x-light-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EFE8FA"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="228" height="58" rx="9" fill="url(#dock-x-light-bg)" stroke="#7C3AED" stroke-width="1.2"/>
+  <path d="M 2 14 L 2 2 L 14 2" fill="none" stroke="#7D5B07" stroke-width="2" stroke-linecap="square"/>
+  <path d="M 218 60 L 230 60 L 230 48" fill="none" stroke="#7D5B07" stroke-width="2" stroke-linecap="square"/>
+
+  <rect x="11" y="11" width="40" height="40" rx="7" fill="#EFE9FC" stroke="#4B1FA8" stroke-width="0.9"/>
+  <g transform="translate(19, 19)">
+    <path d="M18.24 3H21l-6.56 7.5L22 21h-6.06l-4.74-6.2L5.78 21H3l7.02-8.02L2.7 3h6.21l4.29 5.67L18.24 3Zm-1.06 16.2h1.68L7.92 4.7H6.12l11.06 14.5Z" fill="#B88E1E"/>
+  </g>
+
+  <text x="62" y="26" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700" letter-spacing="1.2" fill="#7D5B07">X / SOCIAL</text>
+  <text x="62" y="45" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#140E1F">@debajit_go60813</text>
+</svg>

@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 416" width="100%" role="img" aria-label="Founder Identity Card — Debajit Goswami, Founder and CEO">
+  
+  <defs>
+    <linearGradient id="founder-dark-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#05030A"/>
+      <stop offset="50%" stop-color="#0B0714"/>
+      <stop offset="100%" stop-color="#05030A"/>
+    </linearGradient>
+    <radialGradient id="founder-dark-glow" cx="50%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.36"/>
+      <stop offset="55%" stop-color="#4B1FA8" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#05030A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="founder-dark-royal" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4B1FA8"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+    <linearGradient id="founder-dark-gold-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F5D06F"/>
+      <stop offset="55%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#9F8028"/>
+    </linearGradient>
+    <linearGradient id="founder-dark-beam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7C3AED" stop-opacity="0"/>
+      <stop offset="25%" stop-color="#7C3AED" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#F5D06F" stop-opacity="1"/>
+      <stop offset="75%" stop-color="#7C3AED" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#7C3AED" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="founder-dark-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#261847" stroke-width="0.75" stroke-opacity="0.32"/>
+    </pattern>
+    <filter id="founder-dark-softglow" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+  </defs>
+
+  <rect width="1200" height="416" rx="12" fill="url(#founder-dark-bg)"/>
+  <rect width="1200" height="416" rx="12" fill="url(#founder-dark-grid)"/>
+  <rect width="1200" height="416" rx="12" fill="url(#founder-dark-glow)"/>
+
+  <!-- Double hairline chassis -->
+  <rect x="16" y="16" width="1168" height="384" rx="10" fill="none" stroke="#2D1C54" stroke-width="1.2"/>
+  <rect x="20" y="20" width="1160" height="376" rx="7" fill="none" stroke="#7C3AED" stroke-width="0.6" stroke-opacity="0.35"/>
+
+  <!-- Imperial Gold Corner Brackets -->
+  <path d="M 12 36 L 12 12 L 36 12" fill="none" stroke="#D4AF37" stroke-width="2" stroke-linecap="square"/>
+  <circle cx="12" cy="12" r="2.5" fill="#F5D06F"/>
+
+  <path d="M 1164 12 L 1188 12 L 1188 36" fill="none" stroke="#D4AF37" stroke-width="2" stroke-linecap="square"/>
+  <circle cx="1188" cy="12" r="2.5" fill="#F5D06F"/>
+
+  <path d="M 12 380 L 12 404 L 36 404" fill="none" stroke="#D4AF37" stroke-width="2" stroke-linecap="square"/>
+  <circle cx="12" cy="404" r="2.5" fill="#F5D06F"/>
+
+  <path d="M 1164 404 L 1188 404 L 1188 380" fill="none" stroke="#D4AF37" stroke-width="2" stroke-linecap="square"/>
+  <circle cx="1188" cy="404" r="2.5" fill="#F5D06F"/>
+
+  
+  <g transform="translate(48, 48)">
+    <polygon points="8,2 16,10 8,18 0,10" fill="#D4AF37" />
+    <polygon points="8,5 13,10 8,15 3,10" fill="#F5D06F" />
+    <text x="28" y="16" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="800" letter-spacing="2.5" fill="#F4EFE6">FOUNDER IDENTITY // OPERATOR PROFILE</text>
+    <text x="28" y="38" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" letter-spacing="1.2" fill="#9A92B5">VERIFIED LEADERSHIP TELEMETRY · SINGULARITY HORIZON (SiHo)</text>
+  </g>
+  <g transform="translate(986.8, 48)">
+    <rect width="165.2" height="32" rx="6" fill="#221442" stroke="#7C3AED" stroke-width="1"/>
+    <circle cx="15" cy="16" r="4" fill="#D4AF37">
+      <animate attributeName="opacity" values="0.45;1;0.45" dur="2.8s" repeatCount="indefinite"/>
+    </circle>
+    <text x="92.6" y="20" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" letter-spacing="1.2" fill="#DDD6FE">FOUNDER-ALPHA-01</text>
+  </g>
+  <line x1="48" y1="100" x2="1152" y2="100" stroke="#2D1C54" stroke-width="1"/>
+
+
+  <!-- Left Matrix Panel -->
+  <rect x="48" y="118" width="644" height="258" rx="8" fill="#120C21" stroke="#2D1C54" stroke-width="1.2"/>
+  <rect x="48" y="118" width="4" height="258" rx="2" fill="#D4AF37"/>
+  
+    <g>
+      <circle cx="72" cy="148" r="3" fill="#F5D06F"/>
+      <text x="84" y="152" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" letter-spacing="1" fill="#D4AF37">OPERATOR</text>
+      <text x="220" y="152" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="800" fill="#F4EFE6">Debajit Goswami</text>
+      <line x1="68" y1="165" x2="672" y2="165" stroke="#2D1C54" stroke-width="0.8" stroke-opacity="0.7"/>
+    </g>
+    <g>
+      <circle cx="72" cy="186" r="3" fill="#A78BFA"/>
+      <text x="84" y="190" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" letter-spacing="1" fill="#D4AF37">EXECUTIVE ROLE</text>
+      <text x="220" y="190" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#F4EFE6">Founder &amp; CEO · Singularity Horizon Technologies (SiHo)</text>
+      <line x1="68" y1="203" x2="672" y2="203" stroke="#2D1C54" stroke-width="0.8" stroke-opacity="0.7"/>
+    </g>
+    <g>
+      <circle cx="72" cy="224" r="3" fill="#A78BFA"/>
+      <text x="84" y="228" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" letter-spacing="1" fill="#D4AF37">DISCIPLINE</text>
+      <text x="220" y="228" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#F4EFE6">AI Systems Engineer · AI/ML Developer · Startup Founder</text>
+      <line x1="68" y1="241" x2="672" y2="241" stroke="#2D1C54" stroke-width="0.8" stroke-opacity="0.7"/>
+    </g>
+    <g>
+      <circle cx="72" cy="262" r="3" fill="#A78BFA"/>
+      <text x="84" y="266" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" letter-spacing="1" fill="#D4AF37">ACADEMICS</text>
+      <text x="220" y="266" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#F4EFE6">B.Tech CSE (AI &amp; ML) · Lovely Professional University (&#39;29)</text>
+      <line x1="68" y1="279" x2="672" y2="279" stroke="#2D1C54" stroke-width="0.8" stroke-opacity="0.7"/>
+    </g>
+    <g>
+      <circle cx="72" cy="300" r="3" fill="#A78BFA"/>
+      <text x="84" y="304" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" letter-spacing="1" fill="#D4AF37">BASE STATION</text>
+      <text x="220" y="304" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#F4EFE6">Punjab, India [31.25°N, 75.70°E]</text>
+      <line x1="68" y1="317" x2="672" y2="317" stroke="#2D1C54" stroke-width="0.8" stroke-opacity="0.7"/>
+    </g>
+    <g>
+      <circle cx="72" cy="338" r="3" fill="#A78BFA"/>
+      <text x="84" y="342" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" letter-spacing="1" fill="#D4AF37">WORKSTATION</text>
+      <text x="220" y="342" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#F4EFE6">Acer Nitro V15 · Ryzen 5 · RTX 3050 · Win11 + WSL2</text>
+      
+    </g>
+
+  <!-- Right Strategic Command Sub-Panel -->
+  <rect x="712" y="118" width="440" height="258" rx="8" fill="#120C21" stroke="#4B1FA8" stroke-width="1.2"/>
+
+  <!-- Geometric Emblem -->
+  <g transform="translate(932, 184)">
+    <circle cx="0" cy="0" r="46" fill="#20133D" stroke="#2D1C54" stroke-width="1"/>
+    <circle cx="0" cy="0" r="36" fill="none" stroke="#D4AF37" stroke-width="1.5" stroke-dasharray="6 4">
+      <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="24s" repeatCount="indefinite"/>
+    </circle>
+    <polygon points="0,-24 21,12 -21,12" fill="none" stroke="#F5D06F" stroke-width="1.8"/>
+    <circle cx="0" cy="0" r="5" fill="#F5D06F">
+      <animate attributeName="r" values="4;6.5;4" dur="2.8s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <text x="932" y="252" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" letter-spacing="1.6" fill="#A78BFA">FLAGSHIP // ORION HELIX AI</text>
+  <text x="932" y="274" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#C8BEDF">Dual-LLM Routing · Stateful Infra · HITL Agents</text>
+
+  <!-- Core Axiom Callout -->
+  <rect x="736" y="294" width="392" height="64" rx="6" fill="#261D09" stroke="#D4AF37" stroke-width="1.2"/>
+  <text x="932" y="321" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="900" letter-spacing="3.5" fill="#F5D06F">SYSTEMS OVER DEMOS.</text>
+  <text x="932" y="343" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#C8BEDF">Ship working software · Zero mock telemetry</text>
+</svg>
