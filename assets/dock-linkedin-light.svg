@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 232 62" width="100%" role="img" aria-label="LinkedIn — Debajit Goswami">
+  <defs>
+    <linearGradient id="dock-linkedin-light-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EFE8FA"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="228" height="58" rx="9" fill="url(#dock-linkedin-light-bg)" stroke="#7C3AED" stroke-width="1.2"/>
+  <path d="M 2 14 L 2 2 L 14 2" fill="none" stroke="#7D5B07" stroke-width="2" stroke-linecap="square"/>
+  <path d="M 218 60 L 230 60 L 230 48" fill="none" stroke="#7D5B07" stroke-width="2" stroke-linecap="square"/>
+
+  <rect x="11" y="11" width="40" height="40" rx="7" fill="#EFE9FC" stroke="#4B1FA8" stroke-width="0.9"/>
+  <g transform="translate(19, 19)">
+    <path d="M5.5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4ZM3.8 9h3.4v11.5H3.8V9Zm5.7 0h3.25v1.58h.05c.45-.86 1.56-1.76 3.21-1.76 3.44 0 4.07 2.26 4.07 5.2v6.48h-3.4v-5.74c0-1.37-.03-3.13-1.91-3.13-1.91 0-2.2 1.49-2.2 3.03v5.84H9.5V9Z" fill="#B88E1E"/>
+  </g>
+
+  <text x="62" y="26" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700" letter-spacing="1.2" fill="#7D5B07">LINKEDIN</text>
+  <text x="62" y="45" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#140E1F">debajit-goswami</text>
+</svg>

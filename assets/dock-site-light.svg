@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 232 62" width="100%" role="img" aria-label="Website — debajit-goswami.vercel.app">
+  <defs>
+    <linearGradient id="dock-site-light-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EFE8FA"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="228" height="58" rx="9" fill="url(#dock-site-light-bg)" stroke="#7C3AED" stroke-width="1.2"/>
+  <path d="M 2 14 L 2 2 L 14 2" fill="none" stroke="#7D5B07" stroke-width="2" stroke-linecap="square"/>
+  <path d="M 218 60 L 230 60 L 230 48" fill="none" stroke="#7D5B07" stroke-width="2" stroke-linecap="square"/>
+
+  <rect x="11" y="11" width="40" height="40" rx="7" fill="#EFE9FC" stroke="#4B1FA8" stroke-width="0.9"/>
+  <g transform="translate(19, 19)">
+    <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.93 6h-3.17a14.4 14.4 0 0 0-1.35-3.44A8.03 8.03 0 0 1 18.93 8ZM12 4.07c.78 1.07 1.4 2.47 1.77 3.93h-3.54c.37-1.46.99-2.86 1.77-3.93ZM4.26 14a8.1 8.1 0 0 1 0-4h3.38a16.4 16.4 0 0 0 0 4H4.26Zm.81 2h3.17c.33 1.24.79 2.41 1.35 3.44A8.03 8.03 0 0 1 5.07 16Zm3.17-8H5.07a8.03 8.03 0 0 1 4.52-3.44A14.4 14.4 0 0 0 8.24 8ZM12 19.93c-.78-1.07-1.4-2.47-1.77-3.93h3.54c-.37 1.46-.99 2.86-1.77 3.93ZM14.12 14H9.88a14.3 14.3 0 0 1 0-4h4.24a14.3 14.3 0 0 1 0 4Zm.29 5.44c.56-1.03 1.02-2.2 1.35-3.44h3.17a8.03 8.03 0 0 1-4.52 3.44ZM16.36 14c.14-1.32.14-2.68 0-4h3.38a8.1 8.1 0 0 1 0 4h-3.38Z" fill="#B88E1E"/>
+  </g>
+
+  <text x="62" y="26" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700" letter-spacing="1.2" fill="#7D5B07">PORTFOLIO</text>
+  <text x="62" y="45" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#140E1F">debajit-goswami</text>
+</svg>

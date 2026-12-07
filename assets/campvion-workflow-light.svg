@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 396" width="100%" role="img" aria-label="CampVion Project 55 — 5-Step Human-in-the-Loop State Machine">
+  
+  <defs>
+    <linearGradient id="campvion-light-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FAF7F2"/>
+      <stop offset="50%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#FAF7F2"/>
+    </linearGradient>
+    <radialGradient id="campvion-light-glow" cx="50%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#6D28D9" stop-opacity="0.14"/>
+      <stop offset="55%" stop-color="#4B1FA8" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#FAF7F2" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="campvion-light-royal" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4B1FA8"/>
+      <stop offset="100%" stop-color="#6D28D9"/>
+    </linearGradient>
+    <linearGradient id="campvion-light-gold-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#B88E1E"/>
+      <stop offset="55%" stop-color="#7D5B07"/>
+      <stop offset="100%" stop-color="#684A05"/>
+    </linearGradient>
+    <linearGradient id="campvion-light-beam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6D28D9" stop-opacity="0"/>
+      <stop offset="25%" stop-color="#6D28D9" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#B88E1E" stop-opacity="1"/>
+      <stop offset="75%" stop-color="#6D28D9" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#6D28D9" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="campvion-light-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#DDD3EE" stroke-width="0.75" stroke-opacity="0.55"/>
+    </pattern>
+    <filter id="campvion-light-softglow" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+  </defs>
+
+  <rect width="1200" height="396" rx="12" fill="url(#campvion-light-bg)"/>
+  <rect width="1200" height="396" rx="12" fill="url(#campvion-light-grid)"/>
+  <rect width="1200" height="396" rx="12" fill="url(#campvion-light-glow)"/>
+
+  <!-- Double hairline chassis -->
+  <rect x="16" y="16" width="1168" height="364" rx="10" fill="none" stroke="#D7C9EE" stroke-width="1.2"/>
+  <rect x="20" y="20" width="1160" height="356" rx="7" fill="none" stroke="#6D28D9" stroke-width="0.6" stroke-opacity="0.35"/>
+
+  <!-- Imperial Gold Corner Brackets -->
+  <path d="M 12 36 L 12 12 L 36 12" fill="none" stroke="#7D5B07" stroke-width="2" stroke-linecap="square"/>
+  <circle cx="12" cy="12" r="2.5" fill="#B88E1E"/>
+
+  <path d="M 1164 12 L 1188 12 L 1188 36" fill="none" stroke="#7D5B07" stroke-width="2" stroke-linecap="square"/>
+  <circle cx="1188" cy="12" r="2.5" fill="#B88E1E"/>
+
+  <path d="M 12 360 L 12 384 L 36 384" fill="none" stroke="#7D5B07" stroke-width="2" stroke-linecap="square"/>
+  <circle cx="12" cy="384" r="2.5" fill="#B88E1E"/>
+
+  <path d="M 1164 384 L 1188 384 L 1188 360" fill="none" stroke="#7D5B07" stroke-width="2" stroke-linecap="square"/>
+  <circle cx="1188" cy="384" r="2.5" fill="#B88E1E"/>
+
+  
+  <g transform="translate(48, 48)">
+    <polygon points="8,2 16,10 8,18 0,10" fill="#7D5B07" />
+    <polygon points="8,5 13,10 8,15 3,10" fill="#B88E1E" />
+    <text x="28" y="16" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="800" letter-spacing="2.5" fill="#140E1F">CAMPVION (PROJECT 55) // HUMAN-IN-THE-LOOP WORKFLOW</text>
+    <text x="28" y="38" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" letter-spacing="1.2" fill="#5B5273">NEXT.JS · PYTHON · FASTAPI · SQLITE STATE SERIALIZATION · EXECUTION TRACE</text>
+  </g>
+  <g transform="translate(970.4, 48)">
+    <rect width="181.6" height="32" rx="6" fill="#EFE9FC" stroke="#7C3AED" stroke-width="1"/>
+    <circle cx="15" cy="16" r="4" fill="#7D5B07">
+      <animate attributeName="opacity" values="0.45;1;0.45" dur="2.8s" repeatCount="indefinite"/>
+    </circle>
+    <text x="100.8" y="20" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" letter-spacing="1.2" fill="#4B1FA8">VERIFIED PROTOTYPE</text>
+  </g>
+  <line x1="48" y1="100" x2="1152" y2="100" stroke="#D7C9EE" stroke-width="1"/>
+
+  
+    <line x1="246" y1="228" x2="268" y2="228" stroke="#5B21B6" stroke-width="2" stroke-dasharray="5 4">
+              <animate attributeName="stroke-dashoffset" from="18" to="0" dur="1.6s" repeatCount="indefinite"/>
+            </line>
+            <polygon points="274,228 266,223 266,233" fill="#5B21B6"/>
+    <g transform="translate(48, 122)">
+      
+      <rect width="198" height="212" rx="8" fill="#F6F1FC" stroke="#7C3AED" stroke-width="1.2"/>
+      <rect x="0" y="0" width="198" height="4" rx="2" fill="#6D28D9"/>
+      <text x="14" y="28" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#5B21B6">[STEP 01]</text>
+      <text x="14" y="54" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16.5" font-weight="800" fill="#140E1F">Request</text>
+      <text x="14" y="76" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#5B5273">Inbound campus task</text>
+      <line x1="14" y1="90" x2="184" y2="90" stroke="#D7C9EE" stroke-width="0.9"/>
+      <text x="14" y="114" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#3A2F52">&#8226; Lab reservation</text>
+      <text x="14" y="134" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#3A2F52">&#8226; Equipment request</text>
+      <text x="14" y="154" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#3A2F52">&#8226; Next.js UI trigger</text>
+      
+  <g transform="translate(14, 174)">
+    <rect width="170" height="24" rx="4" fill="#EFE9FC" stroke="#7C3AED" stroke-width="1"/>
+    <text x="85" y="16" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" letter-spacing="0.8" fill="#4B1FA8">INGRESS</text>
+  </g>
+
+    </g>
+    <line x1="472" y1="228" x2="494" y2="228" stroke="#B88E1E" stroke-width="2" stroke-dasharray="5 4">
+              <animate attributeName="stroke-dashoffset" from="18" to="0" dur="1.6s" repeatCount="indefinite"/>
+            </line>
+            <polygon points="500,228 492,223 492,233" fill="#B88E1E"/>
+    <g transform="translate(274, 122)">
+      
+      <rect width="198" height="212" rx="8" fill="#F6F1FC" stroke="#7C3AED" stroke-width="1.2"/>
+      <rect x="0" y="0" width="198" height="4" rx="2" fill="#6D28D9"/>
+      <text x="14" y="28" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#5B21B6">[STEP 02]</text>
+      <text x="14" y="54" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16.5" font-weight="800" fill="#140E1F">Decomposition</text>
+      <text x="14" y="76" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#5B5273">Structured plan DAG</text>
+      <line x1="14" y1="90" x2="184" y2="90" stroke="#D7C9EE" stroke-width="0.9"/>
+      <text x="14" y="114" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#3A2F52">&#8226; Tool selection graph</text>
+      <text x="14" y="134" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#3A2F52">&#8226; Schema validation</text>
+      <text x="14" y="154" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#3A2F52">&#8226; Policy threshold check</text>
+      
+  <g transform="translate(14, 174)">
+    <rect width="170" height="24" rx="4" fill="#EFE9FC" stroke="#7C3AED" stroke-width="1"/>
+    <text x="85" y="16" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" letter-spacing="0.8" fill="#4B1FA8">PLANNER</text>
+  </g>
+
+    </g>
+    <line x1="698" y1="228" x2="720" y2="228" stroke="#B88E1E" stroke-width="2" stroke-dasharray="5 4">
+              <animate attributeName="stroke-dashoffset" from="18" to="0" dur="1.6s" repeatCount="indefinite"/>
+            </line>
+            <polygon points="726,228 718,223 718,233" fill="#B88E1E"/>
+    <g transform="translate(500, 122)">
+      <rect x="-3" y="-3" width="204" height="218" rx="10" fill="none" stroke="#B88E1E" stroke-width="1.4" opacity="0.55">
+            <animate attributeName="opacity" values="0.2;0.8;0.2" dur="2.6s" repeatCount="indefinite"/>
+          </rect>
+      <rect width="198" height="212" rx="8" fill="#FBF3DC" stroke="#B88E1E" stroke-width="2"/>
+      <rect x="0" y="0" width="198" height="4" rx="2" fill="#B88E1E"/>
+      <text x="14" y="28" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#B88E1E">[STEP 03]</text>
+      <text x="14" y="54" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16.5" font-weight="800" fill="#140E1F">Suspended</text>
+      <text x="14" y="76" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#7D5B07">Consequential gate</text>
+      <line x1="14" y1="90" x2="184" y2="90" stroke="#D7C9EE" stroke-width="0.9"/>
+      <text x="14" y="114" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#3A2F52">&#8226; Execution halted safely</text>
+      <text x="14" y="134" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#3A2F52">&#8226; State saved to SQLite</text>
+      <text x="14" y="154" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#3A2F52">&#8226; Approval token issued</text>
+      
+  <g transform="translate(14, 174)">
+    <rect width="170" height="24" rx="4" fill="#FBF3DC" stroke="#B88E1E" stroke-width="1"/>
+    <text x="85" y="16" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" letter-spacing="0.8" fill="#755509">HITL GOLD GATE</text>
+  </g>
+
+    </g>
+    <line x1="924" y1="228" x2="946" y2="228" stroke="#5B21B6" stroke-width="2" stroke-dasharray="5 4">
+              <animate attributeName="stroke-dashoffset" from="18" to="0" dur="1.6s" repeatCount="indefinite"/>
+            </line>
+            <polygon points="952,228 944,223 944,233" fill="#5B21B6"/>
+    <g transform="translate(726, 122)">
+      
+      <rect width="198" height="212" rx="8" fill="#F6F1FC" stroke="#7C3AED" stroke-width="1.2"/>
+      <rect x="0" y="0" width="198" height="4" rx="2" fill="#6D28D9"/>
+      <text x="14" y="28" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#5B21B6">[STEP 04]</text>
+      <text x="14" y="54" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16.5" font-weight="800" fill="#140E1F">Approval</text>
+      <text x="14" y="76" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#5B5273">Human verification</text>
+      <line x1="14" y1="90" x2="184" y2="90" stroke="#D7C9EE" stroke-width="0.9"/>
+      <text x="14" y="114" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#3A2F52">&#8226; Admin reviews params</text>
+      <text x="14" y="134" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#3A2F52">&#8226; POST /api/approve/{id}</text>
+      <text x="14" y="154" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#3A2F52">&#8226; Context restored from DB</text>
+      
+  <g transform="translate(14, 174)">
+    <rect width="170" height="24" rx="4" fill="#EFE9FC" stroke="#7C3AED" stroke-width="1"/>
+    <text x="85" y="16" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" letter-spacing="0.8" fill="#4B1FA8">AUTHORIZED</text>
+  </g>
+
+    </g>
+    
+    <g transform="translate(952, 122)">
+      
+      <rect width="198" height="212" rx="8" fill="#F6F1FC" stroke="#7C3AED" stroke-width="1.2"/>
+      <rect x="0" y="0" width="198" height="4" rx="2" fill="#6D28D9"/>
+      <text x="14" y="28" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#5B21B6">[STEP 05]</text>
+      <text x="14" y="54" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16.5" font-weight="800" fill="#140E1F">Execution &amp; Trace</text>
+      <text x="14" y="76" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#5B5273">Verified completion</text>
+      <line x1="14" y1="90" x2="184" y2="90" stroke="#D7C9EE" stroke-width="0.9"/>
+      <text x="14" y="114" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#3A2F52">&#8226; External API invoked</text>
+      <text x="14" y="134" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#3A2F52">&#8226; Full audit trace saved</text>
+      <text x="14" y="154" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#3A2F52">&#8226; Deterministic outcome</text>
+      
+  <g transform="translate(14, 174)">
+    <rect width="170" height="24" rx="4" fill="#EFE9FC" stroke="#7C3AED" stroke-width="1"/>
+    <text x="85" y="16" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" letter-spacing="0.8" fill="#4B1FA8">200 OK TRACE</text>
+  </g>
+
+    </g>
+  <text x="48" y="368" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#5B5273">SAFETY INVARIANT: CONSEQUENTIAL TOOL CALLS HALT AT STEP 03 UNTIL EXPLICIT OPERATOR SIGN-OFF</text>
+  <text x="1152" y="368" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#7D5B07">HITL GATE ENFORCED</text>
+</svg>

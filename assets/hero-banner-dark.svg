@@ -1,0 +1,201 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="100%" role="img" aria-label="Debajit Goswami — Founder and CEO, Singularity Horizon Technologies">
+  
+  <defs>
+    <linearGradient id="hero-dark-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#05030A"/>
+      <stop offset="50%" stop-color="#0B0714"/>
+      <stop offset="100%" stop-color="#05030A"/>
+    </linearGradient>
+    <radialGradient id="hero-dark-glow" cx="50%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.36"/>
+      <stop offset="55%" stop-color="#4B1FA8" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#05030A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hero-dark-royal" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4B1FA8"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+    <linearGradient id="hero-dark-gold-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F5D06F"/>
+      <stop offset="55%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#9F8028"/>
+    </linearGradient>
+    <linearGradient id="hero-dark-beam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7C3AED" stop-opacity="0"/>
+      <stop offset="25%" stop-color="#7C3AED" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#F5D06F" stop-opacity="1"/>
+      <stop offset="75%" stop-color="#7C3AED" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#7C3AED" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="hero-dark-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#261847" stroke-width="0.75" stroke-opacity="0.32"/>
+    </pattern>
+    <filter id="hero-dark-softglow" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+    <linearGradient id="hero-dark-title" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#F5D06F"/>
+        <stop offset="35%" stop-color="#F4EFE6"/>
+        <stop offset="68%" stop-color="#F5D06F"/>
+        <stop offset="100%" stop-color="#D4AF37"/>
+      </linearGradient>
+    <linearGradient id="hero-dark-shimmer" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="260" y2="0">
+        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+        <stop offset="45%" stop-color="#FFF7DC" stop-opacity="0.72"/>
+        <stop offset="55%" stop-color="#F5D06F" stop-opacity="0.55"/>
+        <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+        <animateTransform attributeName="gradientTransform" type="translate" from="-320 0" to="1320 0" dur="5.8s" repeatCount="indefinite"/>
+      </linearGradient>
+    <clipPath id="hero-dark-tw-clip">
+      <rect x="374" y="254" width="0" height="36">
+        <animate attributeName="width"
+          values="0;510;510;0;0"
+          keyTimes="0;0.24;0.88;0.95;1"
+          dur="6.8s"
+          repeatCount="indefinite"/>
+      </rect>
+    </clipPath>
+  
+  </defs>
+
+  <rect width="1200" height="400" rx="12" fill="url(#hero-dark-bg)"/>
+  <rect width="1200" height="400" rx="12" fill="url(#hero-dark-grid)"/>
+  <rect width="1200" height="400" rx="12" fill="url(#hero-dark-glow)"/>
+
+  <!-- Double hairline chassis -->
+  <rect x="16" y="16" width="1168" height="368" rx="10" fill="none" stroke="#2D1C54" stroke-width="1.2"/>
+  <rect x="20" y="20" width="1160" height="360" rx="7" fill="none" stroke="#7C3AED" stroke-width="0.6" stroke-opacity="0.35"/>
+
+  <!-- Imperial Gold Corner Brackets -->
+  <path d="M 12 36 L 12 12 L 36 12" fill="none" stroke="#D4AF37" stroke-width="2" stroke-linecap="square"/>
+  <circle cx="12" cy="12" r="2.5" fill="#F5D06F"/>
+
+  <path d="M 1164 12 L 1188 12 L 1188 36" fill="none" stroke="#D4AF37" stroke-width="2" stroke-linecap="square"/>
+  <circle cx="1188" cy="12" r="2.5" fill="#F5D06F"/>
+
+  <path d="M 12 364 L 12 388 L 36 388" fill="none" stroke="#D4AF37" stroke-width="2" stroke-linecap="square"/>
+  <circle cx="12" cy="388" r="2.5" fill="#F5D06F"/>
+
+  <path d="M 1164 388 L 1188 388 L 1188 364" fill="none" stroke="#D4AF37" stroke-width="2" stroke-linecap="square"/>
+  <circle cx="1188" cy="388" r="2.5" fill="#F5D06F"/>
+
+
+  <!-- Subtle orbital HUD arcs -->
+  <ellipse cx="600" cy="196" rx="450" ry="122" fill="none" stroke="#4B1FA8" stroke-width="1" stroke-dasharray="6 8" stroke-opacity="0.35"/>
+  <ellipse cx="600" cy="196" rx="330" ry="86" fill="none" stroke="#D4AF37" stroke-width="0.75" stroke-opacity="0.22"/>
+
+  <!-- Drifting starfield particles -->
+  
+    <circle cx="118" cy="108" r="1.8" fill="#F5D06F" opacity="0.2">
+      <animate attributeName="opacity" values="0.2;0.85;0.2" dur="5.2s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="translate" values="0 0; 0 -10; 0 0" dur="7.3s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="194" cy="290" r="1.4" fill="#A78BFA" opacity="0.15">
+      <animate attributeName="opacity" values="0.15;0.7;0.15" dur="6.7s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="translate" values="0 0; 0 10; 0 0" dur="9.4s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="256" cy="134" r="2" fill="#D4AF37" opacity="0.25">
+      <animate attributeName="opacity" values="0.25;0.9;0.25" dur="7.5s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="translate" values="0 0; 0 -10; 0 0" dur="10.5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="320" cy="318" r="1.3" fill="#F5D06F" opacity="0.2">
+      <animate attributeName="opacity" values="0.2;0.65;0.2" dur="4.9s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="translate" values="0 0; 0 10; 0 0" dur="6.9s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="388" cy="96" r="1.6" fill="#D4AF37" opacity="0.15">
+      <animate attributeName="opacity" values="0.15;0.75;0.15" dur="6.1s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="translate" values="0 0; 0 -10; 0 0" dur="8.5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="454" cy="336" r="1.8" fill="#A78BFA" opacity="0.2">
+      <animate attributeName="opacity" values="0.2;0.8;0.2" dur="8.3s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="translate" values="0 0; 0 10; 0 0" dur="11.6s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="742" cy="98" r="1.7" fill="#F5D06F" opacity="0.2">
+      <animate attributeName="opacity" values="0.2;0.8;0.2" dur="5.8s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="translate" values="0 0; 0 -10; 0 0" dur="8.1s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="814" cy="332" r="1.5" fill="#A78BFA" opacity="0.15">
+      <animate attributeName="opacity" values="0.15;0.7;0.15" dur="7.1s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="translate" values="0 0; 0 10; 0 0" dur="9.9s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="886" cy="128" r="2.1" fill="#D4AF37" opacity="0.25">
+      <animate attributeName="opacity" values="0.25;0.9;0.25" dur="6.4s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="translate" values="0 0; 0 -10; 0 0" dur="9.0s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="944" cy="298" r="1.4" fill="#F5D06F" opacity="0.2">
+      <animate attributeName="opacity" values="0.2;0.7;0.2" dur="5.5s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="translate" values="0 0; 0 10; 0 0" dur="7.7s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="1028" cy="114" r="1.9" fill="#D4AF37" opacity="0.2">
+      <animate attributeName="opacity" values="0.2;0.85;0.2" dur="7.9s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="translate" values="0 0; 0 -10; 0 0" dur="11.1s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="1084" cy="282" r="1.5" fill="#A78BFA" opacity="0.15">
+      <animate attributeName="opacity" values="0.15;0.75;0.15" dur="6.8s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="translate" values="0 0; 0 10; 0 0" dur="9.5s" repeatCount="indefinite"/>
+    </circle>
+
+  <!-- Top Telemetry Bar -->
+  <g font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" letter-spacing="1.6">
+    <circle cx="52" cy="44" r="4" fill="#D4AF37">
+      <animate attributeName="opacity" values="0.35;1;0.35" dur="2.4s" repeatCount="indefinite"/>
+    </circle>
+    <text x="66" y="48" fill="#9A92B5">IDENTITY // FOUNDER-ALPHA-01</text>
+    <text x="600" y="48" text-anchor="middle" font-weight="700" fill="#D4AF37">SINGULARITY HORIZON TECHNOLOGIES PVT. LTD. (SiHo)</text>
+    <text x="1152" y="48" text-anchor="end" fill="#9A92B5">LOC 31.25&#176;N 75.70&#176;E</text>
+  </g>
+  <line x1="48" y1="64" x2="1152" y2="64" stroke="#2D1C54" stroke-width="1"/>
+
+  <!-- Main Founder Name + Shimmer Sweep -->
+  <text x="600" y="148" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="56" font-weight="900" letter-spacing="12" fill="url(#hero-dark-title)" filter="url(#hero-dark-softglow)">DEBAJIT GOSWAMI</text>
+  <text x="600" y="148" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="56" font-weight="900" letter-spacing="12" fill="url(#hero-dark-shimmer)">DEBAJIT GOSWAMI</text>
+
+  <!-- Luminous Horizon Rule + Pulsing Gold Node -->
+  <line x1="180" y1="178" x2="1020" y2="178" stroke="url(#hero-dark-beam)" stroke-width="2"/>
+  <circle cx="600" cy="178" r="10" fill="none" stroke="#D4AF37" stroke-width="1" opacity="0.4">
+    <animate attributeName="r" values="6;16;6" dur="3.2s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.65;0;0.65" dur="3.2s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="600" cy="178" r="4.5" fill="#F5D06F">
+    <animate attributeName="r" values="3.8;6;3.8" dur="3.2s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Role and Company Line -->
+  <text x="600" y="218" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="800" letter-spacing="3.5" fill="#D4AF37">
+    FOUNDER &amp; CEO  &#8226;  SINGULARITY HORIZON TECHNOLOGIES
+  </text>
+
+  <!-- Looping SMIL Typewriter Pill -->
+  <g>
+    <rect x="284" y="246" width="632" height="46" rx="8" fill="#120C21" stroke="#4B1FA8" stroke-width="1.2"/>
+    <rect x="298" y="257" width="60" height="24" rx="4" fill="#261D09" stroke="#D4AF37" stroke-width="0.9"/>
+    <text x="328" y="273" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" fill="#F5D06F">ROLE</text>
+
+    <g clip-path="url(#hero-dark-tw-clip)">
+      <text x="374" y="275" text-anchor="start" textLength="504" lengthAdjust="spacing" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="14.5" font-weight="600" fill="#F4EFE6">AI Systems Engineer | Autonomous Workflows | Founder</text>
+    </g>
+
+    <!-- Synchronized Blinking Caret -->
+    <rect x="374" y="259" width="2.5" height="20" rx="1" fill="#F5D06F">
+      <animate attributeName="x"
+        values="374;882;882;374;374"
+        keyTimes="0;0.24;0.88;0.95;1"
+        dur="6.8s"
+        repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.49;0.5;0.99;1" dur="0.9s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <!-- Bottom Telemetry Bar -->
+  <line x1="48" y1="328" x2="1152" y2="328" stroke="#2D1C54" stroke-width="1"/>
+  <g font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" letter-spacing="1.6">
+    <text x="48" y="356" fill="#9A92B5">FLAGSHIP // <tspan fill="#C8BEDF" font-weight="700">ORION HELIX AI</tspan></text>
+    <text x="600" y="356" text-anchor="middle" fill="#9A92B5">PUNJAB, INDIA &#8226; B.TECH CSE (AI &amp; ML) '29</text>
+    <text x="1152" y="356" text-anchor="end" fill="#9A92B5">AXIOM // <tspan fill="#D4AF37" font-weight="700">SYSTEMS OVER DEMOS.</tspan></text>
+  </g>
+</svg>

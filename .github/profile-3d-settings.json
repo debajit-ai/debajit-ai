@@ -1,0 +1,36 @@
+[
+  {
+    "type": "normal",
+    "fileName": "profile-royal-dark.svg",
+    "backgroundColor": "#05030A",
+    "foregroundColor": "#F4EFE6",
+    "strongColor": "#F5D06F",
+    "weakColor": "#9A92B5",
+    "radarColor": "#7C3AED",
+    "growingAnimation": true,
+    "contribColors": [
+      "#1B1233",
+      "#4B1FA8",
+      "#7C3AED",
+      "#D4AF37",
+      "#F5D06F"
+    ]
+  },
+  {
+    "type": "normal",
+    "fileName": "profile-royal-light.svg",
+    "backgroundColor": "#FAF7F2",
+    "foregroundColor": "#140E1F",
+    "strongColor": "#7D5B07",
+    "weakColor": "#5B5273",
+    "radarColor": "#6D28D9",
+    "growingAnimation": true,
+    "contribColors": [
+      "#E6DDF5",
+      "#A78BFA",
+      "#6D28D9",
+      "#C89B24",
+      "#8A650C"
+    ]
+  }
+]

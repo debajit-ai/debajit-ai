@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 398" width="100%" role="img" aria-label="Engineering Command Center — Live GitHub Metrics and Top Languages">
+  
+  <defs>
+    <linearGradient id="stats-dark-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#05030A"/>
+      <stop offset="50%" stop-color="#0B0714"/>
+      <stop offset="100%" stop-color="#05030A"/>
+    </linearGradient>
+    <radialGradient id="stats-dark-glow" cx="50%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.36"/>
+      <stop offset="55%" stop-color="#4B1FA8" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#05030A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="stats-dark-royal" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4B1FA8"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+    <linearGradient id="stats-dark-gold-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F5D06F"/>
+      <stop offset="55%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#9F8028"/>
+    </linearGradient>
+    <linearGradient id="stats-dark-beam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7C3AED" stop-opacity="0"/>
+      <stop offset="25%" stop-color="#7C3AED" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#F5D06F" stop-opacity="1"/>
+      <stop offset="75%" stop-color="#7C3AED" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#7C3AED" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="stats-dark-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#261847" stroke-width="0.75" stroke-opacity="0.32"/>
+    </pattern>
+    <filter id="stats-dark-softglow" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+  </defs>
+
+  <rect width="1200" height="398" rx="12" fill="url(#stats-dark-bg)"/>
+  <rect width="1200" height="398" rx="12" fill="url(#stats-dark-grid)"/>
+  <rect width="1200" height="398" rx="12" fill="url(#stats-dark-glow)"/>
+
+  <!-- Double hairline chassis -->
+  <rect x="16" y="16" width="1168" height="366" rx="10" fill="none" stroke="#2D1C54" stroke-width="1.2"/>
+  <rect x="20" y="20" width="1160" height="358" rx="7" fill="none" stroke="#7C3AED" stroke-width="0.6" stroke-opacity="0.35"/>
+
+  <!-- Imperial Gold Corner Brackets -->
+  <path d="M 12 36 L 12 12 L 36 12" fill="none" stroke="#D4AF37" stroke-width="2" stroke-linecap="square"/>
+  <circle cx="12" cy="12" r="2.5" fill="#F5D06F"/>
+
+  <path d="M 1164 12 L 1188 12 L 1188 36" fill="none" stroke="#D4AF37" stroke-width="2" stroke-linecap="square"/>
+  <circle cx="1188" cy="12" r="2.5" fill="#F5D06F"/>
+
+  <path d="M 12 362 L 12 386 L 36 386" fill="none" stroke="#D4AF37" stroke-width="2" stroke-linecap="square"/>
+  <circle cx="12" cy="386" r="2.5" fill="#F5D06F"/>
+
+  <path d="M 1164 386 L 1188 386 L 1188 362" fill="none" stroke="#D4AF37" stroke-width="2" stroke-linecap="square"/>
+  <circle cx="1188" cy="386" r="2.5" fill="#F5D06F"/>
+
+  
+  <g transform="translate(48, 48)">
+    <polygon points="8,2 16,10 8,18 0,10" fill="#D4AF37" />
+    <polygon points="8,5 13,10 8,15 3,10" fill="#F5D06F" />
+    <text x="28" y="16" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="800" letter-spacing="2.5" fill="#F4EFE6">ENGINEERING COMMAND CENTER // LIVE TELEMETRY</text>
+    <text x="28" y="38" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" letter-spacing="1.2" fill="#9A92B5">@DEBAJIT-AI · 10 REPOS · 12 FOLLOWERS · SYNCED 2026-12-05</text>
+  </g>
+  <g transform="translate(986.8, 48)">
+    <rect width="165.2" height="32" rx="6" fill="#221442" stroke="#7C3AED" stroke-width="1"/>
+    <circle cx="15" cy="16" r="4" fill="#D4AF37">
+      <animate attributeName="opacity" values="0.45;1;0.45" dur="2.8s" repeatCount="indefinite"/>
+    </circle>
+    <text x="92.6" y="20" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" letter-spacing="1.2" fill="#DDD6FE">PUBLIC REST LIVE</text>
+  </g>
+  <line x1="48" y1="100" x2="1152" y2="100" stroke="#2D1C54" stroke-width="1"/>
+
+
+  
+    <g transform="translate(48, 120)">
+      <rect width="214" height="114" rx="8" fill="#120C21" stroke="#2D1C54" stroke-width="1.2"/>
+      <rect x="0" y="0" width="214" height="3" rx="1.5" fill="#F5D06F"/>
+      <text x="16" y="26" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#9A92B5">CONTRIBUTIONS (1Y)</text>
+      <text x="16" y="68" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="32" font-weight="900" fill="#F5D06F">755</text>
+      <text x="16" y="96" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#C8BEDF">145 ACTIVE DAYS</text>
+      
+    </g>
+    <g transform="translate(276, 120)">
+      <rect width="214" height="114" rx="8" fill="#120C21" stroke="#D4AF37" stroke-width="1.2"/>
+      <rect x="0" y="0" width="214" height="3" rx="1.5" fill="#D4AF37"/>
+      <text x="16" y="26" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#9A92B5">CURRENT STREAK</text>
+      <text x="16" y="68" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="32" font-weight="900" fill="#F4EFE6">0d</text>
+      <text x="16" y="96" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#D4AF37">STANDBY · NEXT PUSH</text>
+      <circle cx="176" cy="56" r="25" fill="none" stroke="#2D1C54" stroke-width="4" stroke-dasharray="4 4"/>
+       <circle cx="176" cy="56" r="15" fill="none" stroke="#D4AF37" stroke-width="1" stroke-opacity="0.55"/>
+       <circle cx="176" cy="56" r="4" fill="#D4AF37">
+         <animate attributeName="opacity" values="0.35;1;0.35" dur="3s" repeatCount="indefinite"/>
+       </circle>
+    </g>
+    <g transform="translate(504, 120)">
+      <rect width="214" height="114" rx="8" fill="#120C21" stroke="#2D1C54" stroke-width="1.2"/>
+      <rect x="0" y="0" width="214" height="3" rx="1.5" fill="#A78BFA"/>
+      <text x="16" y="26" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#9A92B5">LONGEST STREAK</text>
+      <text x="16" y="68" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="32" font-weight="900" fill="#F4EFE6">44d</text>
+      <text x="16" y="96" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#C8BEDF">05-25 → 07-07</text>
+      
+    </g>
+    <g transform="translate(48, 248)">
+      <rect width="214" height="114" rx="8" fill="#120C21" stroke="#2D1C54" stroke-width="1.2"/>
+      <rect x="0" y="0" width="214" height="3" rx="1.5" fill="#D4AF37"/>
+      <text x="16" y="26" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#9A92B5">TOTAL STARS</text>
+      <text x="16" y="68" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="32" font-weight="900" fill="#F5D06F">18</text>
+      <text x="16" y="96" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#C8BEDF">10 PUBLIC REPOS</text>
+      
+    </g>
+    <g transform="translate(276, 248)">
+      <rect width="214" height="114" rx="8" fill="#120C21" stroke="#2D1C54" stroke-width="1.2"/>
+      <rect x="0" y="0" width="214" height="3" rx="1.5" fill="#A78BFA"/>
+      <text x="16" y="26" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#9A92B5">PUBLIC COMMITS</text>
+      <text x="16" y="68" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="32" font-weight="900" fill="#F4EFE6">280</text>
+      <text x="16" y="96" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#C8BEDF">VERIFIED AUTHORED</text>
+      
+    </g>
+    <g transform="translate(504, 248)">
+      <rect width="214" height="114" rx="8" fill="#120C21" stroke="#2D1C54" stroke-width="1.2"/>
+      <rect x="0" y="0" width="214" height="3" rx="1.5" fill="#D4AF37"/>
+      <text x="16" y="26" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#9A92B5">PULL REQUESTS</text>
+      <text x="16" y="68" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="32" font-weight="900" fill="#F4EFE6">26</text>
+      <text x="16" y="96" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#C8BEDF">12 FOLLOWERS</text>
+      
+    </g>
+
+  <!-- Right Panel: Top Languages -->
+  <g transform="translate(744, 120)">
+    <rect width="408" height="242" rx="8" fill="#120C21" stroke="#4B1FA8" stroke-width="1.2"/>
+    <text x="20" y="28" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" letter-spacing="1.4" fill="#D4AF37">TOP LANGUAGES // OWNED REPOS</text>
+    <text x="388" y="28" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#9A92B5">NON-FORK</text>
+
+    <g transform="translate(20, 44)">
+      <clipPath id="stats-dark-bar-clip">
+        <rect width="368" height="12" rx="4"/>
+      </clipPath>
+      <g clip-path="url(#stats-dark-bar-clip)">
+        <rect x="0" y="0" width="228" height="12" rx="4" fill="#F5D06F"/><rect x="228" y="0" width="95" height="12" rx="0" fill="#7C3AED"/><rect x="323" y="0" width="29" height="12" rx="0" fill="#D4AF37"/><rect x="352" y="0" width="12" height="12" rx="0" fill="#A78BFA"/><rect x="364" y="0" width="4" height="12" rx="0" fill="#9A92B5"/>
+      </g>
+      
+      <g transform="translate(0, 94)">
+        <circle cx="8" cy="-4" r="5" fill="#F5D06F"/>
+        <text x="22" y="0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#F4EFE6">TypeScript</text>
+        <text x="275" y="0" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#9A92B5">2.00 MB</text>
+        <text x="368" y="0" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#D4AF37">62.0%</text>
+      </g>
+      <g transform="translate(0, 126)">
+        <circle cx="8" cy="-4" r="5" fill="#7C3AED"/>
+        <text x="22" y="0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#F4EFE6">Python</text>
+        <text x="275" y="0" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#9A92B5">832.9 KB</text>
+        <text x="368" y="0" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#F4EFE6">25.8%</text>
+      </g>
+      <g transform="translate(0, 158)">
+        <circle cx="8" cy="-4" r="5" fill="#D4AF37"/>
+        <text x="22" y="0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#F4EFE6">HTML</text>
+        <text x="275" y="0" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#9A92B5">253.0 KB</text>
+        <text x="368" y="0" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#F4EFE6">7.8%</text>
+      </g>
+      <g transform="translate(0, 190)">
+        <circle cx="8" cy="-4" r="5" fill="#A78BFA"/>
+        <text x="22" y="0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#F4EFE6">JavaScript</text>
+        <text x="275" y="0" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#9A92B5">106.4 KB</text>
+        <text x="368" y="0" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#F4EFE6">3.3%</text>
+      </g>
+      <g transform="translate(0, 222)">
+        <circle cx="8" cy="-4" r="5" fill="#9A92B5"/>
+        <text x="22" y="0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#F4EFE6">CSS</text>
+        <text x="275" y="0" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#9A92B5">32.8 KB</text>
+        <text x="368" y="0" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#F4EFE6">1.0%</text>
+      </g>
+    </g>
+  </g>
+</svg>
