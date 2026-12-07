@@ -145,6 +145,22 @@ All five product initiatives originate under **Singularity Horizon Technologies 
 
 ---
 
+## 3D CONTRIBUTION TIMELINE
+
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile-3d-contrib/profile-royal-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile-3d-contrib/profile-royal-light.svg" />
+  <img src="profile-3d-contrib/profile-royal-dark.svg" alt="3D Contribution Timeline — Isometric GitHub activity city, contribution radar, and language breakdown in the Royal Command Deck theme" width="100%" />
+</picture>
+
+</div>
+
+*Generated daily via `yoshi389111/github-profile-3d-contrib` (`v0.9.3`) with [`.github/profile-3d-settings.json`](.github/profile-3d-settings.json) and post-processed by [`scripts/postprocess_3d_contrib.mjs`](scripts/postprocess_3d_contrib.mjs).*
+
+---
+
 ## TECH STACK
 
 <div align="center">

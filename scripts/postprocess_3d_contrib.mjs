@@ -143,11 +143,11 @@ function remapPieAndInlineColors(svgText, cfg) {
     return colorMap.get(key);
   };
 
-  // 1. Remap legend marker rects inside pie chart (they carry fill="<langColor>" class="stroke-bg")
-  let out = svgText.replace(
-    /(<rect\b[^>]*\bfill=")([^"]+)("[^>]*\bclass="stroke-bg"[^>]*>)/gi,
-    (_, pre, color, post) => `${pre}${getRoyalReplacement(color)}${post}`
-  );
+  // 1. Remap legend marker rects inside pie chart (handle any attribute ordering)
+  let out = svgText.replace(/<rect\b[^>]*>/gi, (tag) => {
+    if (!/\bclass="stroke-bg"/i.test(tag)) return tag;
+    return tag.replace(/\bfill="([^"]+)"/i, (_, color) => `fill="${getRoyalReplacement(color)}"`);
+  });
 
   // 2. Remap pie slice paths (<path ... style="fill: <langColor>;" ...>)
   out = out.replace(

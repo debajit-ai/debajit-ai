@@ -27,4 +27,4 @@ GitHub renders `README.md` and runs scheduled `cron` workflows only from the rep
 2. Open **`debajit-ai/debajit-ai` → Actions → Update Profile Command Center**.
 3. Click **Run workflow** → select `main` → click **Run workflow**.
 
-The workflow will query GraphQL, update `assets/stats-overview-*.svg`, `assets/stats-heatmap-*.svg`, `assets/repo-card-*.svg`, and the `FEATURED_REPOS` block in `README.md` only when changes exist.
+The workflow will query GraphQL and update `profile-3d-contrib/profile-royal-dark.svg`, `profile-3d-contrib/profile-royal-light.svg`, `assets/stats-overview-*.svg`, `assets/stats-heatmap-*.svg`, `assets/repo-card-*.svg`, and the `FEATURED_REPOS` block in `README.md` only when changes exist.
