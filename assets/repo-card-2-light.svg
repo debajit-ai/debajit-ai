@@ -73,7 +73,7 @@
   
   <g transform="translate(450, 30)">
     <rect width="110" height="24" rx="4" fill="#FBF3DC" stroke="#B88E1E" stroke-width="1"/>
-    <text x="55" y="16" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" letter-spacing="0.8" fill="#755509">PINNED · KEY</text>
+    <text x="55" y="16" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" letter-spacing="0.8" fill="#755509">FEATURED</text>
   </g>
 
 

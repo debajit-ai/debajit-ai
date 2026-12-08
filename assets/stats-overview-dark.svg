@@ -66,14 +66,14 @@
     <polygon points="8,2 16,10 8,18 0,10" fill="#D4AF37" />
     <polygon points="8,5 13,10 8,15 3,10" fill="#F5D06F" />
     <text x="28" y="16" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="800" letter-spacing="2.5" fill="#F4EFE6">ENGINEERING COMMAND CENTER // LIVE TELEMETRY</text>
-    <text x="28" y="38" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" letter-spacing="1.2" fill="#9A92B5">@DEBAJIT-AI · 10 REPOS · 12 FOLLOWERS · SYNCED 2026-12-05</text>
+    <text x="28" y="38" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" letter-spacing="1.2" fill="#9A92B5">@DEBAJIT-AI · 10 REPOS · 12 FOLLOWERS · SYNCED 2026-12-08</text>
   </g>
-  <g transform="translate(986.8, 48)">
-    <rect width="165.2" height="32" rx="6" fill="#221442" stroke="#7C3AED" stroke-width="1"/>
+  <g transform="translate(1002, 48)">
+    <rect width="150" height="32" rx="6" fill="#221442" stroke="#7C3AED" stroke-width="1"/>
     <circle cx="15" cy="16" r="4" fill="#D4AF37">
       <animate attributeName="opacity" values="0.45;1;0.45" dur="2.8s" repeatCount="indefinite"/>
     </circle>
-    <text x="92.6" y="20" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" letter-spacing="1.2" fill="#DDD6FE">PUBLIC REST LIVE</text>
+    <text x="85" y="20" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" letter-spacing="1.2" fill="#DDD6FE">GRAPHQL LIVE</text>
   </g>
   <line x1="48" y1="100" x2="1152" y2="100" stroke="#2D1C54" stroke-width="1"/>
 
@@ -83,21 +83,21 @@
       <rect width="214" height="114" rx="8" fill="#120C21" stroke="#2D1C54" stroke-width="1.2"/>
       <rect x="0" y="0" width="214" height="3" rx="1.5" fill="#F5D06F"/>
       <text x="16" y="26" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#9A92B5">CONTRIBUTIONS (1Y)</text>
-      <text x="16" y="68" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="32" font-weight="900" fill="#F5D06F">755</text>
-      <text x="16" y="96" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#C8BEDF">145 ACTIVE DAYS</text>
+      <text x="16" y="68" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="32" font-weight="900" fill="#F5D06F">757</text>
+      <text x="16" y="96" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#C8BEDF">147 ACTIVE DAYS</text>
       
     </g>
     <g transform="translate(276, 120)">
       <rect width="214" height="114" rx="8" fill="#120C21" stroke="#D4AF37" stroke-width="1.2"/>
-      <rect x="0" y="0" width="214" height="3" rx="1.5" fill="#D4AF37"/>
+      <rect x="0" y="0" width="214" height="3" rx="1.5" fill="#F5D06F"/>
       <text x="16" y="26" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#9A92B5">CURRENT STREAK</text>
-      <text x="16" y="68" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="32" font-weight="900" fill="#F4EFE6">0d</text>
-      <text x="16" y="96" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#D4AF37">STANDBY · NEXT PUSH</text>
-      <circle cx="176" cy="56" r="25" fill="none" stroke="#2D1C54" stroke-width="4" stroke-dasharray="4 4"/>
-       <circle cx="176" cy="56" r="15" fill="none" stroke="#D4AF37" stroke-width="1" stroke-opacity="0.55"/>
-       <circle cx="176" cy="56" r="4" fill="#D4AF37">
-         <animate attributeName="opacity" values="0.35;1;0.35" dur="3s" repeatCount="indefinite"/>
-       </circle>
+      <text x="16" y="68" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="32" font-weight="900" fill="#F4EFE6">2d</text>
+      <text x="16" y="96" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#C8BEDF">SINCE DEC 06, 2026</text>
+      <circle cx="176" cy="56" r="25" fill="none" stroke="#2D1C54" stroke-width="5"/>
+       <circle cx="176" cy="56" r="25" fill="none" stroke="#F5D06F" stroke-width="5"
+         stroke-dasharray="8.0 157.1" stroke-linecap="round"
+         transform="rotate(-90 176 56)"/>
+       <circle cx="176" cy="56" r="4" fill="#F5D06F"/>
     </g>
     <g transform="translate(504, 120)">
       <rect width="214" height="114" rx="8" fill="#120C21" stroke="#2D1C54" stroke-width="1.2"/>
@@ -118,8 +118,8 @@
     <g transform="translate(276, 248)">
       <rect width="214" height="114" rx="8" fill="#120C21" stroke="#2D1C54" stroke-width="1.2"/>
       <rect x="0" y="0" width="214" height="3" rx="1.5" fill="#A78BFA"/>
-      <text x="16" y="26" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#9A92B5">PUBLIC COMMITS</text>
-      <text x="16" y="68" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="32" font-weight="900" fill="#F4EFE6">280</text>
+      <text x="16" y="26" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#9A92B5">COMMITS (1Y)</text>
+      <text x="16" y="68" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="32" font-weight="900" fill="#F4EFE6">716</text>
       <text x="16" y="96" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#C8BEDF">VERIFIED AUTHORED</text>
       
     </g>
@@ -127,7 +127,7 @@
       <rect width="214" height="114" rx="8" fill="#120C21" stroke="#2D1C54" stroke-width="1.2"/>
       <rect x="0" y="0" width="214" height="3" rx="1.5" fill="#D4AF37"/>
       <text x="16" y="26" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#9A92B5">PULL REQUESTS</text>
-      <text x="16" y="68" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="32" font-weight="900" fill="#F4EFE6">26</text>
+      <text x="16" y="68" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="32" font-weight="900" fill="#F4EFE6">27</text>
       <text x="16" y="96" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#C8BEDF">12 FOLLOWERS</text>
       
     </g>
@@ -143,32 +143,32 @@
         <rect width="368" height="12" rx="4"/>
       </clipPath>
       <g clip-path="url(#stats-dark-bar-clip)">
-        <rect x="0" y="0" width="228" height="12" rx="4" fill="#F5D06F"/><rect x="228" y="0" width="95" height="12" rx="0" fill="#7C3AED"/><rect x="323" y="0" width="29" height="12" rx="0" fill="#D4AF37"/><rect x="352" y="0" width="12" height="12" rx="0" fill="#A78BFA"/><rect x="364" y="0" width="4" height="12" rx="0" fill="#9A92B5"/>
+        <rect x="0" y="0" width="221" height="12" rx="4" fill="#F5D06F"/><rect x="221" y="0" width="92" height="12" rx="0" fill="#7C3AED"/><rect x="313" y="0" width="28" height="12" rx="0" fill="#D4AF37"/><rect x="341" y="0" width="23" height="12" rx="0" fill="#A78BFA"/><rect x="364" y="0" width="4" height="12" rx="0" fill="#9A92B5"/>
       </g>
       
       <g transform="translate(0, 94)">
         <circle cx="8" cy="-4" r="5" fill="#F5D06F"/>
         <text x="22" y="0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#F4EFE6">TypeScript</text>
         <text x="275" y="0" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#9A92B5">2.00 MB</text>
-        <text x="368" y="0" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#D4AF37">62.0%</text>
+        <text x="368" y="0" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#D4AF37">60.1%</text>
       </g>
       <g transform="translate(0, 126)">
         <circle cx="8" cy="-4" r="5" fill="#7C3AED"/>
         <text x="22" y="0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#F4EFE6">Python</text>
         <text x="275" y="0" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#9A92B5">832.9 KB</text>
-        <text x="368" y="0" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#F4EFE6">25.8%</text>
+        <text x="368" y="0" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#F4EFE6">25.0%</text>
       </g>
       <g transform="translate(0, 158)">
         <circle cx="8" cy="-4" r="5" fill="#D4AF37"/>
         <text x="22" y="0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#F4EFE6">HTML</text>
         <text x="275" y="0" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#9A92B5">253.0 KB</text>
-        <text x="368" y="0" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#F4EFE6">7.8%</text>
+        <text x="368" y="0" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#F4EFE6">7.6%</text>
       </g>
       <g transform="translate(0, 190)">
         <circle cx="8" cy="-4" r="5" fill="#A78BFA"/>
         <text x="22" y="0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#F4EFE6">JavaScript</text>
-        <text x="275" y="0" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#9A92B5">106.4 KB</text>
-        <text x="368" y="0" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#F4EFE6">3.3%</text>
+        <text x="275" y="0" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#9A92B5">208.9 KB</text>
+        <text x="368" y="0" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#F4EFE6">6.3%</text>
       </g>
       <g transform="translate(0, 222)">
         <circle cx="8" cy="-4" r="5" fill="#9A92B5"/>
