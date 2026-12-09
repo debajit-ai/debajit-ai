@@ -66,7 +66,7 @@
     <polygon points="8,2 16,10 8,18 0,10" fill="#7D5B07" />
     <polygon points="8,5 13,10 8,15 3,10" fill="#B88E1E" />
     <text x="28" y="16" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="800" letter-spacing="2.5" fill="#140E1F">ENGINEERING COMMAND CENTER // LIVE TELEMETRY</text>
-    <text x="28" y="38" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" letter-spacing="1.2" fill="#5B5273">@DEBAJIT-AI · 10 REPOS · 12 FOLLOWERS · SYNCED 2026-12-08</text>
+    <text x="28" y="38" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" letter-spacing="1.2" fill="#5B5273">@DEBAJIT-AI · 10 REPOS · 12 FOLLOWERS · SYNCED 2026-12-09</text>
   </g>
   <g transform="translate(1002, 48)">
     <rect width="150" height="32" rx="6" fill="#EFE9FC" stroke="#7C3AED" stroke-width="1"/>
@@ -89,15 +89,15 @@
     </g>
     <g transform="translate(276, 120)">
       <rect width="214" height="114" rx="8" fill="#F6F1FC" stroke="#7D5B07" stroke-width="1.2"/>
-      <rect x="0" y="0" width="214" height="3" rx="1.5" fill="#B88E1E"/>
+      <rect x="0" y="0" width="214" height="3" rx="1.5" fill="#7D5B07"/>
       <text x="16" y="26" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#5B5273">CURRENT STREAK</text>
-      <text x="16" y="68" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="32" font-weight="900" fill="#140E1F">2d</text>
-      <text x="16" y="96" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#3A2F52">SINCE DEC 06, 2026</text>
-      <circle cx="176" cy="56" r="25" fill="none" stroke="#D7C9EE" stroke-width="5"/>
-       <circle cx="176" cy="56" r="25" fill="none" stroke="#B88E1E" stroke-width="5"
-         stroke-dasharray="8.0 157.1" stroke-linecap="round"
-         transform="rotate(-90 176 56)"/>
-       <circle cx="176" cy="56" r="4" fill="#B88E1E"/>
+      <text x="16" y="68" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="32" font-weight="900" fill="#140E1F">0d</text>
+      <text x="16" y="96" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#7D5B07">STANDBY · NEXT PUSH</text>
+      <circle cx="176" cy="56" r="25" fill="none" stroke="#D7C9EE" stroke-width="4" stroke-dasharray="4 4"/>
+       <circle cx="176" cy="56" r="15" fill="none" stroke="#7D5B07" stroke-width="1" stroke-opacity="0.55"/>
+       <circle cx="176" cy="56" r="4" fill="#7D5B07">
+         <animate attributeName="opacity" values="0.35;1;0.35" dur="3s" repeatCount="indefinite"/>
+       </circle>
     </g>
     <g transform="translate(504, 120)">
       <rect width="214" height="114" rx="8" fill="#F6F1FC" stroke="#D7C9EE" stroke-width="1.2"/>
