@@ -32,12 +32,12 @@
 <!-- PROJECTS:START -->
 <div align="center">
 
-<a href="https://github.com/debajit-ai/SmartParkE.V"><img src="assets/project-1.svg" alt="SmartParkE.V — Smart EV parking and charging management platform built during a 24-hour hackathon featuring real-time parking visualization, charging dashboards, booking systems, and futuristic UI/UX." width="415" /></a>
+<a href="https://github.com/debajit-ai/debajit-ai"><img src="assets/project-1.svg" alt="debajit-ai — AI Systems Engineer • Founder of SINGULARITY HORIZON" width="415" /></a>
 <a href="https://github.com/debajit-ai/orion-helix-showcase"><img src="assets/project-2.svg" alt="orion-helix-showcase — Public architecture, roadmap, and showcase for ORION HELIX AI." width="415" /></a>
-<a href="https://github.com/debajit-ai/CampVion"><img src="assets/project-3.svg" alt="CampVion — An agentic AI assistant for multi-step campus service workflows, featuring tool orchestration, failure recovery, human approval, and execution tracing." width="415" /></a>
-<a href="https://github.com/debajit-ai/debajit-goswami-portfolio"><img src="assets/project-4.svg" alt="debajit-goswami-portfolio — A cinematic AAA cyberpunk portfolio built with Next.js, React Three Fiber, Three.js and modern web technologies." width="415" /></a>
-<a href="https://github.com/debajit-ai/goswamidebajitsbm-stack.github.io"><img src="assets/project-5.svg" alt="goswamidebajitsbm-stack.github.io — Pinned repository" width="415" /></a>
-<a href="https://github.com/debajit-ai/academic-communication-system"><img src="assets/project-6.svg" alt="academic-communication-system — ACS: a 3D-first academic communication platform that makes faculty-student communication outside class predictable, with course FAQs, question triage, 15-minute cabin-hour booking and CR digests. Built with React, Vite, Three.js and Framer Motion." width="415" /></a>
+<a href="https://github.com/debajit-ai/SmartParkE.V"><img src="assets/project-3.svg" alt="SmartParkE.V — Smart EV parking and charging management platform built during a 24-hour hackathon featuring real-time parking visualization, charging dashboards, booking systems, and futuristic UI/UX." width="415" /></a>
+<a href="https://github.com/debajit-ai/goswamidebajitsbm-stack.github.io"><img src="assets/project-4.svg" alt="goswamidebajitsbm-stack.github.io — Pinned repository" width="415" /></a>
+<a href="https://github.com/debajit-ai/debajit-goswami-portfolio"><img src="assets/project-5.svg" alt="debajit-goswami-portfolio — A cinematic AAA cyberpunk portfolio built with Next.js, React Three Fiber, Three.js and modern web technologies." width="415" /></a>
+<a href="https://github.com/debajit-ai/CampVion"><img src="assets/project-6.svg" alt="CampVion — An agentic AI assistant for multi-step campus service workflows, featuring tool orchestration, failure recovery, human approval, and execution tracing." width="415" /></a>
 
 </div>
 <!-- PROJECTS:END -->

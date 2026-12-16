@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 452 164" width="100%" role="img" aria-label="Pinned repository SmartParkE.V: Smart EV parking &amp; charging management platform built during a 24-hour hackathon featuring real-time parking visualization, charging dashboards, booking systems, and futuristic UI/UX.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 452 164" width="100%" role="img" aria-label="Pinned repository debajit-ai: AI Systems Engineer • Founder of SINGULARITY HORIZON">
   <defs>
     
     <pattern id="prj1-scan" width="4" height="4" patternUnits="userSpaceOnUse">
@@ -58,8 +58,8 @@
       <rect x="0" y="1" width="10" height="12" fill="none" stroke="#d4af37" stroke-width="1.4"/>
       <rect x="3" y="4" width="4" height="2" fill="#ff1f3d"/>
       <rect x="3" y="8" width="4" height="2" fill="#ff1f3d"/>
-      <text x="18" y="12" font-family="'Courier New', Courier, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="14.5" font-weight="700" fill="#ff1f3d">SmartParkE.V</text>
-      <text class="glitch-ghost prj1-g" x="18" y="12" font-family="'Courier New', Courier, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="14.5" font-weight="700" fill="#d4af37">SmartParkE.V</text>
+      <text x="18" y="12" font-family="'Courier New', Courier, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="14.5" font-weight="700" fill="#ff1f3d">debajit-ai</text>
+      <text class="glitch-ghost prj1-g" x="18" y="12" font-family="'Courier New', Courier, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="14.5" font-weight="700" fill="#d4af37">debajit-ai</text>
     </g>
 
     <!-- Top-right public pill + pixel pips -->
@@ -67,14 +67,14 @@
     <text x="403" y="33" text-anchor="middle" font-family="'Courier New', Courier, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" fill="#7d6b6f">public</text>
 
     <!-- Description -->
-    <text x="18" y="68" font-family="'Courier New', Courier, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12" fill="#e8e8e8">Smart EV parking &amp; charging management platform</text>
-    <text x="18" y="88" font-family="'Courier New', Courier, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12" fill="#c4b6b9">built during a 24-hour hackathon featuring re...</text>
+    <text x="18" y="68" font-family="'Courier New', Courier, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12" fill="#e8e8e8">AI Systems Engineer • Founder of SINGULARITY</text>
+    <text x="18" y="88" font-family="'Courier New', Courier, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12" fill="#c4b6b9">HORIZON</text>
 
     <!-- Bottom divider and metadata -->
     <line x1="18" y1="116" x2="434" y2="116" stroke="#24060d" stroke-width="1"/>
     <g transform="translate(18, 140)" font-family="'Courier New', Courier, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12">
-      <rect x="0" y="-9" width="9" height="9" fill="#ff1f3d"/>
-      <text x="16" y="0" font-weight="700" fill="#e8e8e8">HTML</text>
+      <rect x="0" y="-9" width="9" height="9" fill="#c4b6b9"/>
+      <text x="16" y="0" font-weight="700" fill="#e8e8e8">Docs</text>
 
       <!-- Gold Star -->
       <polygon points="154,-10 156.2,-5.5 161,-4.8 157.5,-1.4 158.4,3.4 154,1 149.6,3.4 150.5,-1.4 147,-4.8 151.8,-5.5" fill="#d4af37"/>
