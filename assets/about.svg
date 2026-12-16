@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 238" width="100%" role="img" aria-label="About Debajit styled as git log graph">
+  <defs>
+    
+    <pattern id="ab-scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#ff1f3d" fill-opacity="0.045"/>
+      <rect y="2" width="4" height="1" fill="#000000" fill-opacity="0.35"/>
+    </pattern>
+    <filter id="ab-glow" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="2.5" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <clipPath id="ab-clip-0"><rect x="52" y="22" width="0" height="24"><animate attributeName="width" from="0" to="848" dur="0.5s" begin="0.08s" fill="freeze"/></rect></clipPath><clipPath id="ab-clip-1"><rect x="52" y="64" width="0" height="24"><animate attributeName="width" from="0" to="848" dur="0.5s" begin="0.32s" fill="freeze"/></rect></clipPath><clipPath id="ab-clip-2"><rect x="52" y="106" width="0" height="24"><animate attributeName="width" from="0" to="848" dur="0.5s" begin="0.56s" fill="freeze"/></rect></clipPath><clipPath id="ab-clip-3"><rect x="52" y="148" width="0" height="24"><animate attributeName="width" from="0" to="848" dur="0.5s" begin="0.8s" fill="freeze"/></rect></clipPath><clipPath id="ab-clip-4"><rect x="52" y="190" width="0" height="24"><animate attributeName="width" from="0" to="848" dur="0.5s" begin="1.04s" fill="freeze"/></rect></clipPath>
+  </defs>
+  <style>
+    @media (prefers-reduced-motion: reduce) {
+      clipPath rect { width: 848px !important; }
+    }
+    
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+      .reveal-static { opacity: 1 !important; transform: none !important; }
+      .glitch-ghost, .scan-sweep { display: none !important; }
+    }
+  </style>
+  <rect width="920" height="238" fill="#000000"/>
+  <rect width="920" height="238" fill="url(#ab-scan)"/>
+  <rect x="1" y="1" width="918" height="236" fill="none" stroke="#24060d" stroke-width="1"/>
+  <rect x="1" y="1" width="10" height="2" fill="#ff1f3d"/><rect x="1" y="1" width="2" height="10" fill="#ff1f3d"/><rect x="909" y="1" width="10" height="2" fill="#d4af37"/><rect x="917" y="1" width="2" height="10" fill="#d4af37"/><rect x="1" y="235" width="10" height="2" fill="#d4af37"/><rect x="1" y="227" width="2" height="10" fill="#d4af37"/><rect x="909" y="235" width="10" height="2" fill="#ff1f3d"/><rect x="917" y="227" width="2" height="10" fill="#ff1f3d"/>
+
+  <!-- Vertical red git commit graph rail -->
+  <line x1="29" y1="34" x2="29" y2="34" stroke="#dc0a2d" stroke-width="2">
+    <animate attributeName="y2" from="34" to="202" dur="1.75s" begin="0.1s" fill="freeze"/>
+  </line>
+
+  
+  <g>
+    <rect x="23" y="28" width="12" height="12" fill="#000000" stroke="#ff1f3d" stroke-width="2"/><rect x="27" y="32" width="4" height="4" fill="#d4af37"/>
+    <g clip-path="url(#ab-clip-0)" class="reveal-static">
+      <text x="54" y="38" font-family="'Courier New', Courier, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="13.5">
+        <tspan fill="#d4af37" font-weight="700">a7c4e1b</tspan> <tspan fill="#ff1f3d" font-weight="700">(HEAD -&gt; main)</tspan>
+        <tspan fill="#e8e8e8">  Founder &amp; CEO of Singularity Horizon Technologies Pvt. Ltd.</tspan>
+      </text>
+      <text x="896" y="38" text-anchor="end" font-family="'Courier New', Courier, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" fill="#7d6b6f">active</text>
+    </g>
+  </g>
+  <g>
+    <rect x="24" y="71" width="10" height="10" fill="#dc0a2d"/><rect x="27" y="74" width="4" height="4" fill="#ff5c72" opacity="0.7"/>
+    <g clip-path="url(#ab-clip-1)" class="reveal-static">
+      <text x="54" y="80" font-family="'Courier New', Courier, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="13.5">
+        <tspan fill="#dc0a2d" font-weight="700">8f2d904</tspan>
+        <tspan fill="#e8e8e8">  co-founded Singularity Horizon with Divyanshu Sisodiya</tspan>
+      </text>
+      <text x="896" y="80" text-anchor="end" font-family="'Courier New', Courier, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" fill="#7d6b6f">co-founder</text>
+    </g>
+  </g>
+  <g>
+    <rect x="24" y="113" width="10" height="10" fill="#dc0a2d"/><rect x="27" y="116" width="4" height="4" fill="#ff5c72" opacity="0.7"/>
+    <g clip-path="url(#ab-clip-2)" class="reveal-static">
+      <text x="54" y="122" font-family="'Courier New', Courier, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="13.5">
+        <tspan fill="#dc0a2d" font-weight="700">5e9b31a</tspan>
+        <tspan fill="#e8e8e8">  building the company independently while studying</tspan>
+      </text>
+      <text x="896" y="122" text-anchor="end" font-family="'Courier New', Courier, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" fill="#7d6b6f">indie</text>
+    </g>
+  </g>
+  <g>
+    <rect x="24" y="155" width="10" height="10" fill="#dc0a2d"/><rect x="27" y="158" width="4" height="4" fill="#ff5c72" opacity="0.7"/>
+    <g clip-path="url(#ab-clip-3)" class="reveal-static">
+      <text x="54" y="164" font-family="'Courier New', Courier, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="13.5">
+        <tspan fill="#dc0a2d" font-weight="700">3c7a0f2</tspan>
+        <tspan fill="#e8e8e8">  B.Tech CSE (AI &amp; ML) student at Lovely Professional University</tspan>
+      </text>
+      <text x="896" y="164" text-anchor="end" font-family="'Courier New', Courier, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" fill="#7d6b6f">2025-2029</text>
+    </g>
+  </g>
+  <g>
+    <rect x="24" y="197" width="10" height="10" fill="#dc0a2d"/><rect x="27" y="200" width="4" height="4" fill="#ff5c72" opacity="0.7"/>
+    <g clip-path="url(#ab-clip-4)" class="reveal-static">
+      <text x="54" y="206" font-family="'Courier New', Courier, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="13.5">
+        <tspan fill="#dc0a2d" font-weight="700">1b04d8e</tspan>
+        <tspan fill="#e8e8e8">  init: Debajit — debajit.singularity@proton.me</tspan>
+      </text>
+      <text x="896" y="206" text-anchor="end" font-family="'Courier New', Courier, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" fill="#7d6b6f">origin</text>
+    </g>
+  </g>
+</svg>

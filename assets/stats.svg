@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 452 268" width="100%" role="img" aria-label="GitHub stats bar chart for commits, PRs, issues, stars, and repos">
+  <defs>
+    
+    <pattern id="stbar-scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#ff1f3d" fill-opacity="0.045"/>
+      <rect y="2" width="4" height="1" fill="#000000" fill-opacity="0.35"/>
+    </pattern>
+    <filter id="stbar-glow" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="2.5" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <style>
+    
+    .stbar-g-red {
+      opacity: 0;
+      animation: stbar-gr 5.6s steps(1, end) 1.3s infinite;
+    }
+    .stbar-g-gold {
+      opacity: 0;
+      animation: stbar-gg 5.6s steps(1, end) 1.3s infinite;
+    }
+    .stbar-base {
+      animation: stbar-jit 5.6s steps(1, end) 1.3s infinite;
+    }
+    @keyframes stbar-gr {
+      0%, 91%, 100% { opacity: 0; transform: translate(0, 0); }
+      92% { opacity: 0.85; transform: translate(-3px, 0); }
+      94% { opacity: 0.7; transform: translate(4px, -1px); }
+      96% { opacity: 0; transform: translate(0, 0); }
+      97% { opacity: 0.8; transform: translate(-2px, 1px); }
+      98.5% { opacity: 0; transform: translate(0, 0); }
+    }
+    @keyframes stbar-gg {
+      0%, 91%, 100% { opacity: 0; transform: translate(0, 0); }
+      92% { opacity: 0.75; transform: translate(3px, 0); }
+      94% { opacity: 0.6; transform: translate(-3px, 1px); }
+      96% { opacity: 0; transform: translate(0, 0); }
+      97% { opacity: 0.7; transform: translate(2px, -1px); }
+      98.5% { opacity: 0; transform: translate(0, 0); }
+    }
+    @keyframes stbar-jit {
+      0%, 91%, 100% { transform: translate(0, 0); }
+      93% { transform: translate(1px, 0); }
+      95% { transform: translate(-1px, 0); }
+      97% { transform: translate(0, 0); }
+    }
+    .stbar-cur {
+      animation: stbar-blink 1.05s steps(1, end) infinite;
+    }
+    @keyframes stbar-blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .sb-seg {
+      opacity: 0.12;
+      animation: sb-up 0.14s steps(2, end) forwards;
+    }
+    @keyframes sb-up {
+      0% { opacity: 0.12; transform: translateY(4px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+      .reveal-static { opacity: 1 !important; transform: none !important; }
+      .glitch-ghost, .scan-sweep { display: none !important; }
+    }
+  </style>
+  <rect width="452" height="268" fill="#000000"/>
+  <rect width="452" height="268" fill="url(#stbar-scan)"/>
+  <rect x="1" y="1" width="450" height="266" fill="none" stroke="#24060d" stroke-width="1"/>
+  <rect x="1" y="1" width="10" height="2" fill="#ff1f3d"/><rect x="1" y="1" width="2" height="10" fill="#ff1f3d"/><rect x="441" y="1" width="10" height="2" fill="#d4af37"/><rect x="449" y="1" width="2" height="10" fill="#d4af37"/><rect x="1" y="265" width="10" height="2" fill="#d4af37"/><rect x="1" y="257" width="2" height="10" fill="#d4af37"/><rect x="441" y="265" width="10" height="2" fill="#ff1f3d"/><rect x="449" y="257" width="2" height="10" fill="#ff1f3d"/>
+  
+  <g class="stbar-base">
+    <rect x="16" y="16" width="11" height="11" fill="#ff1f3d"/>
+    <rect x="19" y="19" width="5" height="5" fill="#d4af37" opacity="0.65"/>
+    <text x="36" y="28" font-family="'Courier New', Courier, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="16" font-weight="700" letter-spacing="1" fill="#e8e8e8">stats</text>
+  </g>
+  <g class="glitch-ghost stbar-g-red">
+    <text x="36" y="28" font-family="'Courier New', Courier, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="16" font-weight="700" letter-spacing="1" fill="#ff1f3d">stats</text>
+  </g>
+  <g class="glitch-ghost stbar-g-gold">
+    <text x="36" y="28" font-family="'Courier New', Courier, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="16" font-weight="700" letter-spacing="1" fill="#d4af37">stats</text>
+  </g>
+  
+  
+  
+  <line x1="16" y1="42" x2="436" y2="42" stroke="#24060d" stroke-width="1"/>
+  <!-- Baseline -->
+  <line x1="24" y1="228" x2="428" y2="228" stroke="#4a0818" stroke-width="1"/>
+  <rect class="sb-seg reveal-static" style="animation-delay:0.08s" x="34" y="216" width="50" height="8" fill="#82001e"/><rect class="sb-seg reveal-static" style="animation-delay:0.115s" x="34" y="206" width="50" height="8" fill="#b0002a"/><rect class="sb-seg reveal-static" style="animation-delay:0.15s" x="34" y="196" width="50" height="8" fill="#82001e"/><rect class="sb-seg reveal-static" style="animation-delay:0.185s" x="34" y="186" width="50" height="8" fill="#b0002a"/><rect class="sb-seg reveal-static" style="animation-delay:0.22s" x="34" y="176" width="50" height="8" fill="#82001e"/><rect class="sb-seg reveal-static" style="animation-delay:0.255s" x="34" y="166" width="50" height="8" fill="#b0002a"/><rect class="sb-seg reveal-static" style="animation-delay:0.29s" x="34" y="156" width="50" height="8" fill="#dc0a2d"/><rect class="sb-seg reveal-static" style="animation-delay:0.325s" x="34" y="146" width="50" height="8" fill="#dc0a2d"/><rect class="sb-seg reveal-static" style="animation-delay:0.36s" x="34" y="136" width="50" height="8" fill="#dc0a2d"/><rect class="sb-seg reveal-static" style="animation-delay:0.395s" x="34" y="126" width="50" height="8" fill="#dc0a2d"/><rect class="sb-seg reveal-static" style="animation-delay:0.43s" x="34" y="116" width="50" height="8" fill="#ff1f3d"/><rect class="sb-seg reveal-static" style="animation-delay:0.465s" x="34" y="106" width="50" height="8" fill="#ff1f3d"/><rect class="sb-seg reveal-static" style="animation-delay:0.5s" x="34" y="96" width="50" height="8" fill="#d4af37"/><text x="59" y="88" text-anchor="middle" font-family="'Courier New', Courier, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#7d6b6f" opacity="0">0<set attributeName="opacity" to="1" begin="0.08s" dur="0.24s"/></text><text x="59" y="88" text-anchor="middle" font-family="'Courier New', Courier, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#7d6b6f" opacity="0">89<set attributeName="opacity" to="1" begin="0.32s" dur="0.24s"/></text><text x="59" y="88" text-anchor="middle" font-family="'Courier New', Courier, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#7d6b6f" opacity="0">198<set attributeName="opacity" to="1" begin="0.56s" dur="0.24s"/></text><text class="reveal-static" x="59" y="88" text-anchor="middle" font-family="'Courier New', Courier, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#e8e8e8" opacity="0">280<set attributeName="opacity" to="1" begin="0.8s" fill="freeze"/></text><text x="59" y="248" text-anchor="middle" font-family="'Courier New', Courier, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" fill="#7d6b6f">commits</text><rect class="sb-seg reveal-static" style="animation-delay:0.16s" x="117" y="216" width="50" height="8" fill="#82001e"/><rect class="sb-seg reveal-static" style="animation-delay:0.195s" x="117" y="206" width="50" height="8" fill="#b0002a"/><rect class="sb-seg reveal-static" style="animation-delay:0.23s" x="117" y="196" width="50" height="8" fill="#82001e"/><rect class="sb-seg reveal-static" style="animation-delay:0.265s" x="117" y="186" width="50" height="8" fill="#b0002a"/><rect class="sb-seg reveal-static" style="animation-delay:0.3s" x="117" y="176" width="50" height="8" fill="#dc0a2d"/><rect class="sb-seg reveal-static" style="animation-delay:0.335s" x="117" y="166" width="50" height="8" fill="#ff1f3d"/><rect class="sb-seg reveal-static" style="animation-delay:0.37s" x="117" y="156" width="50" height="8" fill="#ff1f3d"/><rect class="sb-seg reveal-static" style="animation-delay:0.405s" x="117" y="146" width="50" height="8" fill="#d4af37"/><text x="142" y="138" text-anchor="middle" font-family="'Courier New', Courier, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#7d6b6f" opacity="0">0<set attributeName="opacity" to="1" begin="0.16s" dur="0.24s"/></text><text x="142" y="138" text-anchor="middle" font-family="'Courier New', Courier, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#7d6b6f" opacity="0">8<set attributeName="opacity" to="1" begin="0.4s" dur="0.24s"/></text><text x="142" y="138" text-anchor="middle" font-family="'Courier New', Courier, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#7d6b6f" opacity="0">18<set attributeName="opacity" to="1" begin="0.64s" dur="0.24s"/></text><text class="reveal-static" x="142" y="138" text-anchor="middle" font-family="'Courier New', Courier, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#e8e8e8" opacity="0">26<set attributeName="opacity" to="1" begin="0.88s" fill="freeze"/></text><text x="142" y="248" text-anchor="middle" font-family="'Courier New', Courier, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" fill="#7d6b6f">PRs</text><rect class="sb-seg reveal-static" style="animation-delay:0.24s" x="200" y="216" width="50" height="8" fill="#ff1f3d"/><rect class="sb-seg reveal-static" style="animation-delay:0.275s" x="200" y="206" width="50" height="8" fill="#ff1f3d"/><rect class="sb-seg reveal-static" style="animation-delay:0.31s" x="200" y="196" width="50" height="8" fill="#d4af37"/><text x="225" y="188" text-anchor="middle" font-family="'Courier New', Courier, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#e8e8e8">2</text><text x="225" y="248" text-anchor="middle" font-family="'Courier New', Courier, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" fill="#7d6b6f">issues</text><rect class="sb-seg reveal-static" style="animation-delay:0.32s" x="283" y="216" width="50" height="8" fill="#82001e"/><rect class="sb-seg reveal-static" style="animation-delay:0.355s" x="283" y="206" width="50" height="8" fill="#b0002a"/><rect class="sb-seg reveal-static" style="animation-delay:0.39s" x="283" y="196" width="50" height="8" fill="#82001e"/><rect class="sb-seg reveal-static" style="animation-delay:0.425s" x="283" y="186" width="50" height="8" fill="#dc0a2d"/><rect class="sb-seg reveal-static" style="animation-delay:0.46s" x="283" y="176" width="50" height="8" fill="#ff1f3d"/><rect class="sb-seg reveal-static" style="animation-delay:0.495s" x="283" y="166" width="50" height="8" fill="#ff1f3d"/><rect class="sb-seg reveal-static" style="animation-delay:0.53s" x="283" y="156" width="50" height="8" fill="#d4af37"/><text x="308" y="148" text-anchor="middle" font-family="'Courier New', Courier, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#7d6b6f" opacity="0">0<set attributeName="opacity" to="1" begin="0.32s" dur="0.24s"/></text><text x="308" y="148" text-anchor="middle" font-family="'Courier New', Courier, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#7d6b6f" opacity="0">5<set attributeName="opacity" to="1" begin="0.56s" dur="0.24s"/></text><text x="308" y="148" text-anchor="middle" font-family="'Courier New', Courier, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#7d6b6f" opacity="0">12<set attributeName="opacity" to="1" begin="0.8s" dur="0.24s"/></text><text class="reveal-static" x="308" y="148" text-anchor="middle" font-family="'Courier New', Courier, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#e8e8e8" opacity="0">18<set attributeName="opacity" to="1" begin="1.04s" fill="freeze"/></text><text x="308" y="248" text-anchor="middle" font-family="'Courier New', Courier, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" fill="#7d6b6f">stars</text><rect class="sb-seg reveal-static" style="animation-delay:0.4s" x="366" y="216" width="50" height="8" fill="#82001e"/><rect class="sb-seg reveal-static" style="animation-delay:0.435s" x="366" y="206" width="50" height="8" fill="#b0002a"/><rect class="sb-seg reveal-static" style="animation-delay:0.47s" x="366" y="196" width="50" height="8" fill="#82001e"/><rect class="sb-seg reveal-static" style="animation-delay:0.505s" x="366" y="186" width="50" height="8" fill="#ff1f3d"/><rect class="sb-seg reveal-static" style="animation-delay:0.54s" x="366" y="176" width="50" height="8" fill="#ff1f3d"/><rect class="sb-seg reveal-static" style="animation-delay:0.575s" x="366" y="166" width="50" height="8" fill="#d4af37"/><text x="391" y="158" text-anchor="middle" font-family="'Courier New', Courier, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#7d6b6f" opacity="0">0<set attributeName="opacity" to="1" begin="0.4s" dur="0.24s"/></text><text x="391" y="158" text-anchor="middle" font-family="'Courier New', Courier, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#7d6b6f" opacity="0">3<set attributeName="opacity" to="1" begin="0.64s" dur="0.24s"/></text><text x="391" y="158" text-anchor="middle" font-family="'Courier New', Courier, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#7d6b6f" opacity="0">7<set attributeName="opacity" to="1" begin="0.88s" dur="0.24s"/></text><text class="reveal-static" x="391" y="158" text-anchor="middle" font-family="'Courier New', Courier, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#e8e8e8" opacity="0">10<set attributeName="opacity" to="1" begin="1.12s" fill="freeze"/></text><text x="391" y="248" text-anchor="middle" font-family="'Courier New', Courier, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" fill="#7d6b6f">repos</text>
+</svg>

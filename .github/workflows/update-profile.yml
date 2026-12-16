@@ -1,43 +1,51 @@
-name: Update Profile Command Center
+name: Update Profile Telemetry
 
 on:
   schedule:
-    # Daily at 18:00 UTC (23:30 IST)
-    - cron: "0 18 * * *"
+    # Run every 6 hours
+    - cron: "0 */6 * * *"
   workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "scripts/generate.py"
+      - "scripts/svg_core.py"
+      - ".github/workflows/update-profile.yml"
 
 permissions:
   contents: write
 
 concurrency:
-  group: update-profile-telemetry
+  group: update-profile-crimson
   cancel-in-progress: true
 
 jobs:
-  update-stats:
-    name: Generate Royal Command Deck SVGs
+  update-profile:
+    name: Refresh GitHub GraphQL SVGs
     runs-on: ubuntu-latest
+    if: github.actor != 'github-actions[bot]'
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
         with:
-          node-version: "22"
+          python-version: "3.12"
 
-      - name: Generate telemetry and featured repo SVGs
+      - name: Generate stats, languages, streak, and pinned project SVGs
         env:
-          GH_STATS_TOKEN: ${{ secrets.GH_STATS_TOKEN || github.token }}
+          GITHUB_TOKEN: ${{ secrets.GH_STATS_TOKEN || github.token }}
           GITHUB_USERNAME: debajit-ai
-        run: node scripts/generate_stats.mjs
+        run: python scripts/generate.py
 
-      - name: Commit and push updated assets if changed
+      - name: Commit and push updated SVGs if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/ README.md
+          git add -A assets/ README.md
           if git diff --cached --quiet; then
             echo "No telemetry changes detected; skipping commit."
             exit 0
