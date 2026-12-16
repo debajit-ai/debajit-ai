@@ -1,30 +1,34 @@
-# Setup Guide — Profile Telemetry Automation
+# Setup Guide — `debajit-ai/debajit-ai`
 
-Your profile uses a scheduled GitHub Action ([`.github/workflows/update-profile.yml`](.github/workflows/update-profile.yml)) and [`scripts/generate_stats.mjs`](scripts/generate_stats.mjs) to query the GitHub GraphQL API daily and regenerate the Engineering Command Center and Featured Repository SVGs in `/assets`.
+## 1. Create / Activate the Profile Repository
 
-## 1. Add the Fine-Grained Personal Access Token (`GH_STATS_TOKEN`)
+GitHub displays `README.md` on your profile page from the default branch (`main`) of the special repository matching your username: **`debajit-ai/debajit-ai`**.
 
-Using a fine-grained PAT lets the workflow read accurate contribution metrics across both public and private repositories (whereas the default `GITHUB_TOKEN` only sees public profile data).
+1. If the repo does not exist yet, create a **Public** repository named `debajit-ai` under your `debajit-ai` account.
+2. Push or merge this branch (`profile-v5-crimson`) into `main`.
 
-1. Open **GitHub Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**.
-2. Name it e.g. `debajit-profile-stats` and set an expiration (e.g. 90 days or 1 year).
-3. Under **Repository access**, select **All repositories** (so read-only GraphQL contribution/language totals include all owned repos).
-4. Under **Permissions → Repository permissions**, grant **Read-only** access to:
-   - **Contents** (for repo languages/metadata)
-   - **Metadata** (enabled automatically)
-5. Under **Permissions → Account permissions**, grant **Read-only** access to any profile/follower metadata if shown, then generate and copy the token.
-6. Go to **`debajit-ai/debajit-ai` → Settings → Secrets and variables → Actions → New repository secret**:
-   - **Name:** `GH_STATS_TOKEN`
-   - **Secret:** paste the fine-grained PAT.
+## 2. Enable GitHub Actions Write Permissions
 
-> Note: Ensure **GitHub Profile → Contribution settings → Private contributions** is enabled if you want private activity reflected in your contribution total and heatmap.
+The scheduled workflow ([`.github/workflows/update-profile.yml`](.github/workflows/update-profile.yml)) uses GitHub's built-in `GITHUB_TOKEN` (no extra secret required for public stats) to query the GraphQL API every 6 hours and commit updated SVGs into `/assets`.
 
-## 2. Ensure `main` Has This Branch & Trigger the First Run
+1. Open **`debajit-ai/debajit-ai` → Settings → Actions → General**.
+2. Scroll to **Workflow permissions**, select **Read and write permissions**, and click **Save**.
+3. *(Optional)* To include private repository activity in your stats and heatmap, enable **Include private contributions on my profile** under GitHub Profile settings, or add a read-only fine-grained PAT as a repository secret named `GH_STATS_TOKEN`.
 
-GitHub renders `README.md` and runs scheduled `cron` workflows only from the repository's default branch (`main`).
+## 3. Replace `<!-- TODO -->` Placeholders & Regenerate Avatar (Optional)
 
-1. Merge `profile-v4` into `main` (via Pull Request or fast-forward merge) and push `main` to `origin`.
-2. Open **`debajit-ai/debajit-ai` → Actions → Update Profile Command Center**.
-3. Click **Run workflow** → select `main` → click **Run workflow**.
+- **Links:** Search `README.md` for `<!-- TODO` and insert your LinkedIn and Instagram URLs.
+- **Taglines / Stack:** Edit `HERO_TAGLINES` or stack items in [`scripts/build_static.py`](scripts/build_static.py), then run:
+  ```bash
+  pip install pillow
+  python scripts/avatar_to_svg.py
+  python scripts/build_static.py
+  ```
+  (Replace `assets/avatar-source.jpg` any time you want a new pixelated red portrait.)
 
-The workflow will query GraphQL and update `profile-3d-contrib/profile-royal-dark.svg`, `profile-3d-contrib/profile-royal-light.svg`, `assets/stats-overview-*.svg`, `assets/stats-heatmap-*.svg`, `assets/repo-card-*.svg`, and the `FEATURED_REPOS` block in `README.md` only when changes exist.
+## 4. Trigger the First Workflow Run
+
+1. Open **`debajit-ai/debajit-ai` → Actions → Update Profile Telemetry**.
+2. Click **Run workflow** → choose `main` → click **Run workflow**.
+
+The script [`scripts/generate.py`](scripts/generate.py) uses only the Python standard library and refreshes `assets/stats.svg`, `assets/languages.svg`, `assets/streak.svg`, `assets/project-*.svg`, and the `PROJECTS` links in `README.md` whenever values change.
