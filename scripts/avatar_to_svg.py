@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """
-Converts assets/avatar-source.jpg into a pure-black crimson/gold pixel-mosaic SVG
+Converts assets/avatar-source.jpg into a pure-black crimson/gold pixel-mosaic SVG (v6 Elite)
 using Pillow (no external dependencies beyond Pillow).
 
-- Isolates subject from bright plain wall background via border flood-fill
-- Enhances facial contrast so hair, glasses, and features remain crisp at mosaic scale
-- Maps luminance onto a pure crimson -> neon red -> royal gold highlight palette (ZERO blue)
-- Adds subtle staggered pixel flicker animations with prefers-reduced-motion support
+Motion sequence:
+  - Starts completely black (invisible pixels) while the rest of the hero boots (~3s delay in hero.svg)
+  - Individual pixels ignite in truly random scattered order across the whole portrait over ~6-8s,
+    building slowly from dark ember red into the 10-step crimson mosaic
+  - Final touch: eyes and glasses edges (detected via spatial eye-band + local edge contrast)
+    light up LAST with a slightly brighter crimson-white / royal-gold flash
+  - Post-boot: ~6% random pixels slowly pulse/flicker + tiny cluster micro-glitch every ~9s
 """
 
 from collections import deque
@@ -17,21 +20,26 @@ from PIL import Image, ImageEnhance, ImageFilter
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from svg_core import (
-    BG_BLACK,
-    BORDER_DIM,
+    EMBER_DARK,
+    EMBER_MID,
+    FLASH_GOLD,
+    FLASH_HOT,
     GOLD,
-    GOLD_BRIGHT,
     RED_5,
+    check_svg_constraints,
+    cluster_glitch_css,
+    crescendo_delay,
     crt_backdrop,
     crt_defs,
     reduced_motion_css,
+    shimmer_groups_css,
 )
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_SRC = ROOT / "assets" / "avatar-source.jpg"
 DEFAULT_OUT = ROOT / "assets" / "avatar.svg"
 
-# 10-step deep void-crimson -> bright neon blood-red portrait ramp (ZERO blue)
+# 10-step deep void-crimson -> bright neon blood-red portrait ramp (ZERO blue, ZERO green)
 AVATAR_PALETTE = [
     "#1c0007",
     "#36000d",
@@ -57,13 +65,11 @@ def _segment_wall_mask(im: Image.Image) -> list[list[bool]]:
     def is_wall_like(r: int, g: int, b: int) -> bool:
         luma = 0.299 * r + 0.587 * g + 0.114 * b
         sat = max(r, g, b) - min(r, g, b)
-        # Plain cream/white wall: bright and low saturation (skin has sat ~ 65-80, hair/jacket luma < 110)
         return luma >= 146 and sat <= 46
 
     bg = [[False] * w for _ in range(h)]
     q: deque[tuple[int, int]] = deque()
 
-    # Seed from top edge and upper 78% of left/right edges
     for x in range(w):
         if is_wall_like(*px[x, 0]):
             bg[0][x] = True
@@ -80,7 +86,6 @@ def _segment_wall_mask(im: Image.Image) -> list[list[bool]]:
         for nx, ny in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)):
             if 0 <= nx < w and 0 <= ny < h and not bg[ny][nx]:
                 r1, g1, b1 = px[nx, ny]
-                # Stay on wall: wall-like AND gradual transition (don't cross sharp skin/ear edges)
                 if is_wall_like(r1, g1, b1) and abs(r1 - r0) + abs(g1 - g0) + abs(b1 - b0) < 90:
                     bg[ny][nx] = True
                     q.append((nx, ny))
@@ -91,14 +96,14 @@ def _segment_wall_mask(im: Image.Image) -> list[list[bool]]:
 def extract_mosaic_cells(
     src_path: Path = DEFAULT_SRC,
     grid_n: int = 44,
-) -> list[tuple[int, int, str, float]]:
+) -> list[tuple[int, int, int, float, bool]]:
     """
-    Returns list of (col, row, hex_color, opacity) for foreground mosaic blocks.
+    Returns list of (col, row, palette_idx, opacity, is_eye_edge) for foreground mosaic blocks.
+    `is_eye_edge` identifies eyes, pupils, glasses rims, and bridge edges so they ignite last.
     """
     im = Image.open(src_path).convert("RGB")
     w, h = im.size
 
-    # Tighter head + upper collar portrait crop so face, eyes & glasses read sharply
     side = int(min(w, h) * 0.70)
     cx = int(w * 0.54)
     cy = int(h * 0.42)
@@ -106,26 +111,26 @@ def extract_mosaic_cells(
     top = max(0, min(h - side, cy - side // 2))
     cropped = im.crop((left, top, left + side, top + side))
 
-    # Work at moderate resolution for clean wall flood-fill segmentation
     work_n = grid_n * 4
     work = cropped.resize((work_n, work_n), Image.Resampling.LANCZOS)
     mask = _segment_wall_mask(work)
 
-    # Contrast + edge detail boost for crisp glasses, brows, eyes & jawline
     gray = work.convert("L")
     gray = ImageEnhance.Contrast(gray).enhance(1.42)
     gray = gray.filter(ImageFilter.UnsharpMask(radius=1.6, percent=155, threshold=2))
+    edges = gray.filter(ImageFilter.FIND_EDGES)
     gpx = gray.load()
+    epx = edges.load()
 
-    # Collect foreground luminances for percentile stretching
     fg_lumas: list[float] = []
-    cell_info: list[tuple[int, int, float, float]] = []
+    cell_info: list[tuple[int, int, float, float, float]] = []
     block = work_n // grid_n
 
     for row in range(grid_n):
         for col in range(grid_n):
             fg_count = 0
             luma_sum = 0.0
+            edge_sum = 0.0
             for dy in range(block):
                 for dx in range(block):
                     yy = row * block + dy
@@ -133,11 +138,13 @@ def extract_mosaic_cells(
                     if mask[yy][xx]:
                         fg_count += 1
                         luma_sum += gpx[xx, yy]
+                        edge_sum += epx[xx, yy]
             coverage = fg_count / (block * block)
             if coverage >= 0.35:
                 avg_l = luma_sum / fg_count
+                avg_e = edge_sum / fg_count
                 fg_lumas.append(avg_l)
-                cell_info.append((col, row, avg_l, coverage))
+                cell_info.append((col, row, avg_l, coverage, avg_e))
 
     if not fg_lumas:
         return []
@@ -147,11 +154,21 @@ def extract_mosaic_cells(
     p_hi = fg_lumas[int(len(fg_lumas) * 0.99)]
     span = max(1.0, p_hi - p_lo)
 
-    cells: list[tuple[int, int, str, float]] = []
+    # Compute eye/glasses band edge threshold dynamically (rows 15..22, cols 15..35 on 44x44 grid)
+    r_lo = round(grid_n * 0.34)  # ~15
+    r_hi = round(grid_n * 0.50)  # ~22
+    c_lo = round(grid_n * 0.34)  # ~15
+    c_hi = round(grid_n * 0.80)  # ~35
+
+    band_edges = sorted(
+        e for c, r, _, _, e in cell_info if r_lo <= r <= r_hi and c_lo <= c <= c_hi
+    )
+    edge_thresh = band_edges[int(len(band_edges) * 0.52)] if band_edges else 999.0
+
+    cells: list[tuple[int, int, int, float, bool]] = []
     n_pal = len(AVATAR_PALETTE)
-    for col, row, avg_l, coverage in cell_info:
+    for col, row, avg_l, coverage, avg_e in cell_info:
         norm = max(0.0, min(1.0, (avg_l - p_lo) / span))
-        # Subtle bottom edge fade on last 4 rows for clean floating bust look
         edge_fade = 1.0
         if row >= grid_n - 4:
             edge_fade = (grid_n - row) / 4.5
@@ -163,64 +180,151 @@ def extract_mosaic_cells(
         opacity = round(min(1.0, (0.52 + 0.48 * coverage) * edge_fade), 2)
         if opacity < 0.2:
             continue
-        cells.append((col, row, AVATAR_PALETTE[idx], opacity))
+
+        in_eye_band = r_lo <= row <= r_hi and c_lo <= col <= c_hi
+        in_pupil_zone = (r_lo + 2) <= row <= (r_hi - 1) and (c_lo + 3) <= col <= (c_hi - 2)
+        is_eye_edge = in_eye_band and (
+            avg_e >= edge_thresh
+            or (in_pupil_zone and idx <= 2)
+            or (in_eye_band and idx >= 8)  # bright glasses rim specular highlights
+        )
+        cells.append((col, row, idx, opacity, is_eye_edge))
 
     return cells
 
 
 def render_avatar_blocks(
-    cells: list[tuple[int, int, str, float]],
+    cells: list[tuple[int, int, int, float, bool]],
     origin_x: int,
     origin_y: int,
-    cell_size: int = 6,
+    cell_size: int = 5,
     gap: int = 1,
     prefix: str = "av",
     seed: int = 55,
+    start_delay: float = 3.0,
+    body_span: float = 6.2,
+    eye_start: float = 8.9,
+    eye_span: float = 1.2,
 ) -> tuple[str, str]:
     """
-    Returns (css, svg_group) for embedding the red pixel-mosaic avatar inside hero.svg or avatar.svg.
+    Returns (css, svg_markup) for embedding the delayed pixel-boot portrait mosaic.
+    - Starts completely black (zero visible pixels until start_delay)
+    - Random-order ember -> warm glow -> crimson settle over body_span (~6.2s)
+    - Eyes & glasses edges ignite last (eye_start .. eye_start + eye_span) with a brighter flash
+    - Post-boot: ~6% slow shimmer + 2 tiny localized cluster micro-glitches
     """
     rng = random.Random(seed)
     step = cell_size + gap
-    # Pick ~36 pixels to flicker subtly + staggered entrance classes
-    flicker_indices = set(rng.sample(range(len(cells)), min(36, len(cells))))
+    num_body_buckets = 56
+    num_eye_buckets = 12
+    post_boot_t = round(eye_start + eye_span + 1.0, 2)
 
-    css = f"""
-    .{prefix}-flk-a {{ animation: {prefix}-f1 4.7s steps(1, end) infinite; }}
-    .{prefix}-flk-b {{ animation: {prefix}-f2 6.3s steps(1, end) 1.4s infinite; }}
-    .{prefix}-flk-c {{ animation: {prefix}-f3 5.5s steps(1, end) 2.8s infinite; }}
-    @keyframes {prefix}-f1 {{
-      0%, 88%, 100% {{ opacity: 1; }}
-      89% {{ opacity: 0.2; }}
-      91% {{ opacity: 1; }}
-      93% {{ opacity: 0.35; }}
-      95% {{ opacity: 1; }}
-    }}
-    @keyframes {prefix}-f2 {{
-      0%, 84%, 100% {{ opacity: 1; }}
-      85% {{ opacity: 0.15; }}
-      87% {{ opacity: 1; }}
-    }}
-    @keyframes {prefix}-f3 {{
-      0%, 92%, 100% {{ opacity: 1; }}
-      93% {{ opacity: 0.25; }}
-      95% {{ opacity: 1; }}
-      96.5% {{ opacity: 0.1; }}
-      98% {{ opacity: 1; }}
-    }}"""
+    # CSS: body ember boot keyframes + brighter eye/glasses finale boot keyframes + delay buckets
+    css_lines: list[str] = [
+        f".{prefix}-px {{ opacity: 0; animation-duration: 0.72s; "
+        f"animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1); animation-fill-mode: forwards; }}",
+        f".{prefix}-epx {{ opacity: 0; animation-duration: 0.76s; "
+        f"animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1); animation-fill-mode: forwards; }}",
+    ]
 
-    rects: list[str] = []
-    flk_classes = (f"{prefix}-flk-a", f"{prefix}-flk-b", f"{prefix}-flk-c")
-    for idx, (col, row, color, op) in enumerate(cells):
-        x = origin_x + col * step
-        y = origin_y + row * step
-        cls = f' class="{flk_classes[idx % 3]}"' if idx in flicker_indices else ""
-        op_attr = f' fill-opacity="{op}"' if op < 1.0 else ""
-        rects.append(
-            f'<rect{cls} x="{x}" y="{y}" width="{cell_size}" height="{cell_size}" fill="{color}"{op_attr}/>'
+    for i, final_hex in enumerate(AVATAR_PALETTE):
+        # Portrait body pixels: invisible -> dark ember -> subtle hot crimson spark -> final shade
+        spark = "#ff7a8a" if i >= 5 else "#cc1635"
+        css_lines.append(f".{prefix}-c{i}{{animation-name:{prefix}-k{i}}}")
+        css_lines.append(
+            f"@keyframes {prefix}-k{i}{{"
+            f"0%{{opacity:0;fill:#220007}}"
+            f"26%{{opacity:0.58;fill:{EMBER_DARK}}}"
+            f"52%{{opacity:1;fill:{spark}}}"
+            f"100%{{opacity:1;fill:{final_hex}}}"
+            f"}}"
+        )
+        # Eyes & glasses edges: invisible -> ember -> brighter crimson-white / gold flash -> final shade
+        css_lines.append(f".{prefix}-e{i}{{animation-name:{prefix}-ek{i}}}")
+        css_lines.append(
+            f"@keyframes {prefix}-ek{i}{{"
+            f"0%{{opacity:0;fill:{EMBER_DARK}}}"
+            f"18%{{opacity:0.75;fill:{EMBER_MID}}}"
+            f"42%{{opacity:1;fill:{FLASH_HOT}}}"
+            f"64%{{opacity:1;fill:{FLASH_GOLD}}}"
+            f"100%{{opacity:1;fill:{final_hex}}}"
+            f"}}"
         )
 
-    return css, "\n    ".join(rects)
+    for b in range(num_body_buckets):
+        d = crescendo_delay(b, num_body_buckets, t_start=start_delay, t_span=body_span)
+        css_lines.append(f".{prefix}-d{b}{{animation-delay:{d:.2f}s}}")
+
+    for eb in range(num_eye_buckets):
+        ed = crescendo_delay(eb, num_eye_buckets, t_start=eye_start, t_span=eye_span)
+        css_lines.append(f".{prefix}-ed{eb}{{animation-delay:{ed:.2f}s}}")
+
+    css_lines.append(shimmer_groups_css(prefix, post_boot_t=post_boot_t, n_groups=6))
+    css_lines.append(cluster_glitch_css(prefix, step_x=step, post_boot_t=round(post_boot_t + 1.2, 2), n_clusters=2))
+
+    # Pick 2 tiny localized glitch clusters (4-5 adjacent pixels each, non-eye body pixels)
+    body_indices = [i for i, c in enumerate(cells) if not c[4]]
+    cluster_map: dict[int, int] = {}
+    cluster_anchors = [(20, 26), (28, 32)]
+    for cid, (ac, ar) in enumerate(cluster_anchors):
+        near = [
+            i for i in body_indices
+            if abs(cells[i][0] - ac) <= 2 and abs(cells[i][1] - ar) <= 1 and i not in cluster_map
+        ]
+        for idx in near[:5]:
+            cluster_map[idx] = cid
+
+    # ~6% random pixels pulse gently after boot (excluding cluster glitch cells)
+    shimmer_pool = [i for i in range(len(cells)) if i not in cluster_map]
+    shimmer_count = max(12, int(len(cells) * 0.06))
+    shimmer_set = set(rng.sample(shimmer_pool, min(shimmer_count, len(shimmer_pool))))
+
+    normal_rects: list[str] = []
+    sh_groups: dict[int, list[str]] = {k: [] for k in range(6)}
+    cl_groups: dict[int, list[str]] = {0: [], 1: []}
+    cl_ghost_r: dict[int, list[str]] = {0: [], 1: []}
+    cl_ghost_g: dict[int, list[str]] = {0: [], 1: []}
+
+    for idx, (col, row, cidx, op, is_eye_edge) in enumerate(cells):
+        x = origin_x + col * step
+        y = origin_y + row * step
+        fill = AVATAR_PALETTE[cidx]
+        op_attr = f' fill-opacity="{op}"' if op < 1.0 else ""
+
+        if is_eye_edge:
+            eb = rng.randrange(num_eye_buckets)
+            cls = f"{prefix}-epx {prefix}-e{cidx} {prefix}-ed{eb}"
+        else:
+            b = rng.randrange(num_body_buckets)
+            cls = f"{prefix}-px {prefix}-c{cidx} {prefix}-d{b}"
+
+        rect_s = f'<rect class="{cls}" x="{x}" y="{y}" width="{cell_size}" height="{cell_size}" fill="{fill}"{op_attr}/>'
+
+        if idx in cluster_map:
+            cid = cluster_map[idx]
+            cl_groups[cid].append(rect_s)
+            cl_ghost_r[cid].append(f'<rect x="{x}" y="{y}" width="{cell_size}" height="{cell_size}" fill="{RED_5}"/>')
+            cl_ghost_g[cid].append(f'<rect x="{x}" y="{y}" width="{cell_size}" height="{cell_size}" fill="{GOLD}"/>')
+        elif idx in shimmer_set:
+            sh_groups[idx % 6].append(rect_s)
+        else:
+            normal_rects.append(rect_s)
+
+    parts: list[str] = [f"<g>\n      " + "\n      ".join(normal_rects) + "\n    </g>"]
+    for k in range(6):
+        if sh_groups[k]:
+            parts.append(f'<g class="{prefix}-sh{k}">\n      ' + "\n      ".join(sh_groups[k]) + "\n    </g>")
+    for cid in range(2):
+        if cl_groups[cid]:
+            parts.append(
+                f'<g class="glitch-ghost {prefix}-cl{cid}-r">' + "".join(cl_ghost_r[cid]) + "</g>"
+            )
+            parts.append(
+                f'<g class="glitch-ghost {prefix}-cl{cid}-g">' + "".join(cl_ghost_g[cid]) + "</g>"
+            )
+            parts.append(f'<g class="{prefix}-cl{cid}">' + "".join(cl_groups[cid]) + "</g>")
+
+    return "\n    ".join(css_lines), "\n    ".join(parts)
 
 
 def build_standalone_avatar_svg(
@@ -235,7 +339,19 @@ def build_standalone_avatar_svg(
     pad = 16
     size = pad * 2 + grid_n * step - gap
 
-    av_css, av_rects = render_avatar_blocks(cells, pad, pad, cell_size=cell_size, gap=gap, prefix="av")
+    eye_count = sum(1 for c in cells if c[4])
+    av_css, av_markup = render_avatar_blocks(
+        cells,
+        pad,
+        pad,
+        cell_size=cell_size,
+        gap=gap,
+        prefix="av",
+        start_delay=0.25,
+        body_span=5.8,
+        eye_start=5.6,
+        eye_span=1.1,
+    )
 
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {size} {size}" width="{size}" height="{size}" role="img" aria-label="Debajit red pixel-mosaic avatar">
   <defs>
@@ -247,13 +363,16 @@ def build_standalone_avatar_svg(
   </style>
   {crt_backdrop("av", size, size, border=True, noise=False)}
   <g>
-    {av_rects}
+    {av_markup}
   </g>
 </svg>
 """
+    issues = check_svg_constraints(out_path.name, svg)
+    if issues:
+        raise ValueError("Avatar SVG audit failed:\n" + "\n".join(issues))
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(svg, encoding="utf-8")
-    print(f"Generated {out_path.name}: {len(cells)} pixel blocks, {len(svg.encode('utf-8'))} bytes.")
+    print(f"Generated {out_path.name}: {len(cells)} blocks ({eye_count} eye/glasses finale), {len(svg.encode('utf-8'))} bytes.")
     return out_path
 
 
