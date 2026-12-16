@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 452 164" width="100%" role="img" aria-label="Pinned repository goswamidebajitsbm-stack.github.io: Public repository under @debajit-ai.">
+  <defs>
+    
+    <pattern id="prj4-scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#ff1f3d" fill-opacity="0.045"/>
+      <rect y="2" width="4" height="1" fill="#000000" fill-opacity="0.35"/>
+    </pattern>
+    <filter id="prj4-glow" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="2.5" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <style>
+    .prj4-card {
+      opacity: 0.25;
+      animation: prj4-load 0.38s steps(3, end) 0.27s forwards;
+    }
+    @keyframes prj4-load {
+      0% { opacity: 0.25; transform: translateX(-5px); }
+      40% { opacity: 0.8; transform: translateX(3px); }
+      70% { opacity: 0.55; transform: translateX(-2px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+    .prj4-g {
+      opacity: 0;
+      animation: prj4-gb 0.55s steps(1, end) 0.27s 1 forwards;
+    }
+    @keyframes prj4-gb {
+      0%, 100% { opacity: 0; transform: translate(0, 0); }
+      25% { opacity: 0.85; transform: translate(4px, 0); }
+      60% { opacity: 0.65; transform: translate(-4px, 1px); }
+    }
+    
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+      .reveal-static { opacity: 1 !important; transform: none !important; }
+      .glitch-ghost, .scan-sweep { display: none !important; }
+    }
+  </style>
+  <rect width="452" height="164" fill="#000000"/>
+  <rect width="452" height="164" fill="url(#prj4-scan)"/>
+  <rect x="1" y="1" width="450" height="162" fill="none" stroke="#24060d" stroke-width="1"/>
+  <rect x="1" y="1" width="10" height="2" fill="#ff1f3d"/><rect x="1" y="1" width="2" height="10" fill="#ff1f3d"/><rect x="441" y="1" width="10" height="2" fill="#d4af37"/><rect x="449" y="1" width="2" height="10" fill="#d4af37"/><rect x="1" y="161" width="10" height="2" fill="#d4af37"/><rect x="1" y="153" width="2" height="10" fill="#d4af37"/><rect x="441" y="161" width="10" height="2" fill="#ff1f3d"/><rect x="449" y="153" width="2" height="10" fill="#ff1f3d"/>
+
+  <g class="prj4-card reveal-static">
+    <!-- Top accent bar -->
+    <rect x="2" y="2" width="448" height="2" fill="#b0002a"/>
+    <rect x="2" y="2" width="64" height="2" fill="#ff1f3d"/>
+
+    <!-- Repo pixel icon + name + public badge -->
+    <g transform="translate(18, 22)">
+      <rect x="0" y="1" width="10" height="12" fill="none" stroke="#d4af37" stroke-width="1.4"/>
+      <rect x="3" y="4" width="4" height="2" fill="#ff1f3d"/>
+      <rect x="3" y="8" width="4" height="2" fill="#ff1f3d"/>
+      <text x="18" y="12" font-family="'Courier New', Courier, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="14.5" font-weight="700" fill="#ff1f3d">goswamidebajitsbm-stack.gi..</text>
+      <text class="glitch-ghost prj4-g" x="18" y="12" font-family="'Courier New', Courier, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="14.5" font-weight="700" fill="#d4af37">goswamidebajitsbm-stack.gi..</text>
+    </g>
+
+    <!-- Top-right public pill + pixel pips -->
+    <rect x="372" y="20" width="62" height="18" fill="#0b0406" stroke="#4a0818" stroke-width="1"/>
+    <text x="403" y="33" text-anchor="middle" font-family="'Courier New', Courier, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" fill="#7d6b6f">public</text>
+
+    <!-- Description -->
+    <text x="18" y="68" font-family="'Courier New', Courier, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12" fill="#e8e8e8">Public repository under @debajit-ai.</text>
+    <text x="18" y="88" font-family="'Courier New', Courier, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12" fill="#c4b6b9"></text>
+
+    <!-- Bottom divider and metadata -->
+    <line x1="18" y1="116" x2="434" y2="116" stroke="#24060d" stroke-width="1"/>
+    <g transform="translate(18, 140)" font-family="'Courier New', Courier, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12">
+      <rect x="0" y="-9" width="9" height="9" fill="#ff1f3d"/>
+      <text x="16" y="0" font-weight="700" fill="#e8e8e8">HTML</text>
+
+      <!-- Gold Star -->
+      <polygon points="154,-10 156.2,-5.5 161,-4.8 157.5,-1.4 158.4,3.4 154,1 149.6,3.4 150.5,-1.4 147,-4.8 151.8,-5.5" fill="#d4af37"/>
+      <text x="167" y="0" fill="#f5d06f" font-weight="700">2</text>
+
+      <text x="212" y="0" fill="#7d6b6f">forks:0</text>
+      <text x="416" y="0" text-anchor="end" fill="#ff1f3d" font-weight="700">open -&gt;</text>
+    </g>
+  </g>
+</svg>
