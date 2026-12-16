@@ -1,0 +1,334 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 126" width="100%" role="img" aria-label="Terminal animation: git push origin main — Writing objects 100% done">
+  <defs>
+    
+    <pattern id="ft-scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#ff1f3d" fill-opacity="0.045"/>
+      <rect y="2" width="4" height="1" fill="#000000" fill-opacity="0.35"/>
+    </pattern>
+    <filter id="ft-glow" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="2.5" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <clipPath id="ft-cmd-clip">
+      <rect x="42" y="16" width="0" height="24">
+        <animate attributeName="width" values="0;220;220;0" keyTimes="0;0.15;0.94;1" dur="7.2s" repeatCount="indefinite"/>
+      </rect>
+    </clipPath>
+  </defs>
+  <style>
+    .ft-cur { animation: ft-b 0.9s steps(1, end) infinite; }
+    @keyframes ft-b { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      .ft-stage-rm { display: none !important; }
+      .ft-done-rm { opacity: 1 !important; }
+    }
+    
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+      .reveal-static { opacity: 1 !important; transform: none !important; }
+      .glitch-ghost, .scan-sweep { display: none !important; }
+    }
+  </style>
+  <rect width="920" height="126" fill="#000000"/>
+  <rect width="920" height="126" fill="url(#ft-scan)"/>
+  <rect x="1" y="1" width="918" height="124" fill="none" stroke="#24060d" stroke-width="1"/>
+  <rect x="1" y="1" width="10" height="2" fill="#ff1f3d"/><rect x="1" y="1" width="2" height="10" fill="#ff1f3d"/><rect x="909" y="1" width="10" height="2" fill="#d4af37"/><rect x="917" y="1" width="2" height="10" fill="#d4af37"/><rect x="1" y="123" width="10" height="2" fill="#d4af37"/><rect x="1" y="115" width="2" height="10" fill="#d4af37"/><rect x="909" y="123" width="10" height="2" fill="#ff1f3d"/><rect x="917" y="115" width="2" height="10" fill="#ff1f3d"/>
+
+  <text x="24" y="34" font-family="'Courier New', Courier, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" font-weight="700" fill="#ff1f3d">$</text>
+  <g clip-path="url(#ft-cmd-clip)">
+    <text x="44" y="34" font-family="'Courier New', Courier, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" font-weight="700" fill="#e8e8e8">git push origin main</text>
+  </g>
+  <rect class="ft-cur" x="44" y="21" width="8" height="15" fill="#d4af37">
+    <animate attributeName="x" values="44;230;230;44" keyTimes="0;0.15;0.94;1" dur="7.2s" repeatCount="indefinite"/>
+  </rect>
+  <text x="896" y="34" text-anchor="end" font-family="'Courier New', Courier, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" fill="#7d6b6f">branch: <tspan fill="#d4af37">main</tspan></text>
+
+  <text class="ft-stage-rm" x="24" y="64" font-family="'Courier New', Courier, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="13" fill="#c4b6b9" opacity="0">Enumerating objects: 12, waiting...<animate attributeName="opacity" calcMode="discrete" values="1;0" keyTimes="0;0.1600" dur="7.2s" repeatCount="indefinite"/></text><text class="ft-stage-rm" x="24" y="64" font-family="'Courier New', Courier, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="13" fill="#c4b6b9" opacity="0">Writing objects:  25% (3/12)<animate attributeName="opacity" calcMode="discrete" values="0;1;0" keyTimes="0;0.1600;0.3000" dur="7.2s" repeatCount="indefinite"/></text><text class="ft-stage-rm" x="24" y="64" font-family="'Courier New', Courier, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="13" fill="#c4b6b9" opacity="0">Writing objects:  66% (8/12)<animate attributeName="opacity" calcMode="discrete" values="0;1;0" keyTimes="0;0.3000;0.4400" dur="7.2s" repeatCount="indefinite"/></text><text class="ft-stage-rm" x="24" y="64" font-family="'Courier New', Courier, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="13" fill="#c4b6b9" opacity="0">Writing objects:  91% (11/12)<animate attributeName="opacity" calcMode="discrete" values="0;1;0" keyTimes="0;0.4400;0.5800" dur="7.2s" repeatCount="indefinite"/></text><text class="ft-done-rm" x="24" y="64" font-family="'Courier New', Courier, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="13" fill="#f5d06f" opacity="0">Writing objects: 100% (12/12), done.<animate attributeName="opacity" calcMode="discrete" values="0;1;0" keyTimes="0;0.5800;0.9400" dur="7.2s" repeatCount="indefinite"/></text><text class="ft-stage-rm" x="24" y="64" font-family="'Courier New', Courier, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="13" fill="#c4b6b9" opacity="0">Enumerating objects: 12, waiting...<animate attributeName="opacity" calcMode="discrete" values="0;1" keyTimes="0;0.9400" dur="7.2s" repeatCount="indefinite"/></text>
+
+  <!-- Segmented red pixel progress bar -->
+  <g>
+    
+    <rect x="24" y="84" width="15" height="16" fill="#140508">
+      <animate attributeName="fill"
+        values="#140508;#140508;#f5d06f;#b0002a;#b0002a;#140508"
+        keyTimes="0;0.1667;0.1917;0.2117;0.9400;1"
+        dur="7.2s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="43" y="84" width="15" height="16" fill="#140508">
+      <animate attributeName="fill"
+        values="#140508;#140508;#f5d06f;#dc0a2d;#dc0a2d;#140508"
+        keyTimes="0;0.1757;0.2007;0.2207;0.9400;1"
+        dur="7.2s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="62" y="84" width="15" height="16" fill="#140508">
+      <animate attributeName="fill"
+        values="#140508;#140508;#f5d06f;#b0002a;#b0002a;#140508"
+        keyTimes="0;0.1848;0.2098;0.2298;0.9400;1"
+        dur="7.2s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="81" y="84" width="15" height="16" fill="#140508">
+      <animate attributeName="fill"
+        values="#140508;#140508;#f5d06f;#dc0a2d;#dc0a2d;#140508"
+        keyTimes="0;0.1938;0.2188;0.2388;0.9400;1"
+        dur="7.2s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="100" y="84" width="15" height="16" fill="#140508">
+      <animate attributeName="fill"
+        values="#140508;#140508;#f5d06f;#b0002a;#b0002a;#140508"
+        keyTimes="0;0.2029;0.2279;0.2479;0.9400;1"
+        dur="7.2s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="119" y="84" width="15" height="16" fill="#140508">
+      <animate attributeName="fill"
+        values="#140508;#140508;#f5d06f;#dc0a2d;#dc0a2d;#140508"
+        keyTimes="0;0.2120;0.2370;0.2570;0.9400;1"
+        dur="7.2s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="138" y="84" width="15" height="16" fill="#140508">
+      <animate attributeName="fill"
+        values="#140508;#140508;#f5d06f;#b0002a;#b0002a;#140508"
+        keyTimes="0;0.2210;0.2460;0.2660;0.9400;1"
+        dur="7.2s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="157" y="84" width="15" height="16" fill="#140508">
+      <animate attributeName="fill"
+        values="#140508;#140508;#f5d06f;#dc0a2d;#dc0a2d;#140508"
+        keyTimes="0;0.2301;0.2551;0.2751;0.9400;1"
+        dur="7.2s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="176" y="84" width="15" height="16" fill="#140508">
+      <animate attributeName="fill"
+        values="#140508;#140508;#f5d06f;#b0002a;#b0002a;#140508"
+        keyTimes="0;0.2391;0.2641;0.2841;0.9400;1"
+        dur="7.2s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="195" y="84" width="15" height="16" fill="#140508">
+      <animate attributeName="fill"
+        values="#140508;#140508;#f5d06f;#dc0a2d;#dc0a2d;#140508"
+        keyTimes="0;0.2482;0.2732;0.2932;0.9400;1"
+        dur="7.2s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="214" y="84" width="15" height="16" fill="#140508">
+      <animate attributeName="fill"
+        values="#140508;#140508;#f5d06f;#b0002a;#b0002a;#140508"
+        keyTimes="0;0.2572;0.2822;0.3022;0.9400;1"
+        dur="7.2s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="233" y="84" width="15" height="16" fill="#140508">
+      <animate attributeName="fill"
+        values="#140508;#140508;#f5d06f;#dc0a2d;#dc0a2d;#140508"
+        keyTimes="0;0.2663;0.2913;0.3113;0.9400;1"
+        dur="7.2s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="252" y="84" width="15" height="16" fill="#140508">
+      <animate attributeName="fill"
+        values="#140508;#140508;#f5d06f;#b0002a;#b0002a;#140508"
+        keyTimes="0;0.2754;0.3004;0.3204;0.9400;1"
+        dur="7.2s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="271" y="84" width="15" height="16" fill="#140508">
+      <animate attributeName="fill"
+        values="#140508;#140508;#f5d06f;#dc0a2d;#dc0a2d;#140508"
+        keyTimes="0;0.2844;0.3094;0.3294;0.9400;1"
+        dur="7.2s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="290" y="84" width="15" height="16" fill="#140508">
+      <animate attributeName="fill"
+        values="#140508;#140508;#f5d06f;#b0002a;#b0002a;#140508"
+        keyTimes="0;0.2935;0.3185;0.3385;0.9400;1"
+        dur="7.2s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="309" y="84" width="15" height="16" fill="#140508">
+      <animate attributeName="fill"
+        values="#140508;#140508;#f5d06f;#dc0a2d;#dc0a2d;#140508"
+        keyTimes="0;0.3025;0.3275;0.3475;0.9400;1"
+        dur="7.2s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="328" y="84" width="15" height="16" fill="#140508">
+      <animate attributeName="fill"
+        values="#140508;#140508;#f5d06f;#b0002a;#b0002a;#140508"
+        keyTimes="0;0.3116;0.3366;0.3566;0.9400;1"
+        dur="7.2s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="347" y="84" width="15" height="16" fill="#140508">
+      <animate attributeName="fill"
+        values="#140508;#140508;#f5d06f;#dc0a2d;#dc0a2d;#140508"
+        keyTimes="0;0.3207;0.3457;0.3657;0.9400;1"
+        dur="7.2s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="366" y="84" width="15" height="16" fill="#140508">
+      <animate attributeName="fill"
+        values="#140508;#140508;#f5d06f;#b0002a;#b0002a;#140508"
+        keyTimes="0;0.3297;0.3547;0.3747;0.9400;1"
+        dur="7.2s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="385" y="84" width="15" height="16" fill="#140508">
+      <animate attributeName="fill"
+        values="#140508;#140508;#f5d06f;#dc0a2d;#dc0a2d;#140508"
+        keyTimes="0;0.3388;0.3638;0.3838;0.9400;1"
+        dur="7.2s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="404" y="84" width="15" height="16" fill="#140508">
+      <animate attributeName="fill"
+        values="#140508;#140508;#f5d06f;#b0002a;#b0002a;#140508"
+        keyTimes="0;0.3478;0.3728;0.3928;0.9400;1"
+        dur="7.2s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="423" y="84" width="15" height="16" fill="#140508">
+      <animate attributeName="fill"
+        values="#140508;#140508;#f5d06f;#dc0a2d;#dc0a2d;#140508"
+        keyTimes="0;0.3569;0.3819;0.4019;0.9400;1"
+        dur="7.2s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="442" y="84" width="15" height="16" fill="#140508">
+      <animate attributeName="fill"
+        values="#140508;#140508;#f5d06f;#b0002a;#b0002a;#140508"
+        keyTimes="0;0.3659;0.3909;0.4109;0.9400;1"
+        dur="7.2s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="461" y="84" width="15" height="16" fill="#140508">
+      <animate attributeName="fill"
+        values="#140508;#140508;#f5d06f;#ff1f3d;#ff1f3d;#140508"
+        keyTimes="0;0.3750;0.4000;0.4200;0.9400;1"
+        dur="7.2s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="480" y="84" width="15" height="16" fill="#140508">
+      <animate attributeName="fill"
+        values="#140508;#140508;#f5d06f;#ff1f3d;#ff1f3d;#140508"
+        keyTimes="0;0.3841;0.4091;0.4291;0.9400;1"
+        dur="7.2s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="499" y="84" width="15" height="16" fill="#140508">
+      <animate attributeName="fill"
+        values="#140508;#140508;#f5d06f;#ff1f3d;#ff1f3d;#140508"
+        keyTimes="0;0.3931;0.4181;0.4381;0.9400;1"
+        dur="7.2s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="518" y="84" width="15" height="16" fill="#140508">
+      <animate attributeName="fill"
+        values="#140508;#140508;#f5d06f;#ff1f3d;#ff1f3d;#140508"
+        keyTimes="0;0.4022;0.4272;0.4472;0.9400;1"
+        dur="7.2s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="537" y="84" width="15" height="16" fill="#140508">
+      <animate attributeName="fill"
+        values="#140508;#140508;#f5d06f;#ff1f3d;#ff1f3d;#140508"
+        keyTimes="0;0.4112;0.4362;0.4562;0.9400;1"
+        dur="7.2s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="556" y="84" width="15" height="16" fill="#140508">
+      <animate attributeName="fill"
+        values="#140508;#140508;#f5d06f;#ff1f3d;#ff1f3d;#140508"
+        keyTimes="0;0.4203;0.4453;0.4653;0.9400;1"
+        dur="7.2s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="575" y="84" width="15" height="16" fill="#140508">
+      <animate attributeName="fill"
+        values="#140508;#140508;#f5d06f;#ff1f3d;#ff1f3d;#140508"
+        keyTimes="0;0.4293;0.4543;0.4743;0.9400;1"
+        dur="7.2s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="594" y="84" width="15" height="16" fill="#140508">
+      <animate attributeName="fill"
+        values="#140508;#140508;#f5d06f;#ff1f3d;#ff1f3d;#140508"
+        keyTimes="0;0.4384;0.4634;0.4834;0.9400;1"
+        dur="7.2s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="613" y="84" width="15" height="16" fill="#140508">
+      <animate attributeName="fill"
+        values="#140508;#140508;#f5d06f;#ff1f3d;#ff1f3d;#140508"
+        keyTimes="0;0.4475;0.4725;0.4925;0.9400;1"
+        dur="7.2s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="632" y="84" width="15" height="16" fill="#140508">
+      <animate attributeName="fill"
+        values="#140508;#140508;#f5d06f;#ff1f3d;#ff1f3d;#140508"
+        keyTimes="0;0.4565;0.4815;0.5015;0.9400;1"
+        dur="7.2s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="651" y="84" width="15" height="16" fill="#140508">
+      <animate attributeName="fill"
+        values="#140508;#140508;#f5d06f;#ff1f3d;#ff1f3d;#140508"
+        keyTimes="0;0.4656;0.4906;0.5106;0.9400;1"
+        dur="7.2s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="670" y="84" width="15" height="16" fill="#140508">
+      <animate attributeName="fill"
+        values="#140508;#140508;#f5d06f;#ff1f3d;#ff1f3d;#140508"
+        keyTimes="0;0.4746;0.4996;0.5196;0.9400;1"
+        dur="7.2s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="689" y="84" width="15" height="16" fill="#140508">
+      <animate attributeName="fill"
+        values="#140508;#140508;#f5d06f;#ff1f3d;#ff1f3d;#140508"
+        keyTimes="0;0.4837;0.5087;0.5287;0.9400;1"
+        dur="7.2s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="708" y="84" width="15" height="16" fill="#140508">
+      <animate attributeName="fill"
+        values="#140508;#140508;#f5d06f;#ff1f3d;#ff1f3d;#140508"
+        keyTimes="0;0.4928;0.5178;0.5378;0.9400;1"
+        dur="7.2s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="727" y="84" width="15" height="16" fill="#140508">
+      <animate attributeName="fill"
+        values="#140508;#140508;#f5d06f;#ff1f3d;#ff1f3d;#140508"
+        keyTimes="0;0.5018;0.5268;0.5468;0.9400;1"
+        dur="7.2s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="746" y="84" width="15" height="16" fill="#140508">
+      <animate attributeName="fill"
+        values="#140508;#140508;#f5d06f;#ff1f3d;#ff1f3d;#140508"
+        keyTimes="0;0.5109;0.5359;0.5559;0.9400;1"
+        dur="7.2s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="765" y="84" width="15" height="16" fill="#140508">
+      <animate attributeName="fill"
+        values="#140508;#140508;#f5d06f;#ff1f3d;#ff1f3d;#140508"
+        keyTimes="0;0.5199;0.5449;0.5649;0.9400;1"
+        dur="7.2s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="784" y="84" width="15" height="16" fill="#140508">
+      <animate attributeName="fill"
+        values="#140508;#140508;#f5d06f;#ff1f3d;#ff1f3d;#140508"
+        keyTimes="0;0.5290;0.5540;0.5740;0.9400;1"
+        dur="7.2s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="803" y="84" width="15" height="16" fill="#140508">
+      <animate attributeName="fill"
+        values="#140508;#140508;#f5d06f;#ff1f3d;#ff1f3d;#140508"
+        keyTimes="0;0.5380;0.5630;0.5830;0.9400;1"
+        dur="7.2s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="822" y="84" width="15" height="16" fill="#140508">
+      <animate attributeName="fill"
+        values="#140508;#140508;#f5d06f;#ff1f3d;#ff1f3d;#140508"
+        keyTimes="0;0.5471;0.5721;0.5921;0.9400;1"
+        dur="7.2s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="841" y="84" width="15" height="16" fill="#140508">
+      <animate attributeName="fill"
+        values="#140508;#140508;#f5d06f;#d4af37;#d4af37;#140508"
+        keyTimes="0;0.5562;0.5812;0.6012;0.9400;1"
+        dur="7.2s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="860" y="84" width="15" height="16" fill="#140508">
+      <animate attributeName="fill"
+        values="#140508;#140508;#f5d06f;#d4af37;#d4af37;#140508"
+        keyTimes="0;0.5652;0.5902;0.6102;0.9400;1"
+        dur="7.2s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="879" y="84" width="15" height="16" fill="#140508">
+      <animate attributeName="fill"
+        values="#140508;#140508;#f5d06f;#d4af37;#d4af37;#140508"
+        keyTimes="0;0.5743;0.5993;0.6193;0.9400;1"
+        dur="7.2s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+</svg>
