@@ -12,6 +12,7 @@ Hard constraints enforced:
 
 import html
 import re
+import xml.etree.ElementTree as ET
 
 # Strict palette (zero blue, zero green)
 BG_BLACK = "#000000"
@@ -632,8 +633,12 @@ def glitch_header_group(
 # STRICT GITHUB SVG AUDITOR
 # ============================================================================
 def check_svg_constraints(filename: str, svg_text: str, max_kb: int = 300) -> list[str]:
-    """Audit SVG for strict GitHub compatibility, zero blue/green, zero sweep beams, and reduced-motion."""
+    """Audit SVG for strict XML validity, GitHub compatibility, zero blue/green, zero sweep beams, and reduced-motion."""
     issues: list[str] = []
+    try:
+        ET.fromstring(svg_text)
+    except ET.ParseError as exc:
+        issues.append(f"{filename}: invalid XML ({exc})")
     size_bytes = len(svg_text.encode("utf-8"))
     if size_bytes > max_kb * 1024:
         issues.append(f"{filename}: {size_bytes // 1024} KB exceeds {max_kb} KB limit")
