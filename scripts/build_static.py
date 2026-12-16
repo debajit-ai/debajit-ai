@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
 """
-Generates all static-animated crimson/black/gold pixel-boot SVGs (v6 Elite) into /assets:
-  - assets/hero.svg               (pixel-block DEBAJIT + delayed separate pixel avatar + CRT breath; ZERO sweep lines)
+Generates all static-animated pure-OLED #000000 crimson/gold pixel-boot SVGs (v6 Elite) into /assets:
+  - assets/hero.svg               (pure OLED #000000, scattered DEBAJIT + halos, delayed separate avatar, zero sweep lines)
   - assets/header-{about,startup,products,education,stack,builds,focus,projects,now,contact}.svg
-  - assets/about.svg              (git log --graph with pixel-block rail & random box-by-box boot)
+  - assets/about.svg              (git log --graph with pixel-block rail & LED halos)
   - assets/startup.svg            (SiHo company card + mini pixel org/ecosystem diagram)
   - assets/products.svg           (OrionHelix AI, ORION Core, Singularity Horizon Web)
-  - assets/education.svg          (LPU B.Tech CSE AI & ML 2025-2029, Year 1 of 4 pixel timeline + TODOs)
-  - assets/stack.svg              (12 pixel-boot frames + crisp vector icons fading in last)
+  - assets/education.svg          (LPU B.Tech CSE AI & ML 2025-2029, Year 1 of 4 OLED matrix + TODOs)
+  - assets/stack.svg              (12 OLED pixel-boot frames + crisp vector icons fading in LAST)
   - assets/builds.svg             (ORCA, ACS, SCHEMORA AI, CampVion — honest descriptions only)
   - assets/focus.svg              (non-numeric pixel-block focus tags: AI/ML, GenAI, Backend, Systems, 3D Web)
   - assets/now.svg                (currently building terminal block with TODO placeholders)
   - assets/contact-{github,linkedin,instagram,email}.svg
-  - assets/footer-terminal.svg    (pixel-boot frame + looping $ git push origin main to 100% done)
+  - assets/footer-terminal.svg    (pure OLED boot + looping $ git push origin main to 100% (12/12), done.)
 """
 
 from pathlib import Path
@@ -23,8 +23,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from avatar_to_svg import DEFAULT_SRC, extract_mosaic_cells, render_avatar_blocks
 from svg_core import (
     BG_BLACK,
-    BG_CARD,
-    BG_TILE,
     BORDER_DIM,
     BORDER_MID,
     EMBER_DARK,
@@ -33,7 +31,6 @@ from svg_core import (
     FONT_MONO,
     GOLD,
     GOLD_BRIGHT,
-    GOLD_DIM,
     PIXEL_FONT_5X7,
     RED_0,
     RED_1,
@@ -41,21 +38,20 @@ from svg_core import (
     RED_3,
     RED_4,
     RED_5,
-    RED_HOT,
     TEXT_MUTED,
     TEXT_SOFT,
     TEXT_WHITE,
     check_svg_constraints,
     cluster_glitch_css,
     crt_backdrop,
-    crt_defs,
     esc,
     fade_reveal_css,
     glitch_header_group,
     pixel_boot_css,
     pixel_border_coords,
-    pixel_grid_pattern_def,
+    pixel_divider_coords,
     reduced_motion_css,
+    render_oled_cells,
     shimmer_groups_css,
     wrap_lines,
 )
@@ -114,79 +110,15 @@ def write_svg(name: str, content: str) -> Path:
     return target
 
 
-def _render_scattered_cells(
-    cells: list[tuple[int, int, int, int, int]],
-    palette: list[str],
-    prefix: str,
-    rng: random.Random,
-    num_buckets: int = 56,
-    shimmer_ratio: float = 0.06,
-    n_shimmer: int = 6,
-    draw_outlines: bool = True,
-    cluster_indices: dict[int, int] | None = None,
-) -> tuple[str, str]:
-    """
-    Renders arbitrary (x, y, w, h, color_idx) cells with:
-      - Faint ~5% dark-red empty outlines at t=0s
-      - Truly random bell-curve bucket assignment across ALL cells
-      - Grouped calm post-boot shimmer on ~shimmer_ratio of cells
-      - Optional localized cluster glitch groups (1-cell offset + crimson/gold split)
-    Returns (outlines_svg, cells_svg).
-    """
-    cluster_indices = cluster_indices or {}
-    outlines: list[str] = []
-    normal: list[str] = []
-    sh_groups: dict[int, list[str]] = {k: [] for k in range(n_shimmer)}
-    cl_groups: dict[int, list[str]] = {}
-    cl_r: dict[int, list[str]] = {}
-    cl_g: dict[int, list[str]] = {}
-
-    pool = [i for i in range(len(cells)) if i not in cluster_indices]
-    sh_count = max(2, int(len(cells) * shimmer_ratio)) if shimmer_ratio > 0 and pool else 0
-    sh_set = set(rng.sample(pool, min(sh_count, len(pool))))
-
-    for idx, (x, y, w, h, cidx) in enumerate(cells):
-        fill = palette[cidx]
-        b = rng.randrange(num_buckets)
-        if draw_outlines:
-            outlines.append(
-                f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#160206" fill-opacity="0.22" '
-                f'stroke="{RED_5}" stroke-width="0.6" stroke-opacity="0.065"/>'
-            )
-        rect_s = f'<rect class="{prefix}-px {prefix}-c{cidx} {prefix}-d{b}" x="{x}" y="{y}" width="{w}" height="{h}" fill="{fill}"/>'
-        if idx in cluster_indices:
-            cid = cluster_indices[idx]
-            cl_groups.setdefault(cid, []).append(rect_s)
-            cl_r.setdefault(cid, []).append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{RED_5}"/>')
-            cl_g.setdefault(cid, []).append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{GOLD}"/>')
-        elif idx in sh_set:
-            sh_groups[idx % n_shimmer].append(rect_s)
-        else:
-            normal.append(rect_s)
-
-    parts: list[str] = []
-    if normal:
-        parts.append("<g>" + "".join(normal) + "</g>")
-    for k in range(n_shimmer):
-        if sh_groups[k]:
-            parts.append(f'<g class="{prefix}-sh{k}">' + "".join(sh_groups[k]) + "</g>")
-    for cid in sorted(cl_groups):
-        parts.append(f'<g class="glitch-ghost {prefix}-cl{cid}-r">' + "".join(cl_r[cid]) + "</g>")
-        parts.append(f'<g class="glitch-ghost {prefix}-cl{cid}-g">' + "".join(cl_g[cid]) + "</g>")
-        parts.append(f'<g class="{prefix}-cl{cid}">' + "".join(cl_groups[cid]) + "</g>")
-
-    return "".join(outlines), "\n  ".join(parts)
-
-
 # ============================================================================
-# 1. HERO BANNER (920x340) — NO SWEEPING LINES; DEBAJIT BOOTS FIRST, AVATAR ~3s LATER
+# 1. HERO BANNER (920x340) — PURE OLED #000000, SOFT HALOS, DELAYED AVATAR
 # ============================================================================
 def build_hero() -> str:
     W, H = 920, 340
     rng = random.Random(42)
 
-    # Left: 44x44 red pixel-mosaic portrait — starts SEPARATELY at t=3.0s from completely black,
-    # builds over ~6.2s, with eyes & glasses edges flashing LAST (~8.9s..10.1s)
+    # Left: 44x44 red pixel portrait — starts SEPARATELY at t=3.1s from pure #000000,
+    # builds over ~6s with soft LED halos, eyes & glasses edges flash LAST (~8.7s..9.9s)
     av_cells = extract_mosaic_cells(DEFAULT_SRC, grid_n=44)
     av_css, av_markup = render_avatar_blocks(
         av_cells,
@@ -196,18 +128,21 @@ def build_hero() -> str:
         gap=1,
         prefix="hav",
         seed=55,
-        start_delay=3.0,
-        body_span=6.2,
-        eye_start=8.9,
+        start_delay=3.1,
+        body_span=5.9,
+        eye_start=8.7,
         eye_span=1.2,
+        halo_pad=2,
     )
 
-    # Right: giant pixel-block "DEBAJIT" + pixel divider + frame pixels booting randomly over ~5.4s
+    # Right: giant pixel-block "DEBAJIT" + pixel divider + frame pixels booting randomly over ~5.7s
     hero_palette = [RED_2, RED_3, RED_4, RED_5, GOLD, GOLD_BRIGHT]
-    num_buckets = 56
-    h_boot_css = pixel_boot_css("hb", hero_palette, num_buckets=num_buckets, t_start=0.15, t_span=5.25, cell_dur=0.68)
-    h_sh_css = shimmer_groups_css("hb", post_boot_t=6.4, n_groups=6)
-    h_cl_css = cluster_glitch_css("hb", step_x=13, post_boot_t=7.6, n_clusters=2)
+    num_buckets = 60
+    h_boot_css = pixel_boot_css(
+        "hb", hero_palette, num_buckets=num_buckets, t_start=0.45, t_span=5.65, cell_dur=0.84, halo_peak=0.38
+    )
+    h_sh_css = shimmer_groups_css("hb", post_boot_t=7.2, n_groups=6)
+    h_cl_css = cluster_glitch_css("hb", step_x=13, post_boot_t=8.6, n_clusters=2)
 
     word = "DEBAJIT"
     cell = 11
@@ -219,8 +154,6 @@ def build_hero() -> str:
     start_y = 66
     word_h = 7 * step - gap
 
-    # Partition DEBAJIT blocks directly into 3 horizontal glitch bands (rows 0-1, 2-4, 5-6)
-    # so every block lives once in the main DOM (zero <use> shadow-tree CSS issues, compact size)
     band_cells: dict[int, list[tuple[int, int, int, int, int]]] = {0: [], 1: [], 2: []}
     block_coords: list[tuple[int, int, int, int]] = []
     for li, ch in enumerate(word):
@@ -241,37 +174,32 @@ def build_hero() -> str:
             cidx = crimson_idxs[(bx + by + li) % len(crimson_idxs)]
         band_cells[band].append((bx, by, cell, cell, cidx))
 
-    band_outlines: list[str] = []
     band_markups: list[str] = []
     for b_idx in range(3):
         b_list = band_cells[b_idx]
         cl_map = {k: 0 for k in range(3, min(7, len(b_list)))} if b_idx == 1 else (
             {k: 1 for k in range(2, min(6, len(b_list)))} if b_idx == 2 else {}
         )
-        o_svg, m_svg = _render_scattered_cells(
+        m_svg = render_oled_cells(
             b_list,
             hero_palette,
             prefix="hb",
             rng=rng,
             num_buckets=num_buckets,
+            halo_pad=3,
+            gold_indices={4, 5},
             shimmer_ratio=0.07,
             n_shimmer=6,
-            draw_outlines=True,
             cluster_indices=cl_map,
         )
-        band_outlines.append(o_svg)
         band_markups.append(m_svg)
 
-    word_outlines = "".join(band_outlines)
-
-    # Shared ghost geometry for DEBAJIT RGB-style crimson/gold bursts (static fill, safe in <use>)
     ghost_rects = "".join(
         f'<rect x="{bx}" y="{by}" width="{cell}" height="{cell}"/>' for bx, by, _, _ in block_coords
     )
 
-    # Pixel-segmented divider below DEBAJIT + pixel-boot portrait frame + micro top divider
+    # Divider below DEBAJIT + portrait perimeter pixels + subtle outer corner pixels (ALL invisible at t=0s)
     chrome_cells: list[tuple[int, int, int, int, int]] = []
-    # Divider below DEBAJIT (x=324..884, y=174)
     dx = 324
     di = 0
     while dx <= 880:
@@ -279,11 +207,9 @@ def build_hero() -> str:
         chrome_cells.append((dx, 174, 5, 3, cidx))
         dx += 8
         di += 1
-    # Portrait frame perimeter pixels (boots early with hero, while inside portrait stays pure black until 3.0s)
     for px, py, role in pixel_border_coords(19, 33, 274, 274, cell=4, step=12):
         cidx = 4 if role == 2 else (3 if role == 1 else 0)
         chrome_cells.append((px, py, 4, 4, cidx))
-    # Subtle outer panel corner pixels
     for px, py, cidx in (
         (2, 2, 3), (8, 2, 3), (2, 8, 3),
         (W - 6, 2, 4), (W - 12, 2, 4), (W - 6, 8, 4),
@@ -292,24 +218,19 @@ def build_hero() -> str:
     ):
         chrome_cells.append((px, py, 4, 4, cidx))
 
-    chrome_outlines, chrome_markup = _render_scattered_cells(
+    chrome_markup = render_oled_cells(
         chrome_cells,
         hero_palette,
         prefix="hb",
         rng=rng,
         num_buckets=num_buckets,
+        halo_pad=2,
+        gold_indices={4, 5},
         shimmer_ratio=0.05,
         n_shimmer=4,
-        draw_outlines=True,
     )
 
-    # 3 horizontal glitch slice bands across DEBAJIT (delayed until after boot!)
-    slice_h = word_h // 3 + 2
-    s1_y = start_y - 2
-    s2_y = start_y + slice_h - 1
-    s3_y = start_y + slice_h * 2 - 2
-
-    # Cycling tagline typing animation (starts after hero boot gets going)
+    # Cycling tagline typing animation (starts at 2.9s after sparse OLED LEDs light up)
     slot = 4.5
     total_cycle = slot * len(HERO_TAGLINES)
     tag_x = 348
@@ -328,7 +249,7 @@ def build_hero() -> str:
         <animate attributeName="width"
           values="0;0;{line_w};{line_w};0;0"
           keyTimes="0;{t_in:.4f};{t_typed:.4f};{t_hold:.4f};{t_out:.4f};1"
-          dur="{total_cycle:.1f}s" begin="2.4s" repeatCount="indefinite"/>
+          dur="{total_cycle:.1f}s" begin="2.9s" repeatCount="indefinite"/>
       </rect>
     </clipPath>""")
 
@@ -354,12 +275,12 @@ def build_hero() -> str:
     cur_vals.append(str(tag_x))
     cur_times.append("1")
 
-    ui_fade = fade_reveal_css("hu", delay=2.2, dur=1.1, cls="ui")
-    meta_fade = fade_reveal_css("hm", delay=1.4, dur=0.9, cls="meta")
+    # Meta and UI fade in cleanly AFTER 2.5s..3.9s so 0s/1s/2s show pure OLED pixels on pitch black
+    meta_fade = fade_reveal_css("hm", delay=2.45, dur=1.1, cls="meta")
+    ui_fade = fade_reveal_css("hu", delay=2.75, dur=1.15, cls="ui")
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="100%" role="img" aria-label="DEBAJIT — Founder and CEO of Singularity Horizon Technologies">
   <defs>
-    {crt_defs("hero", include_noise=True)}
     <g id="hero-ghost-geom">{ghost_rects}</g>
     {"".join(tag_groups)}
   </defs>
@@ -368,21 +289,12 @@ def build_hero() -> str:
     {h_boot_css}
     {h_sh_css}
     {h_cl_css}
-    {ui_fade}
     {meta_fade}
-
-    /* Subtle whole-hero CRT opacity breath (0.96 to 1.0, calm and cinematic) */
-    .hero-crt {{ animation: hero-crt-flk 6.4s ease-in-out 2.0s infinite; }}
-    @keyframes hero-crt-flk {{
-      0%, 72%, 78%, 100% {{ opacity: 1; }}
-      75% {{ opacity: 0.96; }}
-      91% {{ opacity: 0.975; }}
-      94% {{ opacity: 1; }}
-    }}
+    {ui_fade}
 
     /* Post-boot chromatic crimson + gold split bursts on DEBAJIT (ZERO BLUE) */
-    .h-ghost-red {{ opacity: 0; animation: h-gr 8.8s steps(1, end) 6.6s infinite; }}
-    .h-ghost-gold {{ opacity: 0; animation: h-gg 8.8s steps(1, end) 6.6s infinite; }}
+    .h-ghost-red {{ opacity: 0; animation: h-gr 8.8s steps(1, end) 7.6s infinite; }}
+    .h-ghost-gold {{ opacity: 0; animation: h-gg 8.8s steps(1, end) 7.6s infinite; }}
     @keyframes h-gr {{
       0%, 93%, 100% {{ opacity: 0; transform: translate(0, 0); }}
       94% {{ opacity: 0.72; transform: translate(-5px, 0); }}
@@ -401,9 +313,9 @@ def build_hero() -> str:
     }}
 
     /* Post-boot 3-slice horizontal displacement bursts on DEBAJIT */
-    .h-s1 {{ animation: h-shift1 8.8s steps(1, end) 6.6s infinite; }}
-    .h-s2 {{ animation: h-shift2 8.8s steps(1, end) 6.6s infinite; }}
-    .h-s3 {{ animation: h-shift3 8.8s steps(1, end) 6.6s infinite; }}
+    .h-s1 {{ animation: h-shift1 8.8s steps(1, end) 7.6s infinite; }}
+    .h-s2 {{ animation: h-shift2 8.8s steps(1, end) 7.6s infinite; }}
+    .h-s3 {{ animation: h-shift3 8.8s steps(1, end) 7.6s infinite; }}
     @keyframes h-shift1 {{
       0%, 93%, 96.4%, 98.8%, 100% {{ transform: translate(0, 0); }}
       94% {{ transform: translate(-7px, 0); }}
@@ -431,74 +343,67 @@ def build_hero() -> str:
     {reduced_motion_css()}
   </style>
 
-  <g class="hero-crt">
-    {crt_backdrop("hero", W, H, border=True, noise=True, corner_ticks=False)}
+  {crt_backdrop("hero", W, H)}
 
-    <!-- Faint dark-red empty cell outlines at t=0s -->
-    <g>{chrome_outlines}</g>
-    <g>{word_outlines}</g>
+  <!-- Booting frame and divider OLED LEDs (with soft halo squares) -->
+  {chrome_markup}
 
-    <!-- Booting frame and divider pixels -->
-    {chrome_markup}
+  <!-- Top micro telemetry strip -->
+  <g class="hm-meta reveal-static" font-family="{FONT_MONO}" font-size="11" letter-spacing="1.2">
+    <rect x="24" y="13" width="6" height="6" fill="{RED_5}"/>
+    <text x="38" y="20" fill="{TEXT_MUTED}">debajit-ai / README.md</text>
+    <text x="896" y="20" text-anchor="end" fill="{GOLD}">SINGULARITY HORIZON // FOUNDER</text>
+  </g>
 
-    <!-- Top micro telemetry strip (subtle fade-in, ZERO horizontal moving line) -->
-    <g class="hm-meta reveal-static" font-family="{FONT_MONO}" font-size="11" letter-spacing="1.2">
-      <rect x="24" y="13" width="6" height="6" fill="{RED_5}"/>
-      <text x="38" y="20" fill="{TEXT_MUTED}">debajit-ai / README.md</text>
-      <text x="896" y="20" text-anchor="end" fill="{GOLD}">SINGULARITY HORIZON // FOUNDER</text>
+  <!-- Left: Pure #000000 portrait chamber; avatar pixels start SEPARATELY at t=3.1s -->
+  <g>
+    {av_markup}
+  </g>
+
+  <!-- Right: Pixel-Block "DEBAJIT" with LED halo boot + post-boot split and slice glitch -->
+  <g class="glitch-ghost h-ghost-red" fill="{RED_5}"><use href="#hero-ghost-geom"/></g>
+  <g class="glitch-ghost h-ghost-gold" fill="{GOLD}"><use href="#hero-ghost-geom"/></g>
+  <g class="h-s1">{band_markups[0]}</g>
+  <g class="h-s2">{band_markups[1]}</g>
+  <g class="h-s3">{band_markups[2]}</g>
+
+  <!-- Pure #000000 Terminal Tagline + Identity Pills + Status (zero dark-red background tints) -->
+  <g class="hu-ui reveal-static">
+    <rect x="324" y="196" width="560" height="44" fill="{BG_BLACK}" stroke="{BORDER_MID}" stroke-width="1"/>
+    <rect x="324" y="196" width="4" height="44" fill="{RED_5}"/>
+    <text x="334" y="225" font-family="{FONT_MONO}" font-size="14" font-weight="700" fill="{GOLD}">&gt;</text>
+    {tag_texts}
+    <rect class="h-cur" x="{tag_x}" y="211" width="8" height="16" fill="{RED_5}">
+      <animate attributeName="x" values="{";".join(cur_vals)}" keyTimes="{";".join(cur_times)}" dur="{total_cycle:.1f}s" begin="2.9s" repeatCount="indefinite"/>
+    </rect>
+
+    <g font-family="{FONT_MONO}" font-size="11.5">
+      <rect x="324" y="256" width="174" height="24" fill="{BG_BLACK}" stroke="{BORDER_DIM}"/>
+      <rect x="324" y="256" width="3" height="24" fill="{GOLD}"/>
+      <text x="336" y="272" fill="{GOLD}">ROLE</text>
+      <text x="376" y="272" fill="{TEXT_WHITE}">Founder &amp; CEO</text>
+
+      <rect x="508" y="256" width="176" height="24" fill="{BG_BLACK}" stroke="{BORDER_DIM}"/>
+      <rect x="508" y="256" width="3" height="24" fill="{RED_5}"/>
+      <text x="520" y="272" fill="{RED_5}">STUDY</text>
+      <text x="564" y="272" fill="{TEXT_WHITE}">LPU AI&amp;ML '29</text>
+
+      <rect x="694" y="256" width="190" height="24" fill="{BG_BLACK}" stroke="{BORDER_DIM}"/>
+      <rect x="694" y="256" width="3" height="24" fill="{GOLD}"/>
+      <text x="706" y="272" fill="{GOLD}">MODE</text>
+      <text x="746" y="272" fill="{TEXT_WHITE}">Indie Builder</text>
     </g>
 
-    <!-- Left: Pure-black portrait chamber; avatar pixels start lighting up SEPARATELY at t=3.0s -->
-    <rect x="21" y="35" width="270" height="270" fill="{BG_BLACK}"/>
-    <g>
-      {av_markup}
-    </g>
-
-    <!-- Right: Pixel-Block "DEBAJIT" with post-boot crimson/gold split and 3-slice displacement -->
-    <g class="glitch-ghost h-ghost-red" fill="{RED_5}"><use href="#hero-ghost-geom"/></g>
-    <g class="glitch-ghost h-ghost-gold" fill="{GOLD}"><use href="#hero-ghost-geom"/></g>
-    <g class="h-s1">{band_markups[0]}</g>
-    <g class="h-s2">{band_markups[1]}</g>
-    <g class="h-s3">{band_markups[2]}</g>
-
-    <!-- Cycling Terminal Tagline Bar + Identity Pills + Status (fade in cleanly as panel boots) -->
-    <g class="hu-ui reveal-static">
-      <rect x="324" y="196" width="560" height="44" fill="{BG_CARD}" stroke="{BORDER_MID}" stroke-width="1"/>
-      <rect x="324" y="196" width="4" height="44" fill="{RED_5}"/>
-      <text x="334" y="225" font-family="{FONT_MONO}" font-size="14" font-weight="700" fill="{GOLD}">&gt;</text>
-      {tag_texts}
-      <rect class="h-cur" x="{tag_x}" y="211" width="8" height="16" fill="{RED_5}">
-        <animate attributeName="x" values="{";".join(cur_vals)}" keyTimes="{";".join(cur_times)}" dur="{total_cycle:.1f}s" begin="2.4s" repeatCount="indefinite"/>
-      </rect>
-
-      <g font-family="{FONT_MONO}" font-size="11.5">
-        <rect x="324" y="256" width="174" height="24" fill="{BG_TILE}" stroke="{BORDER_DIM}"/>
-        <rect x="324" y="256" width="3" height="24" fill="{GOLD}"/>
-        <text x="336" y="272" fill="{GOLD}">ROLE</text>
-        <text x="376" y="272" fill="{TEXT_WHITE}">Founder &amp; CEO</text>
-
-        <rect x="508" y="256" width="176" height="24" fill="{BG_TILE}" stroke="{BORDER_DIM}"/>
-        <rect x="508" y="256" width="3" height="24" fill="{RED_5}"/>
-        <text x="520" y="272" fill="{RED_5}">STUDY</text>
-        <text x="564" y="272" fill="{TEXT_WHITE}">LPU AI&amp;ML '29</text>
-
-        <rect x="694" y="256" width="190" height="24" fill="{BG_TILE}" stroke="{BORDER_DIM}"/>
-        <rect x="694" y="256" width="3" height="24" fill="{GOLD}"/>
-        <text x="706" y="272" fill="{GOLD}">MODE</text>
-        <text x="746" y="272" fill="{TEXT_WHITE}">Indie Builder</text>
-      </g>
-
-      <g font-family="{FONT_MONO}" font-size="11" letter-spacing="1">
-        <text x="324" y="312" fill="{TEXT_MUTED}">USER: <tspan fill="{TEXT_SOFT}">debajit-ai</tspan> // <tspan fill="{RED_5}">ONLINE</tspan></text>
-        <text x="884" y="312" text-anchor="end" fill="{TEXT_MUTED}">SIGNAL: <tspan fill="{GOLD}">[LOCKED]</tspan></text>
-      </g>
+    <g font-family="{FONT_MONO}" font-size="11" letter-spacing="1">
+      <text x="324" y="312" fill="{TEXT_MUTED}">USER: <tspan fill="{TEXT_SOFT}">debajit-ai</tspan> // <tspan fill="{RED_5}">ONLINE</tspan></text>
+      <text x="884" y="312" text-anchor="end" fill="{TEXT_MUTED}">SIGNAL: <tspan fill="{GOLD}">[LOCKED]</tspan></text>
     </g>
   </g>
 </svg>"""
 
 
 # ============================================================================
-# 2. TERMINAL SECTION HEADERS (920x46)
+# 2. TERMINAL SECTION HEADERS (920x46) — PURE OLED #000000
 # ============================================================================
 def build_header(prefix: str, title: str, cmd: str, dur: float, delay: float, count_tag: str = "") -> str:
     W, H = 920, 46
@@ -506,20 +411,17 @@ def build_header(prefix: str, title: str, cmd: str, dur: float, delay: float, co
         prefix, title, cmd, x=16, y=28, dur=dur, delay=delay, count_tag=count_tag, line_width=888
     )
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="100%" role="img" aria-label="{esc(title)} — {esc(cmd)}">
-  <defs>
-    {crt_defs(prefix, include_noise=False)}
-  </defs>
   <style>
     {h_css}
     {reduced_motion_css()}
   </style>
-  {crt_backdrop(prefix, W, H, border=False, noise=False)}
+  {crt_backdrop(prefix, W, H)}
   {h_svg}
 </svg>"""
 
 
 # ============================================================================
-# 3. ABOUT — git log --graph (920x244, real facts ONLY, pixel-block rail, NO line draw)
+# 3. ABOUT — git log --graph (920x244, pure OLED #000000 + LED halos)
 # ============================================================================
 def build_about() -> str:
     W, H = 920, 244
@@ -534,26 +436,22 @@ def build_about() -> str:
 
     pal = [RED_2, RED_4, RED_5, GOLD]
     num_buckets = 52
-    boot_css = pixel_boot_css("abp", pal, num_buckets=num_buckets, t_start=0.15, t_span=5.2, cell_dur=0.65)
-    sh_css = shimmer_groups_css("abp", post_boot_t=6.3, n_groups=5)
-    cl_css = cluster_glitch_css("abp", step_x=8, post_boot_t=7.8, n_clusters=1)
+    boot_css = pixel_boot_css("abp", pal, num_buckets=num_buckets, t_start=0.45, t_span=5.4, cell_dur=0.80)
+    sh_css = shimmer_groups_css("abp", post_boot_t=7.0, n_groups=5)
+    cl_css = cluster_glitch_css("abp", step_x=8, post_boot_t=8.6, n_clusters=1)
 
-    # Pixel perimeter + pixel-block vertical git rail (NO continuous animated line!)
     cells: list[tuple[int, int, int, int, int]] = []
     for px, py, role in pixel_border_coords(6, 6, W - 12, H - 12, cell=4, step=14):
         cells.append((px, py, 4, 4, 3 if role == 2 else (2 if role == 1 else 0)))
 
-    # Vertical git rail made of discrete 4x4 pixel blocks (y=36..204)
     ry = 36
     while ry <= 204:
         cells.append((28, ry, 4, 4, 1))
         ry += 8
 
-    # Commit node pixel clusters
     for idx, (_, _, _, _, is_head) in enumerate(commits):
         cy = 40 + idx * 42
         if is_head:
-            # 3x3 hollow crimson square + gold core
             for dy in (-6, -2, 2):
                 for dx in (-6, -2, 2):
                     cidx = 3 if (dx == -2 and dy == -2) else 2
@@ -564,15 +462,15 @@ def build_about() -> str:
                     cells.append((30 + dx, cy + dy, 4, 4, 2 if dx == dy else 1))
 
     cl_map = {i: 0 for i in range(4, 9)}
-    outlines, px_markup = _render_scattered_cells(
-        cells, pal, prefix="abp", rng=rng, num_buckets=num_buckets, shimmer_ratio=0.06, n_shimmer=5, cluster_indices=cl_map
+    px_markup = render_oled_cells(
+        cells, pal, prefix="abp", rng=rng, num_buckets=num_buckets, halo_pad=2, shimmer_ratio=0.06, n_shimmer=5, cluster_indices=cl_map
     )
 
     clips: list[str] = []
     rows: list[str] = []
     for idx, (hsh, tag, msg, meta, is_head) in enumerate(commits):
         y = 44 + idx * 42
-        begin = round(0.9 + idx * 0.72, 2)
+        begin = round(2.2 + idx * 0.68, 2)
         clips.append(
             f'<clipPath id="ab-clip-{idx}">'
             f'<rect x="52" y="{y - 16}" width="0" height="24">'
@@ -592,7 +490,6 @@ def build_about() -> str:
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="100%" role="img" aria-label="About Debajit styled as git log graph">
   <defs>
-    {crt_defs("ab", include_noise=False)}
     {"".join(clips)}
   </defs>
   <style>
@@ -604,35 +501,32 @@ def build_about() -> str:
     }}
     {reduced_motion_css()}
   </style>
-  {crt_backdrop("ab", W, H, border=True, noise=False)}
-  <g>{outlines}</g>
+  {crt_backdrop("ab", W, H)}
   {px_markup}
   {"".join(rows)}
 </svg>"""
 
 
 # ============================================================================
-# 4. STARTUP — cat ~/singularity-horizon/README (920x238, NEW)
+# 4. STARTUP — cat ~/singularity-horizon/README (920x238, PURE OLED #000000)
 # ============================================================================
 def build_startup() -> str:
     W, H = 920, 238
     rng = random.Random(204)
     pal = [RED_1, RED_3, RED_5, GOLD, GOLD_BRIGHT]
     num_buckets = 56
-    boot_css = pixel_boot_css("stp", pal, num_buckets=num_buckets, t_start=0.15, t_span=5.55, cell_dur=0.68)
-    sh_css = shimmer_groups_css("stp", post_boot_t=6.7, n_groups=6)
-    cl_css = cluster_glitch_css("stp", step_x=8, post_boot_t=8.2, n_clusters=2)
-    txt_css = fade_reveal_css("stp", delay=2.4, dur=1.1, cls="txt")
+    boot_css = pixel_boot_css("stp", pal, num_buckets=num_buckets, t_start=0.45, t_span=5.55, cell_dur=0.82)
+    sh_css = shimmer_groups_css("stp", post_boot_t=7.2, n_groups=6)
+    cl_css = cluster_glitch_css("stp", step_x=8, post_boot_t=8.7, n_clusters=2)
+    txt_css = fade_reveal_css("stp", delay=2.7, dur=1.1, cls="txt")
 
     cells: list[tuple[int, int, int, int, int]] = []
-    # Left company card border (18, 16, 434, 206)
     for px, py, role in pixel_border_coords(18, 16, 434, 206, cell=4, step=12):
         cells.append((px, py, 4, 4, 3 if role == 2 else (2 if role == 1 else 0)))
-    # Right mini org/ecosystem diagram border (468, 16, 434, 206)
     for px, py, role in pixel_border_coords(468, 16, 434, 206, cell=4, step=12):
         cells.append((px, py, 4, 4, 3 if role == 2 else (2 if role == 1 else 0)))
+    cells.extend(pixel_divider_coords(34, 436, 76, w=4, h=2, step=10, gold_every=8))
 
-    # Left card pixel emblem (small 4x4 SiHo matrix badge at x=36, y=34)
     emblem = ["1111", "1001", "1011", "1111"]
     for er, row_s in enumerate(emblem):
         for ec, bit in enumerate(row_s):
@@ -640,12 +534,9 @@ def build_startup() -> str:
                 cidx = 4 if (er == 2 and ec == 2) else (3 if (er in (0, 3) and ec in (0, 3)) else 2)
                 cells.append((36 + ec * 6, 34 + er * 6, 4, 4, cidx))
 
-    # Right diagram: Mini Org / Ecosystem Pixel Graph (ZERO lines — pixel-dot links only!)
-    # Top hub box: SiHo CORE (x=612, y=34, w=146, h=42)
     for px, py, role in pixel_border_coords(612, 34, 146, 42, cell=3, step=9):
         cells.append((px, py, 3, 3, 4 if role == 2 else 2))
 
-    # 3 child node boxes (y=138, h=62): LEADERSHIP, AI SYSTEMS, WEB / 3D
     node_boxes = [
         (486, 138, 126, 62),
         (622, 138, 126, 62),
@@ -655,16 +546,13 @@ def build_startup() -> str:
         for px, py, role in pixel_border_coords(nx, ny, nw, nh, cell=3, step=9):
             cells.append((px, py, 3, 3, 3 if role == 2 else 1))
 
-    # Discrete pixel-dot connectors from hub bottom (x=685, y=82) to bus (y=106) and down to 3 children
     for py in (82, 90, 98, 106):
         cells.append((683, py, 4, 4, 3 if py == 106 else 2))
-    # Horizontal pixel bus (x=549 .. 821, y=106)
     bx = 549
     while bx <= 821:
         if bx != 683:
             cells.append((bx, 106, 4, 4, 1 if (bx // 8) % 2 else 2))
         bx += 8
-    # Vertical drops into the 3 child nodes
     for drop_x in (549, 683, 821):
         for py in (114, 122, 130):
             cells.append((drop_x, py, 4, 4, 2 if py == 130 else 1))
@@ -672,14 +560,11 @@ def build_startup() -> str:
     cl_map = {i: 0 for i in range(10, 15)}
     cl_map.update({i: 1 for i in range(len(cells) - 12, len(cells) - 7)})
 
-    outlines, px_markup = _render_scattered_cells(
-        cells, pal, prefix="stp", rng=rng, num_buckets=num_buckets, shimmer_ratio=0.06, n_shimmer=6, cluster_indices=cl_map
+    px_markup = render_oled_cells(
+        cells, pal, prefix="stp", rng=rng, num_buckets=num_buckets, halo_pad=2, shimmer_ratio=0.06, n_shimmer=6, cluster_indices=cl_map
     )
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="100%" role="img" aria-label="Singularity Horizon Technologies Pvt. Ltd. (SiHo) company profile and mini ecosystem diagram">
-  <defs>
-    {crt_defs("st", include_noise=False)}
-  </defs>
   <style>
     {boot_css}
     {sh_css}
@@ -687,8 +572,7 @@ def build_startup() -> str:
     {txt_css}
     {reduced_motion_css()}
   </style>
-  {crt_backdrop("st", W, H, border=True, noise=False)}
-  <g>{outlines}</g>
+  {crt_backdrop("st", W, H)}
   {px_markup}
 
   <!-- Left: Company Pixel Card -->
@@ -696,7 +580,6 @@ def build_startup() -> str:
     <text x="72" y="45" font-size="14" font-weight="700" fill="{TEXT_WHITE}">Singularity Horizon</text>
     <text x="72" y="61" font-size="11" fill="{GOLD}">Technologies Pvt. Ltd.  [SiHo]</text>
 
-    <line x1="34" y1="76" x2="436" y2="76" stroke="{BORDER_DIM}" stroke-width="1"/>
     <text x="34" y="100" font-size="12"><tspan fill="{RED_5}" font-weight="700">FOUNDER  </tspan><tspan fill="{TEXT_WHITE}">Debajit Goswami (Founder &amp; CEO)</tspan></text>
     <text x="34" y="124" font-size="12"><tspan fill="{GOLD}" font-weight="700">CO-FNDR  </tspan><tspan fill="{TEXT_WHITE}">Divyanshu Sisodiya</tspan></text>
     <text x="34" y="148" font-size="12"><tspan fill="{RED_5}" font-weight="700">DOMAIN   </tspan><tspan fill="{TEXT_SOFT}">AI systems &amp; software platforms</tspan></text>
@@ -725,17 +608,17 @@ def build_startup() -> str:
 
 
 # ============================================================================
-# 5. PRODUCTS — ls ~/products (920x208, NEW — 3 honest pixel cards)
+# 5. PRODUCTS — ls ~/products (920x208, PURE OLED #000000)
 # ============================================================================
 def build_products() -> str:
     W, H = 920, 208
     rng = random.Random(309)
     pal = [RED_1, RED_3, RED_5, GOLD, GOLD_BRIGHT]
     num_buckets = 56
-    boot_css = pixel_boot_css("prp", pal, num_buckets=num_buckets, t_start=0.15, t_span=5.45, cell_dur=0.68)
-    sh_css = shimmer_groups_css("prp", post_boot_t=6.6, n_groups=6)
-    cl_css = cluster_glitch_css("prp", step_x=8, post_boot_t=8.0, n_clusters=2)
-    txt_css = fade_reveal_css("prp", delay=2.5, dur=1.0, cls="txt")
+    boot_css = pixel_boot_css("prp", pal, num_buckets=num_buckets, t_start=0.45, t_span=5.45, cell_dur=0.82)
+    sh_css = shimmer_groups_css("prp", post_boot_t=7.1, n_groups=6)
+    cl_css = cluster_glitch_css("prp", step_x=8, post_boot_t=8.6, n_clusters=2)
+    txt_css = fade_reveal_css("prp", delay=2.7, dur=1.05, cls="txt")
 
     products = [
         (
@@ -772,13 +655,13 @@ def build_products() -> str:
 
     for idx, (name, badge, desc, accent, footer) in enumerate(products):
         cx = x0 + idx * (card_w + gap)
-        # Pixel perimeter
         for px, py, role in pixel_border_coords(cx, y0, card_w, card_h, cell=4, step=12):
             cells.append((px, py, 4, 4, 3 if role == 2 else (2 if role == 1 else 0)))
-        # Top status pixel strip (6 small blocks inside card)
         for bi in range(6):
             cidx = 4 if (idx == 0 and bi < 3) else (2 if bi < 4 else 0)
             cells.append((cx + 16 + bi * 8, y0 + 16, 5, 5, cidx))
+        cells.extend(pixel_divider_coords(cx + 16, cx + card_w - 16, y0 + 66, w=4, h=2, step=10, gold_every=7))
+        cells.extend(pixel_divider_coords(cx + 16, cx + card_w - 16, y0 + 144, w=4, h=2, step=10, gold_every=0))
 
         lines = wrap_lines(desc, max_chars=34, max_lines=3)
         line_svg = "".join(
@@ -790,22 +673,17 @@ def build_products() -> str:
   <g class="prp-txt reveal-static" font-family="{FONT_MONO}">
     <text x="{cx + card_w - 14}" y="{y0 + 23}" text-anchor="end" font-size="9.5" fill="{accent}">{esc(badge)}</text>
     <text x="{cx + 16}" y="{y0 + 56}" font-size="15" font-weight="700" fill="{accent}">{esc(name)}</text>
-    <line x1="{cx + 16}" y1="{y0 + 66}" x2="{cx + card_w - 16}" y2="{y0 + 66}" stroke="{BORDER_DIM}" stroke-width="1"/>
     {line_svg}
-    <line x1="{cx + 16}" y1="{y0 + 144}" x2="{cx + card_w - 16}" y2="{y0 + 144}" stroke="{BORDER_DIM}" stroke-width="1"/>
     <text x="{cx + 16}" y="{y0 + 161}" font-size="10.5" fill="{TEXT_MUTED}">{esc(footer)}</text>
   </g>""")
 
     cl_map = {i: 0 for i in range(6, 11)}
     cl_map.update({i: 1 for i in range(len(cells) - 10, len(cells) - 5)})
-    outlines, px_markup = _render_scattered_cells(
-        cells, pal, prefix="prp", rng=rng, num_buckets=num_buckets, shimmer_ratio=0.06, n_shimmer=6, cluster_indices=cl_map
+    px_markup = render_oled_cells(
+        cells, pal, prefix="prp", rng=rng, num_buckets=num_buckets, halo_pad=2, shimmer_ratio=0.06, n_shimmer=6, cluster_indices=cl_map
     )
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="100%" role="img" aria-label="Products: OrionHelix AI, ORION Core, and Singularity Horizon 3D company website">
-  <defs>
-    {crt_defs("prd", include_noise=False)}
-  </defs>
   <style>
     {boot_css}
     {sh_css}
@@ -813,41 +691,39 @@ def build_products() -> str:
     {txt_css}
     {reduced_motion_css()}
   </style>
-  {crt_backdrop("prd", W, H, border=True, noise=False)}
-  <g>{outlines}</g>
+  {crt_backdrop("prd", W, H)}
   {px_markup}
   {"".join(cards_txt)}
 </svg>"""
 
 
 # ============================================================================
-# 6. EDUCATION — git log --oneline education (920x218, NEW — 4-year pixel progress)
+# 6. EDUCATION — git log --oneline education (920x218, PURE OLED #000000)
 # ============================================================================
 def build_education() -> str:
     W, H = 920, 218
     rng = random.Random(412)
     pal = [RED_1, RED_3, RED_4, RED_5, GOLD, GOLD_BRIGHT]
     num_buckets = 56
-    boot_css = pixel_boot_css("edp", pal, num_buckets=num_buckets, t_start=0.15, t_span=5.65, cell_dur=0.68)
-    sh_css = shimmer_groups_css("edp", post_boot_t=6.8, n_groups=6)
-    cl_css = cluster_glitch_css("edp", step_x=11, post_boot_t=8.3, n_clusters=1)
-    txt_css = fade_reveal_css("edp", delay=2.2, dur=1.0, cls="txt")
+    boot_css = pixel_boot_css("edp", pal, num_buckets=num_buckets, t_start=0.45, t_span=5.65, cell_dur=0.82)
+    sh_css = shimmer_groups_css("edp", post_boot_t=7.2, n_groups=6)
+    cl_css = cluster_glitch_css("edp", step_x=11, post_boot_t=8.7, n_clusters=1)
+    txt_css = fade_reveal_css("edp", delay=2.6, dur=1.05, cls="txt")
 
     cells: list[tuple[int, int, int, int, int]] = []
-    # Outer pixel frame
     for px, py, role in pixel_border_coords(6, 6, W - 12, H - 12, cell=4, step=14):
         cells.append((px, py, 4, 4, 4 if role == 2 else (3 if role == 1 else 0)))
+    cells.extend(pixel_divider_coords(28, 892, 48, w=5, h=2, step=11, gold_every=12))
+    cells.extend(pixel_divider_coords(28, 892, 142, w=5, h=2, step=11, gold_every=0))
 
-    # 4-year pixel progress matrix: 4 segments x (18 cols x 3 rows = 54 blocks each)
-    # Year 1 of 4 is lit in crimson/gold; Years 2-4 show faint ~5% empty future cell outlines
+    # 4-year pixel timeline: Year 1 of 4 lit in OLED crimson/gold; Years 2-4 unlit dark OLED space with tiny corner pips
     y_grid_top = 86
     cell_s = 9
     cell_g = 2
-    cstep = cell_s + cell_g  # 11px -> 18*11 = 198px per year block
+    cstep = cell_s + cell_g
     year_gap = 24
     start_x = 28
 
-    year_outlines: list[str] = []
     year_labels = [
         ("Y1", "2025-26", "ACTIVE", GOLD),
         ("Y2", "2026-27", "NEXT", TEXT_MUTED),
@@ -858,17 +734,11 @@ def build_education() -> str:
 
     for yi, (ylbl, yspan, ystat, ycol) in enumerate(year_labels):
         yx = start_x + yi * (18 * cstep + year_gap)
-        for r in range(3):
-            for c in range(18):
-                bx = yx + c * cstep
-                by = y_grid_top + r * cstep
-                # Every cell in all 4 years has a faint dark-red empty outline
-                year_outlines.append(
-                    f'<rect x="{bx}" y="{by}" width="{cell_s}" height="{cell_s}" fill="#180206" fill-opacity="0.28" '
-                    f'stroke="{RED_5}" stroke-width="0.7" stroke-opacity="0.11"/>'
-                )
-                if yi == 0:
-                    # Year 1 of 4: active lit pixel blocks (crimson core -> bright crimson -> gold tip)
+        if yi == 0:
+            for r in range(3):
+                for c in range(18):
+                    bx = yx + c * cstep
+                    by = y_grid_top + r * cstep
                     if c >= 15:
                         cidx = 5 if r == 1 else 4
                     elif c >= 10:
@@ -878,6 +748,10 @@ def build_education() -> str:
                     else:
                         cidx = 1 if (c + r) % 2 == 0 else 2
                     cells.append((bx, by, cell_s, cell_s, cidx))
+        else:
+            # Tiny quiet unlit slot markers (18x1 dot ticks at baseline so years 2-4 show scale after boot)
+            for c in range(0, 18, 2):
+                cells.append((yx + c * cstep + 3, y_grid_top + 14, 3, 3, 0))
 
         year_txt.append(f"""
   <g class="edp-txt reveal-static" font-family="{FONT_MONO}">
@@ -886,21 +760,11 @@ def build_education() -> str:
   </g>""")
 
     cl_map = {len(cells) - 10 + i: 0 for i in range(5)}
-    outlines, px_markup = _render_scattered_cells(
-        cells, pal, prefix="edp", rng=rng, num_buckets=num_buckets, shimmer_ratio=0.07, n_shimmer=6,
-        draw_outlines=False, cluster_indices=cl_map
-    )
-    # Add outlines for border cells separately
-    border_outlines = "".join(
-        f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#160206" fill-opacity="0.22" '
-        f'stroke="{RED_5}" stroke-width="0.6" stroke-opacity="0.065"/>'
-        for x, y, w, h, _ in cells if w == 4
+    px_markup = render_oled_cells(
+        cells, pal, prefix="edp", rng=rng, num_buckets=num_buckets, halo_pad=2, gold_indices={4, 5}, shimmer_ratio=0.07, n_shimmer=6, cluster_indices=cl_map
     )
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="100%" role="img" aria-label="Education: B.Tech CSE AI and ML at Lovely Professional University 2025-2029, Year 1 of 4">
-  <defs>
-    {crt_defs("edu", include_noise=False)}
-  </defs>
   <style>
     {boot_css}
     {sh_css}
@@ -908,22 +772,17 @@ def build_education() -> str:
     {txt_css}
     {reduced_motion_css()}
   </style>
-  {crt_backdrop("edu", W, H, border=True, noise=False)}
-  <g>{border_outlines}{"".join(year_outlines)}</g>
+  {crt_backdrop("edu", W, H)}
   {px_markup}
 
-  <!-- Degree header -->
   <g class="edp-txt reveal-static" font-family="{FONT_MONO}">
     <text x="28" y="36" font-size="14.5" font-weight="700" fill="{TEXT_WHITE}">B.Tech CSE (AI &amp; ML)  <tspan fill="{RED_5}">@</tspan>  <tspan fill="{GOLD}">Lovely Professional University</tspan></text>
     <text x="892" y="36" text-anchor="end" font-size="12" font-weight="700" fill="{GOLD_BRIGHT}">2025 - 2029  [YR 1/4]</text>
-    <line x1="28" y1="48" x2="892" y2="48" stroke="{BORDER_DIM}" stroke-width="1"/>
   </g>
 
   {"".join(year_txt)}
 
-  <!-- Coursework / Interests TODO placeholders -->
   <g class="edp-txt reveal-static" font-family="{FONT_MONO}" font-size="11.5">
-    <line x1="28" y1="142" x2="892" y2="142" stroke="{BORDER_DIM}" stroke-width="1"/>
     <text x="28" y="166"><tspan fill="{RED_5}" font-weight="700">COURSEWORK </tspan><tspan fill="{TEXT_MUTED}">[{esc(EDUCATION_COURSEWORK_TODO)}]</tspan></text>
     <text x="28" y="190"><tspan fill="{GOLD}" font-weight="700">INTERESTS  </tspan><tspan fill="{TEXT_MUTED}">[{esc(EDUCATION_INTERESTS_TODO)}]</tspan></text>
   </g>
@@ -931,7 +790,7 @@ def build_education() -> str:
 
 
 # ============================================================================
-# 7. STACK GRID — ls ~/stack | wc -l (920x284, pixel-boot frames + CRISP vector icons fading in LAST)
+# 7. STACK GRID — ls ~/stack | wc -l (920x284, OLED pixel frames + CRISP vector icons LAST)
 # ============================================================================
 def build_stack() -> str:
     W, H = 920, 284
@@ -953,10 +812,9 @@ def build_stack() -> str:
 
     pal = [RED_1, RED_3, RED_5, GOLD]
     num_buckets = 56
-    # Tile frame pixels boot across 0.15s..4.65s (settling by ~5.3s)
-    boot_css = pixel_boot_css("stp", pal, num_buckets=num_buckets, t_start=0.15, t_span=4.50, cell_dur=0.62)
-    sh_css = shimmer_groups_css("stp", post_boot_t=6.4, n_groups=6)
-    cl_css = cluster_glitch_css("stp", step_x=8, post_boot_t=7.9, n_clusters=2)
+    boot_css = pixel_boot_css("stp", pal, num_buckets=num_buckets, t_start=0.45, t_span=4.95, cell_dur=0.76, halo_peak=0.36)
+    sh_css = shimmer_groups_css("stp", post_boot_t=6.8, n_groups=6)
+    cl_css = cluster_glitch_css("stp", step_x=8, post_boot_t=8.3, n_clusters=2)
 
     cols = 6
     tile_w = 136
@@ -968,13 +826,10 @@ def build_stack() -> str:
 
     cells: list[tuple[int, int, int, int, int]] = []
     icon_groups: list[str] = []
-    icon_delay_css: list[str] = []
-
-    # Crisp vector icons fade in LAST (4.9s .. 5.9s, AFTER their tile frame pixels have booted!)
-    icon_delay_css.append(
-        ".st-icon-wrap { opacity: 0; animation: st-ic-in 0.80s cubic-bezier(0.22, 0.61, 0.36, 1) forwards; }\n    "
+    icon_delay_css: list[str] = [
+        ".st-icon-wrap { opacity: 0; animation: st-ic-in 0.85s cubic-bezier(0.22, 0.61, 0.36, 1) forwards; }\n    "
         "@keyframes st-ic-in { 0% { opacity: 0; } 100% { opacity: 1; } }"
-    )
+    ]
     icon_order = list(range(len(items)))
     rng.shuffle(icon_order)
 
@@ -984,22 +839,20 @@ def build_stack() -> str:
         x = start_x + c * (tile_w + gap_x)
         y = start_y + r * (tile_h + gap_y)
 
-        # Perimeter square pixels for this tile frame
         for px, py, role in pixel_border_coords(x, y, tile_w, tile_h, cell=4, step=12):
             cells.append((px, py, 4, 4, 3 if role == 2 else (2 if role == 1 else 0)))
-        # Bottom pixel bar (5 micro blocks under the label)
         for bi in range(5):
             cells.append((x + 42 + bi * 11, y + 101, 7, 3, 2 if bi == 2 else 1))
 
         ix = x + (tile_w - 36) // 2
         iy = y + 23
         path_d = ICON_PATHS[label]
-        ic_delay = round(4.85 + (icon_order[idx] / max(1, len(items) - 1)) * 0.95, 2)
+        # Crisp vector icons fade in LAST (5.15s..6.20s, strictly after tile frames have booted!)
+        ic_delay = round(5.15 + (icon_order[idx] / max(1, len(items) - 1)) * 1.05, 2)
         icon_delay_css.append(f".st-ic-{idx}{{animation-delay:{ic_delay:.2f}s}}")
 
         icon_groups.append(f"""
   <g class="st-icon-wrap st-ic-{idx} reveal-static">
-    <rect x="{x + 5}" y="{y + 5}" width="{tile_w - 10}" height="{tile_h - 10}" fill="{BG_TILE}" fill-opacity="0.72"/>
     <g transform="translate({ix}, {iy}) scale(1.5)">
       <path d="{path_d}" fill="{accent}"/>
     </g>
@@ -1008,14 +861,11 @@ def build_stack() -> str:
 
     cl_map = {i: 0 for i in range(18, 23)}
     cl_map.update({i: 1 for i in range(len(cells) - 24, len(cells) - 19)})
-    outlines, px_markup = _render_scattered_cells(
-        cells, pal, prefix="stp", rng=rng, num_buckets=num_buckets, shimmer_ratio=0.06, n_shimmer=6, cluster_indices=cl_map
+    px_markup = render_oled_cells(
+        cells, pal, prefix="stp", rng=rng, num_buckets=num_buckets, halo_pad=2, gold_indices={3}, shimmer_ratio=0.06, n_shimmer=6, cluster_indices=cl_map
     )
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="100%" role="img" aria-label="Tech stack grid: Python, JavaScript, TypeScript, React, Vite, Three.js, Node.js, Tailwind, Git, PyTorch, TensorFlow, Hugging Face">
-  <defs>
-    {crt_defs("st", include_noise=False)}
-  </defs>
   <style>
     {boot_css}
     {sh_css}
@@ -1023,25 +873,24 @@ def build_stack() -> str:
     {chr(10).join("    " + s for s in icon_delay_css)}
     {reduced_motion_css()}
   </style>
-  {crt_backdrop("st", W, H, border=True, noise=False)}
-  <g>{outlines}</g>
+  {crt_backdrop("st", W, H)}
   {px_markup}
   {"".join(icon_groups)}
 </svg>"""
 
 
 # ============================================================================
-# 8. BUILDS / HACKATHONS — ls ~/builds (920x326, NEW — 2x2 honest terminal cards)
+# 8. BUILDS / HACKATHONS — ls ~/builds (920x326, PURE OLED #000000)
 # ============================================================================
 def build_builds() -> str:
     W, H = 920, 326
     rng = random.Random(621)
     pal = [RED_1, RED_3, RED_5, GOLD, GOLD_BRIGHT]
     num_buckets = 56
-    boot_css = pixel_boot_css("bdp", pal, num_buckets=num_buckets, t_start=0.15, t_span=5.55, cell_dur=0.68)
-    sh_css = shimmer_groups_css("bdp", post_boot_t=6.7, n_groups=6)
-    cl_css = cluster_glitch_css("bdp", step_x=8, post_boot_t=8.1, n_clusters=2)
-    txt_css = fade_reveal_css("bdp", delay=2.4, dur=1.05, cls="txt")
+    boot_css = pixel_boot_css("bdp", pal, num_buckets=num_buckets, t_start=0.45, t_span=5.55, cell_dur=0.82)
+    sh_css = shimmer_groups_css("bdp", post_boot_t=7.2, n_groups=6)
+    cl_css = cluster_glitch_css("bdp", step_x=8, post_boot_t=8.6, n_clusters=2)
+    txt_css = fade_reveal_css("bdp", delay=2.7, dur=1.05, cls="txt")
 
     builds = [
         (
@@ -1092,10 +941,9 @@ def build_builds() -> str:
 
         for px, py, role in pixel_border_coords(cx, cy, card_w, card_h, cell=4, step=12):
             cells.append((px, py, 4, 4, 3 if role == 2 else (2 if role == 1 else 0)))
-
-        # 4 accent indicator squares in top-left of card
         for bi in range(4):
             cells.append((cx + 16 + bi * 7, cy + 16, 4, 4, 4 if bi == 0 else (2 if bi < 3 else 1)))
+        cells.extend(pixel_divider_coords(cx + 16, cx + card_w - 16, cy + 42, w=4, h=2, step=10, gold_every=0))
 
         lines = wrap_lines(desc, max_chars=54, max_lines=3)
         desc_svg = "".join(
@@ -1108,7 +956,7 @@ def build_builds() -> str:
         for t in tags:
             tw = len(t) * 7 + 16
             tag_svg_parts.append(
-                f'<rect x="{tx}" y="{cy + 109}" width="{tw}" height="18" fill="{BG_TILE}" stroke="{BORDER_MID}" stroke-width="1"/>'
+                f'<rect x="{tx}" y="{cy + 109}" width="{tw}" height="18" fill="{BG_BLACK}" stroke="{BORDER_MID}" stroke-width="1"/>'
                 f'<text x="{tx + tw // 2}" y="{cy + 122}" text-anchor="middle" font-family="{FONT_MONO}" font-size="10" fill="{TEXT_SOFT}">{esc(t)}</text>'
             )
             tx += tw + 8
@@ -1117,21 +965,17 @@ def build_builds() -> str:
   <g class="bdp-txt reveal-static" font-family="{FONT_MONO}">
     <text x="{cx + 52}" y="{cy + 23}" font-size="14.5" font-weight="700" fill="{accent}">{esc(name)}</text>
     <text x="{cx + card_w - 14}" y="{cy + 23}" text-anchor="end" font-size="10" fill="{TEXT_MUTED}">[{esc(badge)}]</text>
-    <line x1="{cx + 16}" y1="{cy + 42}" x2="{cx + card_w - 16}" y2="{cy + 42}" stroke="{BORDER_DIM}" stroke-width="1"/>
     {desc_svg}
     {"".join(tag_svg_parts)}
   </g>""")
 
     cl_map = {i: 0 for i in range(12, 17)}
     cl_map.update({i: 1 for i in range(len(cells) - 18, len(cells) - 13)})
-    outlines, px_markup = _render_scattered_cells(
-        cells, pal, prefix="bdp", rng=rng, num_buckets=num_buckets, shimmer_ratio=0.06, n_shimmer=6, cluster_indices=cl_map
+    px_markup = render_oled_cells(
+        cells, pal, prefix="bdp", rng=rng, num_buckets=num_buckets, halo_pad=2, shimmer_ratio=0.06, n_shimmer=6, cluster_indices=cl_map
     )
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="100%" role="img" aria-label="Builds and hackathons: ORCA, ACS, SCHEMORA AI, and CampVion">
-  <defs>
-    {crt_defs("bld", include_noise=False)}
-  </defs>
   <style>
     {boot_css}
     {sh_css}
@@ -1139,25 +983,24 @@ def build_builds() -> str:
     {txt_css}
     {reduced_motion_css()}
   </style>
-  {crt_backdrop("bld", W, H, border=True, noise=False)}
-  <g>{outlines}</g>
+  {crt_backdrop("bld", W, H)}
   {px_markup}
   {"".join(cards_txt)}
 </svg>"""
 
 
 # ============================================================================
-# 9. FOCUS — cat ~/focus.md (920x168, NEW — non-numeric pixel-block tags ONLY)
+# 9. FOCUS — cat ~/focus.md (920x168, PURE OLED #000000, non-numeric tags ONLY)
 # ============================================================================
 def build_focus() -> str:
     W, H = 920, 168
     rng = random.Random(733)
     pal = [RED_1, RED_3, RED_5, GOLD, GOLD_BRIGHT]
     num_buckets = 52
-    boot_css = pixel_boot_css("fcp", pal, num_buckets=num_buckets, t_start=0.15, t_span=5.35, cell_dur=0.66)
-    sh_css = shimmer_groups_css("fcp", post_boot_t=6.5, n_groups=6)
-    cl_css = cluster_glitch_css("fcp", step_x=8, post_boot_t=8.0, n_clusters=1)
-    txt_css = fade_reveal_css("fcp", delay=2.4, dur=1.0, cls="txt")
+    boot_css = pixel_boot_css("fcp", pal, num_buckets=num_buckets, t_start=0.45, t_span=5.35, cell_dur=0.80)
+    sh_css = shimmer_groups_css("fcp", post_boot_t=7.0, n_groups=6)
+    cl_css = cluster_glitch_css("fcp", step_x=8, post_boot_t=8.5, n_clusters=1)
+    txt_css = fade_reveal_css("fcp", delay=2.7, dur=1.0, cls="txt")
 
     domains = [
         ("AI / ML", "CORE", "Models & Pipelines", ["010", "111", "010"], GOLD),
@@ -1181,31 +1024,27 @@ def build_focus() -> str:
         for px, py, role in pixel_border_coords(cx, y0, card_w, card_h, cell=4, step=11):
             cells.append((px, py, 4, 4, 3 if role == 2 else (2 if role == 1 else 0)))
 
-        # Small 3x3 pixel emblem per domain
         gx0 = cx + 16
         gy0 = y0 + 20
         for gr, grow in enumerate(glyph):
             for gc, bit in enumerate(grow):
                 if bit == "1":
                     cells.append((gx0 + gc * 7, gy0 + gr * 7, 5, 5, 4 if accent != RED_5 else 2))
+        cells.extend(pixel_divider_coords(cx + 16, cx + card_w - 16, y0 + 86, w=4, h=2, step=10, gold_every=0))
 
         labels_svg.append(f"""
   <g class="fcp-txt reveal-static" font-family="{FONT_MONO}">
     <text x="{cx + card_w - 14}" y="{y0 + 30}" text-anchor="end" font-size="9.5" fill="{TEXT_MUTED}">[{esc(tag)}]</text>
     <text x="{cx + 16}" y="{y0 + 74}" font-size="13.5" font-weight="700" fill="{accent}">{esc(title)}</text>
-    <line x1="{cx + 16}" y1="{y0 + 86}" x2="{cx + card_w - 16}" y2="{y0 + 86}" stroke="{BORDER_DIM}" stroke-width="1"/>
     <text x="{cx + 16}" y="{y0 + 108}" font-size="10.5" fill="{TEXT_SOFT}">{esc(sub)}</text>
   </g>""")
 
     cl_map = {i: 0 for i in range(8, 13)}
-    outlines, px_markup = _render_scattered_cells(
-        cells, pal, prefix="fcp", rng=rng, num_buckets=num_buckets, shimmer_ratio=0.06, n_shimmer=6, cluster_indices=cl_map
+    px_markup = render_oled_cells(
+        cells, pal, prefix="fcp", rng=rng, num_buckets=num_buckets, halo_pad=2, shimmer_ratio=0.06, n_shimmer=6, cluster_indices=cl_map
     )
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="100%" role="img" aria-label="Focus areas: AI/ML, Generative AI, Backend Infrastructure, Systems, and 3D Web">
-  <defs>
-    {crt_defs("foc", include_noise=False)}
-  </defs>
   <style>
     {boot_css}
     {sh_css}
@@ -1213,33 +1052,32 @@ def build_focus() -> str:
     {txt_css}
     {reduced_motion_css()}
   </style>
-  {crt_backdrop("foc", W, H, border=True, noise=False)}
-  <g>{outlines}</g>
+  {crt_backdrop("foc", W, H)}
   {px_markup}
   {"".join(labels_svg)}
 </svg>"""
 
 
 # ============================================================================
-# 10. NOW — date && cat ~/now.txt (920x178, NEW — editable TODO list)
+# 10. NOW — date && cat ~/now.txt (920x178, PURE OLED #000000)
 # ============================================================================
 def build_now() -> str:
     W, H = 920, 178
     rng = random.Random(841)
     pal = [RED_1, RED_3, RED_5, GOLD]
     num_buckets = 48
-    boot_css = pixel_boot_css("nwp", pal, num_buckets=num_buckets, t_start=0.15, t_span=5.15, cell_dur=0.65)
-    sh_css = shimmer_groups_css("nwp", post_boot_t=6.3, n_groups=4)
-    txt_css = fade_reveal_css("nwp", delay=2.1, dur=0.95, cls="txt")
+    boot_css = pixel_boot_css("nwp", pal, num_buckets=num_buckets, t_start=0.45, t_span=5.2, cell_dur=0.80)
+    sh_css = shimmer_groups_css("nwp", post_boot_t=6.8, n_groups=4)
+    txt_css = fade_reveal_css("nwp", delay=2.5, dur=1.0, cls="txt")
 
     cells: list[tuple[int, int, int, int, int]] = []
     for px, py, role in pixel_border_coords(6, 6, W - 12, H - 12, cell=4, step=14):
         cells.append((px, py, 4, 4, 3 if role == 2 else (2 if role == 1 else 0)))
+    cells.extend(pixel_divider_coords(28, 892, 50, w=4, h=2, step=11, gold_every=10))
 
     rows_svg: list[str] = []
     for idx, (num, text) in enumerate(NOW_ITEMS_TODO):
         ry = 78 + idx * 34
-        # 2x2 pixel bullet per line
         cells.append((28, ry - 10, 4, 4, 2))
         cells.append((34, ry - 10, 4, 4, 3))
         cells.append((28, ry - 4, 4, 4, 1))
@@ -1250,68 +1088,59 @@ def build_now() -> str:
             f'<tspan fill="{TEXT_SOFT}">{esc(text)}</tspan></text>'
         )
 
-    outlines, px_markup = _render_scattered_cells(
-        cells, pal, prefix="nwp", rng=rng, num_buckets=num_buckets, shimmer_ratio=0.06, n_shimmer=4
+    px_markup = render_oled_cells(
+        cells, pal, prefix="nwp", rng=rng, num_buckets=num_buckets, halo_pad=2, gold_indices={3}, shimmer_ratio=0.06, n_shimmer=4
     )
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="100%" role="img" aria-label="Currently building now list with editable TODO items">
-  <defs>
-    {crt_defs("now", include_noise=False)}
-  </defs>
   <style>
     {boot_css}
     {sh_css}
     {txt_css}
     {reduced_motion_css()}
   </style>
-  {crt_backdrop("now", W, H, border=True, noise=False)}
-  <g>{outlines}</g>
+  {crt_backdrop("now", W, H)}
   {px_markup}
 
   <g class="nwp-txt reveal-static" font-family="{FONT_MONO}">
     <text x="28" y="38" font-size="12" fill="{TEXT_MUTED}">$ currently_building  //  <tspan fill="{RED_5}">ACTIVE LOG</tspan></text>
     <text x="892" y="38" text-anchor="end" font-size="11" fill="{GOLD}">edit in scripts/build_static.py</text>
-    <line x1="28" y1="50" x2="892" y2="50" stroke="{BORDER_DIM}" stroke-width="1"/>
     {"".join(rows_svg)}
   </g>
 </svg>"""
 
 
 # ============================================================================
-# 11. CONTACT PIXEL BADGES (210x58, pixel-boot frame + crisp vector icon)
+# 11. CONTACT PIXEL BADGES (210x58, PURE OLED #000000 + CRISP VECTOR ICON)
 # ============================================================================
 def build_contact_badge(key: str, title: str, sub: str, accent: str, seed: int) -> str:
     W, H = 210, 58
     rng = random.Random(seed)
     pal = [RED_1, RED_3, RED_5, GOLD]
     p = f"c{key}"
-    boot_css = pixel_boot_css(p, pal, num_buckets=48, t_start=0.15, t_span=4.55, cell_dur=0.60)
-    sh_css = shimmer_groups_css(p, post_boot_t=5.8, n_groups=3)
-    ic_css = fade_reveal_css(p, delay=4.2, dur=0.75, cls="ic")
+    boot_css = pixel_boot_css(p, pal, num_buckets=48, t_start=0.45, t_span=4.85, cell_dur=0.76)
+    sh_css = shimmer_groups_css(p, post_boot_t=6.4, n_groups=3)
+    ic_css = fade_reveal_css(p, delay=4.4, dur=0.85, cls="ic")
 
     cells: list[tuple[int, int, int, int, int]] = []
     for px, py, role in pixel_border_coords(3, 3, W - 6, H - 6, cell=3, step=10):
         cells.append((px, py, 3, 3, 3 if role == 2 else (2 if role == 1 else 0)))
 
-    outlines, px_markup = _render_scattered_cells(
-        cells, pal, prefix=p, rng=rng, num_buckets=48, shimmer_ratio=0.07, n_shimmer=3
+    px_markup = render_oled_cells(
+        cells, pal, prefix=p, rng=rng, num_buckets=48, halo_pad=2, gold_indices={3}, shimmer_ratio=0.07, n_shimmer=3
     )
     path_d = ICON_PATHS[title]
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="100%" role="img" aria-label="{esc(title)} — {esc(sub)}">
-  <defs>
-    {crt_defs(f"ct-{key}", include_noise=False)}
-  </defs>
   <style>
     {boot_css}
     {sh_css}
     {ic_css}
     {reduced_motion_css()}
   </style>
-  {crt_backdrop(f"ct-{key}", W, H, border=True, noise=False)}
-  <g>{outlines}</g>
+  {crt_backdrop(f"ct-{key}", W, H)}
   {px_markup}
   <g class="{p}-ic reveal-static">
-    <rect x="12" y="12" width="34" height="34" fill="{BG_TILE}" stroke="{BORDER_MID}" stroke-width="1"/>
+    <rect x="12" y="12" width="34" height="34" fill="{BG_BLACK}" stroke="{BORDER_MID}" stroke-width="1"/>
     <g transform="translate(19, 19) scale(0.833)">
       <path d="{path_d}" fill="{accent}"/>
     </g>
@@ -1322,50 +1151,43 @@ def build_contact_badge(key: str, title: str, sub: str, accent: str, seed: int) 
 
 
 # ============================================================================
-# 12. FOOTER TERMINAL (920x132) — PIXEL-BOOT FIRST, THEN LOOPING PUSH TO 100% DONE
+# 12. FOOTER TERMINAL (920x132) — PURE OLED BOOT, ZERO FAINT OUTLINES AT t=0s
 # ============================================================================
 def build_footer_terminal() -> str:
     W, H = 920, 132
     rng = random.Random(919)
     pal = [RED_1, RED_3, RED_5, GOLD]
     num_buckets = 52
-    # Frame pixels boot randomly over 0.15s..4.8s
-    boot_css = pixel_boot_css("ftp", pal, num_buckets=num_buckets, t_start=0.15, t_span=4.65, cell_dur=0.62)
-    sh_css = shimmer_groups_css("ftp", post_boot_t=5.8, n_groups=4)
-    hdr_css = fade_reveal_css("ftp", delay=1.4, dur=0.9, cls="hdr")
+    boot_css = pixel_boot_css("ftp", pal, num_buckets=num_buckets, t_start=0.45, t_span=4.95, cell_dur=0.78)
+    sh_css = shimmer_groups_css("ftp", post_boot_t=6.4, n_groups=4)
+    hdr_css = fade_reveal_css("ftp", delay=2.4, dur=0.95, cls="hdr")
 
     cells: list[tuple[int, int, int, int, int]] = []
     for px, py, role in pixel_border_coords(6, 6, W - 12, H - 12, cell=4, step=14):
         cells.append((px, py, 4, 4, 3 if role == 2 else (2 if role == 1 else 0)))
 
-    outlines, px_markup = _render_scattered_cells(
-        cells, pal, prefix="ftp", rng=rng, num_buckets=num_buckets, shimmer_ratio=0.06, n_shimmer=4
-    )
-
-    # 46 discrete progress blocks:
-    # Phase 1 (0s..4.8s): faint 5% empty outlines on black; boxes randomly boot as dim crimson slots
-    # Phase 2 (starts t=4.8s, loops every 8.0s): smooth git push fill to 100% (12/12), done.
+    # Small OLED track pips along bar row (opacity 0 at t=0s, boot randomly with halo during 0.45..5.4s)
     blocks = 46
     bw = 15
     bgap = 4
-    bstep = bw + bgap  # 19px -> 870px (x=24..894)
+    bstep = bw + bgap
     start_x = 24
     bar_y = 86
-    loop_begin = 4.6
-    cycle = 8.0
+    for i in range(blocks):
+        bx = start_x + i * bstep
+        cells.append((bx + 6, bar_y + 6, 3, 3, 0))
 
-    # Random scatter boot order for the 46 empty progress boxes
-    slot_order = list(range(blocks))
-    rng.shuffle(slot_order)
+    px_markup = render_oled_cells(
+        cells, pal, prefix="ftp", rng=rng, num_buckets=num_buckets, halo_pad=2, gold_indices={3}, shimmer_ratio=0.06, n_shimmer=4
+    )
+
+    loop_begin = 5.4
+    cycle = 8.2
 
     bar_rects: list[str] = []
     for i in range(blocks):
         bx = start_x + i * bstep
-        # Scatter boot time during 0.4s..4.2s
-        b_delay = round(0.40 + (slot_order[i] / max(1, blocks - 1)) * 3.60, 2)
-
-        # Progress fill window inside the 8.0s loop (fills between t=1.2s and t=4.6s of each loop)
-        t_on = (1.2 + (i / blocks) * 3.4) / cycle
+        t_on = (1.2 + (i / blocks) * 3.5) / cycle
         t_spark = min(0.94, t_on + 0.025)
         t_settle = min(0.95, t_spark + 0.025)
         t_reset = 0.94
@@ -1376,19 +1198,26 @@ def build_footer_terminal() -> str:
         else:
             fill_done = RED_3 if i % 2 == 0 else RED_4
 
+        # Each active progress block starts completely invisible (opacity=0 at t=0s),
+        # pops on with its own soft halo square behind it during the push loop, and turns off on reset!
         bar_rects.append(f"""
-    <rect class="reveal-static" x="{bx}" y="{bar_y}" width="{bw}" height="16" fill="{RED_0}" opacity="0">
-      <animate attributeName="opacity" from="0" to="1" dur="0.45s" begin="{b_delay}s" fill="freeze"/>
+    <rect x="{bx - 2}" y="{bar_y - 2}" width="{bw + 4}" height="20" fill="{GOLD if i >= blocks - 3 else RED_5}" opacity="0">
+      <animate attributeName="opacity"
+        values="0;0;0.34;0.08;0"
+        keyTimes="0;{t_on:.4f};{t_spark:.4f};{min(0.93, t_settle + 0.04):.4f};1"
+        dur="{cycle}s" begin="{loop_begin}s" repeatCount="indefinite"/>
+    </rect>
+    <rect class="ft-bar-rm" x="{bx}" y="{bar_y}" width="{bw}" height="16" fill="{fill_done}" opacity="0">
+      <animate attributeName="opacity"
+        values="0;0;1;1;0;0"
+        keyTimes="0;{t_on:.4f};{t_spark:.4f};{t_reset:.4f};0.985;1"
+        dur="{cycle}s" begin="{loop_begin}s" repeatCount="indefinite"/>
       <animate attributeName="fill"
-        values="{EMBER_DARK};{RED_5};{FLASH_GOLD};{RED_2};{RED_0}"
-        keyTimes="0;0.28;0.50;0.75;1" dur="0.58s" begin="{b_delay}s" fill="freeze"/>
-      <animate attributeName="fill"
-        values="{RED_0};{RED_0};{FLASH_GOLD};{fill_done};{fill_done};{RED_0}"
+        values="{EMBER_DARK};{EMBER_DARK};{FLASH_HOT};{fill_done};{fill_done};{EMBER_DARK}"
         keyTimes="0;{t_on:.4f};{t_spark:.4f};{t_settle:.4f};{t_reset:.4f};1"
         dur="{cycle}s" begin="{loop_begin}s" repeatCount="indefinite"/>
     </rect>""")
 
-    # Non-overlapping discrete SMIL stages for "Writing objects" -> 100% (12/12), done.
     stages = [
         (0.00, 0.16, "Enumerating objects: 12, waiting..."),
         (0.16, 0.30, "Writing objects:  25% (3/12)"),
@@ -1415,12 +1244,8 @@ def build_footer_terminal() -> str:
             f"</text>"
         )
 
-    bar_pat = pixel_grid_pattern_def("ft-grid", start_x, bar_y, bw, 16, bstep, 18, stroke_opacity=0.07)
-
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="100%" role="img" aria-label="Terminal animation: git push origin main — Writing objects 100% (12/12), done.">
   <defs>
-    {crt_defs("ft", include_noise=False)}
-    {bar_pat}
     <clipPath id="ft-cmd-clip">
       <rect x="42" y="18" width="0" height="24">
         <animate attributeName="width" values="0;220;220;0" keyTimes="0;0.15;0.94;1" dur="{cycle}s" begin="{loop_begin}s" repeatCount="indefinite"/>
@@ -1435,17 +1260,13 @@ def build_footer_terminal() -> str:
     @keyframes ft-b {{ 0%, 49% {{ opacity: 1; }} 50%, 100% {{ opacity: 0; }} }}
     @media (prefers-reduced-motion: reduce) {{
       .ft-stage-rm {{ display: none !important; }}
-      .ft-done-rm {{ opacity: 1 !important; }}
+      .ft-done-rm, .ft-bar-rm {{ opacity: 1 !important; }}
       #ft-cmd-clip rect {{ width: 220px !important; }}
     }}
     {reduced_motion_css()}
   </style>
-  {crt_backdrop("ft", W, H, border=True, noise=False)}
-  <g>{outlines}</g>
+  {crt_backdrop("ft", W, H)}
   {px_markup}
-
-  <!-- Faint ~5% empty progress box outlines at t=0s -->
-  <rect x="{start_x}" y="{bar_y}" width="{blocks * bstep - bgap}" height="16" fill="url(#ft-grid)"/>
 
   <g class="ftp-hdr reveal-static">
     <text x="24" y="36" font-family="{FONT_MONO}" font-size="15" font-weight="700" fill="{RED_5}">$</text>
@@ -1458,15 +1279,13 @@ def build_footer_terminal() -> str:
     <text x="896" y="36" text-anchor="end" font-family="{FONT_MONO}" font-size="11.5" fill="{TEXT_MUTED}">branch: <tspan fill="{GOLD}">main</tspan></text>
   </g>
 
-  <!-- Boot status message before first push loop starts -->
   <text class="ft-stage-rm" x="24" y="66" font-family="{FONT_MONO}" font-size="12.5" fill="{TEXT_MUTED}" opacity="0">
     Booting push buffer...
-    <animate attributeName="opacity" calcMode="discrete" values="0;1;0" keyTimes="0;0.25;1" dur="{loop_begin}s" begin="0s" fill="freeze"/>
+    <animate attributeName="opacity" calcMode="discrete" values="0;1;0" keyTimes="0;0.45;1" dur="{loop_begin}s" begin="0s" fill="freeze"/>
   </text>
 
   {"".join(stage_texts)}
 
-  <!-- Segmented crimson/gold pixel progress blocks -->
   <g>
     {"".join(bar_rects)}
   </g>
@@ -1475,16 +1294,16 @@ def build_footer_terminal() -> str:
 
 def main() -> None:
     write_svg("hero.svg", build_hero())
-    write_svg("header-about.svg", build_header("hab", "about", "git log --graph", dur=7.2, delay=2.4))
-    write_svg("header-startup.svg", build_header("hsu", "startup", "cat ~/singularity-horizon/README", dur=7.8, delay=3.1))
-    write_svg("header-products.svg", build_header("hpd", "products", "ls ~/products", dur=8.1, delay=2.7))
-    write_svg("header-education.svg", build_header("hed", "education", "git log --oneline education", dur=7.5, delay=3.5))
-    write_svg("header-stack.svg", build_header("hst", "stack", "ls ~/stack | wc -l", dur=8.4, delay=2.9, count_tag="12"))
-    write_svg("header-builds.svg", build_header("hbd", "builds", "ls ~/builds", dur=7.9, delay=3.3))
-    write_svg("header-focus.svg", build_header("hfc", "focus", "cat ~/focus.md", dur=8.2, delay=2.6))
-    write_svg("header-projects.svg", build_header("hpr", "projects", "gh repo list --pinned", dur=7.6, delay=3.8))
-    write_svg("header-now.svg", build_header("hnw", "now", "date && cat ~/now.txt", dur=8.5, delay=3.0))
-    write_svg("header-contact.svg", build_header("hct", "contact", "./connect.sh --all", dur=8.0, delay=2.5))
+    write_svg("header-about.svg", build_header("hab", "about", "git log --graph", dur=7.2, delay=6.2))
+    write_svg("header-startup.svg", build_header("hsu", "startup", "cat ~/singularity-horizon/README", dur=7.8, delay=6.7))
+    write_svg("header-products.svg", build_header("hpd", "products", "ls ~/products", dur=8.1, delay=6.4))
+    write_svg("header-education.svg", build_header("hed", "education", "git log --oneline education", dur=7.5, delay=7.0))
+    write_svg("header-stack.svg", build_header("hst", "stack", "ls ~/stack | wc -l", dur=8.4, delay=6.5, count_tag="12"))
+    write_svg("header-builds.svg", build_header("hbd", "builds", "ls ~/builds", dur=7.9, delay=6.9))
+    write_svg("header-focus.svg", build_header("hfc", "focus", "cat ~/focus.md", dur=8.2, delay=6.3))
+    write_svg("header-projects.svg", build_header("hpr", "projects", "gh repo list --pinned", dur=7.6, delay=7.2))
+    write_svg("header-now.svg", build_header("hnw", "now", "date && cat ~/now.txt", dur=8.5, delay=6.6))
+    write_svg("header-contact.svg", build_header("hct", "contact", "./connect.sh --all", dur=8.0, delay=6.1))
 
     write_svg("about.svg", build_about())
     write_svg("startup.svg", build_startup())
@@ -1500,7 +1319,7 @@ def main() -> None:
     write_svg("contact-instagram.svg", build_contact_badge("ig", "Instagram", "profile", RED_5, seed=903))
     write_svg("contact-email.svg", build_contact_badge("em", "Email", "proton.me", GOLD_BRIGHT, seed=904))
     write_svg("footer-terminal.svg", build_footer_terminal())
-    print("All Stage B static crimson pixel-boot SVGs built and audited successfully.")
+    print("All OLED Stage B static SVGs built and audited successfully.")
 
 
 if __name__ == "__main__":
