@@ -3,15 +3,15 @@
 Generates all static-animated pure-OLED #000000 crimson/gold pixel-boot SVGs (v6 Elite) into /assets:
   - assets/hero.svg               (pure OLED #000000, scattered DEBAJIT + halos, delayed separate avatar, zero sweep lines)
   - assets/header-{about,startup,products,education,stack,builds,focus,projects,now,contact}.svg
-  - assets/about.svg              (git log --graph with pixel-block rail & LED halos)
+  - assets/about.svg              (positioning banner + git log --graph with LED halos)
   - assets/startup.svg            (SiHo company card + mini pixel org/ecosystem diagram)
   - assets/products.svg           (OrionHelix AI, ORION Core, Singularity Horizon Web)
-  - assets/education.svg          (LPU B.Tech CSE AI & ML 2025-2029, Year 1 of 4 OLED matrix + TODOs)
+  - assets/education.svg          (LPU B.Tech CSE AI & ML 2025-2029, Year 1 of 4 OLED matrix + interests)
   - assets/stack.svg              (12 OLED pixel-boot frames + crisp vector icons fading in LAST)
   - assets/builds.svg             (ORCA, ACS, SCHEMORA AI, CampVion — honest descriptions only)
   - assets/focus.svg              (non-numeric pixel-block focus tags: AI/ML, GenAI, Backend, Systems, 3D Web)
-  - assets/now.svg                (currently building terminal block with TODO placeholders)
-  - assets/contact-{github,linkedin,instagram,email}.svg
+  - assets/now.svg                (currently building terminal block — 4 active lines)
+  - assets/contact-{github,linkedin,instagram,email,portfolio}.svg
   - assets/footer-terminal.svg    (pure OLED boot + looping $ git push origin main to 100% (12/12), done.)
 """
 
@@ -59,22 +59,27 @@ from svg_core import (
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
 
-# TODO: Customize the 3 cycling hero taglines below and re-run `python scripts/build_static.py`
 HERO_TAGLINES = [
     "Founder & CEO @ Singularity Horizon Technologies",
-    "B.Tech CSE (AI & ML) // LPU 2025-2029",
-    "Building AI systems independently while studying",
+    "Building ORION HELIX AI, the Multiverse of Artificial Intelligence",
+    "B.Tech CSE (AI & ML) @ Lovely Professional University",
+    "AI Engineer | Full-Stack Developer | Independent Builder",
 ]
 
-# TODO: Customize your education coursework and research interests below
-EDUCATION_COURSEWORK_TODO = "TODO: add key coursework (e.g. DSA, OS, ML foundations)"
-EDUCATION_INTERESTS_TODO = "TODO: add research & engineering interests"
+POSITIONING_ROLE = "Debajit Goswami | Founder & CEO | AI Engineer | Technology Entrepreneur"
+POSITIONING_QUOTE = '"Building intelligent systems. Engineering ambitious ideas. Creating the future of technology."'
 
-# TODO: Update your active "now" items below and re-run `python scripts/build_static.py`
-NOW_ITEMS_TODO = [
-    ("01", "TODO: current OrionHelix AI / SiHo milestone"),
-    ("02", "TODO: current coursework or systems build in progress"),
-    ("03", "TODO: next open-source release or experiment"),
+EDUCATION_INTERESTS = (
+    "Generative AI & LLMs | AI Agents & Intelligent Systems | "
+    "Backend Engineering & Distributed Systems | 3D Web Technologies | "
+    "Full-Stack Development | Cybersecurity & Emerging Tech"
+)
+
+NOW_ITEMS = [
+    ("01", "ORION HELIX AI: generative AI platform under Singularity Horizon."),
+    ("02", "ORION Core / BLACK-WEB: my personal AI operating system."),
+    ("03", "CampVion: agentic AI assistant for multi-step campus service workflows."),
+    ("04", "Singularity Horizon Technologies: building an independent technology company and its future product ecosystem."),
 ]
 
 # Official 24x24 crisp inline vector SVG icon paths (zero external hosting, zero blue/green)
@@ -95,6 +100,7 @@ ICON_PATHS = {
     "LinkedIn": "M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z",
     "Instagram": "M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z",
     "Email": "M2 4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h20a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H2zm0 2h20l-10 6.5L2 6zm0 2.4V18h20V8.4l-9.45 6.14a1 1 0 0 1-1.1 0L2 8.4z",
+    "Portfolio": "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.93 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.987 7.987 0 0 1 5.08 16zm2.95-8H5.08a7.987 7.987 0 0 1 4.33-3.56A15.65 15.65 0 0 0 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2s.07-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z",
 }
 
 
@@ -230,11 +236,11 @@ def build_hero() -> str:
         n_shimmer=4,
     )
 
-    # Cycling tagline typing animation (starts at 2.9s after sparse OLED LEDs light up)
+    # Cycling tagline typing animation (starts at 2.9s; 11.8px bold guarantees all 4 lines fit inside 526px without clipping)
     slot = 4.5
     total_cycle = slot * len(HERO_TAGLINES)
-    tag_x = 348
-    tag_y = 225
+    tag_x = 344
+    tag_y = 224
     tag_groups: list[str] = []
     for idx, line in enumerate(HERO_TAGLINES):
         t0 = idx * slot
@@ -242,10 +248,10 @@ def build_hero() -> str:
         t_typed = (t0 + 1.25) / total_cycle
         t_hold = (t0 + 3.90) / total_cycle
         t_out = (t0 + 4.30) / total_cycle
-        line_w = round(len(line) * 8.2) + 12
+        line_w = min(528, round(len(line) * 7.35) + 12)
         tag_groups.append(f"""
     <clipPath id="hero-tl-clip-{idx}">
-      <rect x="{tag_x}" y="{tag_y - 16}" width="0" height="22">
+      <rect x="{tag_x}" y="{tag_y - 15}" width="0" height="21">
         <animate attributeName="width"
           values="0;0;{line_w};{line_w};0;0"
           keyTimes="0;{t_in:.4f};{t_typed:.4f};{t_hold:.4f};{t_out:.4f};1"
@@ -255,7 +261,7 @@ def build_hero() -> str:
 
     tag_texts = "".join(
         f'<g clip-path="url(#hero-tl-clip-{idx})">'
-        f'<text x="{tag_x}" y="{tag_y}" font-family="{FONT_MONO}" font-size="13.5" font-weight="700" fill="{TEXT_WHITE}">{esc(line)}</text>'
+        f'<text x="{tag_x}" y="{tag_y}" font-family="{FONT_MONO}" font-size="11.8" font-weight="700" fill="{TEXT_WHITE}">{esc(line)}</text>'
         f"</g>"
         for idx, line in enumerate(HERO_TAGLINES)
     )
@@ -264,7 +270,7 @@ def build_hero() -> str:
     cur_times: list[str] = []
     for idx, line in enumerate(HERO_TAGLINES):
         t0 = idx * slot
-        line_w = round(len(line) * 8.2) + 6
+        line_w = min(522, round(len(line) * 7.12) + 5)
         cur_vals.extend([str(tag_x), str(tag_x + line_w), str(tag_x + line_w), str(tag_x)])
         cur_times.extend([
             f"{t0 / total_cycle:.4f}",
@@ -338,7 +344,7 @@ def build_hero() -> str:
     .h-cur {{ animation: h-blink 0.95s steps(1, end) infinite; }}
     @keyframes h-blink {{ 0%, 49% {{ opacity: 1; }} 50%, 100% {{ opacity: 0; }} }}
     @media (prefers-reduced-motion: reduce) {{
-      #hero-tl-clip-0 rect {{ width: 420px !important; }}
+      #hero-tl-clip-0 rect {{ width: 520px !important; }}
     }}
     {reduced_motion_css()}
   </style>
@@ -421,10 +427,10 @@ def build_header(prefix: str, title: str, cmd: str, dur: float, delay: float, co
 
 
 # ============================================================================
-# 3. ABOUT — git log --graph (920x244, pure OLED #000000 + LED halos)
+# 3. ABOUT — positioning banner + git log --graph (920x298, pure OLED #000000)
 # ============================================================================
 def build_about() -> str:
-    W, H = 920, 244
+    W, H = 920, 298
     rng = random.Random(108)
     commits = [
         ("a7c4e1b", "(HEAD -> main)", "Founder & CEO of Singularity Horizon Technologies Pvt. Ltd.", "active", True),
@@ -439,18 +445,20 @@ def build_about() -> str:
     boot_css = pixel_boot_css("abp", pal, num_buckets=num_buckets, t_start=0.45, t_span=5.4, cell_dur=0.80)
     sh_css = shimmer_groups_css("abp", post_boot_t=7.0, n_groups=5)
     cl_css = cluster_glitch_css("abp", step_x=8, post_boot_t=8.6, n_clusters=1)
+    txt_css = fade_reveal_css("abp", delay=2.1, dur=1.0, cls="txt")
 
     cells: list[tuple[int, int, int, int, int]] = []
     for px, py, role in pixel_border_coords(6, 6, W - 12, H - 12, cell=4, step=14):
         cells.append((px, py, 4, 4, 3 if role == 2 else (2 if role == 1 else 0)))
+    cells.extend(pixel_divider_coords(28, 892, 68, w=5, h=2, step=11, gold_every=12))
 
-    ry = 36
-    while ry <= 204:
+    ry = 92
+    while ry <= 262:
         cells.append((28, ry, 4, 4, 1))
         ry += 8
 
     for idx, (_, _, _, _, is_head) in enumerate(commits):
-        cy = 40 + idx * 42
+        cy = 98 + idx * 42
         if is_head:
             for dy in (-6, -2, 2):
                 for dx in (-6, -2, 2):
@@ -469,8 +477,8 @@ def build_about() -> str:
     clips: list[str] = []
     rows: list[str] = []
     for idx, (hsh, tag, msg, meta, is_head) in enumerate(commits):
-        y = 44 + idx * 42
-        begin = round(2.2 + idx * 0.68, 2)
+        y = 102 + idx * 42
+        begin = round(2.3 + idx * 0.65, 2)
         clips.append(
             f'<clipPath id="ab-clip-{idx}">'
             f'<rect x="52" y="{y - 16}" width="0" height="24">'
@@ -488,7 +496,7 @@ def build_about() -> str:
     <text x="894" y="{y}" text-anchor="end" font-family="{FONT_MONO}" font-size="11.5" fill="{TEXT_MUTED}">{esc(meta)}</text>
   </g>""")
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="100%" role="img" aria-label="About Debajit styled as git log graph">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="100%" role="img" aria-label="About Debajit Goswami: positioning statement and git log graph">
   <defs>
     {"".join(clips)}
   </defs>
@@ -496,6 +504,7 @@ def build_about() -> str:
     {boot_css}
     {sh_css}
     {cl_css}
+    {txt_css}
     @media (prefers-reduced-motion: reduce) {{
       clipPath rect {{ width: 848px !important; }}
     }}
@@ -503,6 +512,10 @@ def build_about() -> str:
   </style>
   {crt_backdrop("ab", W, H)}
   {px_markup}
+  <g class="abp-txt reveal-static" font-family="{FONT_MONO}">
+    <text x="28" y="34" font-size="12.2" font-weight="700" fill="{GOLD}">{esc(POSITIONING_ROLE)}</text>
+    <text x="28" y="54" font-size="11.2" fill="{TEXT_WHITE}">{esc(POSITIONING_QUOTE)}</text>
+  </g>
   {"".join(rows)}
 </svg>"""
 
@@ -698,10 +711,10 @@ def build_products() -> str:
 
 
 # ============================================================================
-# 6. EDUCATION — git log --oneline education (920x218, PURE OLED #000000)
+# 6. EDUCATION — git log --oneline education (920x224, PURE OLED #000000)
 # ============================================================================
 def build_education() -> str:
-    W, H = 920, 218
+    W, H = 920, 224
     rng = random.Random(412)
     pal = [RED_1, RED_3, RED_4, RED_5, GOLD, GOLD_BRIGHT]
     num_buckets = 56
@@ -713,11 +726,11 @@ def build_education() -> str:
     cells: list[tuple[int, int, int, int, int]] = []
     for px, py, role in pixel_border_coords(6, 6, W - 12, H - 12, cell=4, step=14):
         cells.append((px, py, 4, 4, 4 if role == 2 else (3 if role == 1 else 0)))
-    cells.extend(pixel_divider_coords(28, 892, 48, w=5, h=2, step=11, gold_every=12))
-    cells.extend(pixel_divider_coords(28, 892, 142, w=5, h=2, step=11, gold_every=0))
+    cells.extend(pixel_divider_coords(28, 892, 62, w=5, h=2, step=11, gold_every=12))
+    cells.extend(pixel_divider_coords(28, 892, 148, w=5, h=2, step=11, gold_every=0))
 
-    # 4-year pixel timeline: Year 1 of 4 lit in OLED crimson/gold; Years 2-4 unlit dark OLED space with tiny corner pips
-    y_grid_top = 86
+    # 4-year pixel timeline: Year 1 of 4 lit in OLED crimson/gold; Years 2-4 quiet dark OLED ticks
+    y_grid_top = 96
     cell_s = 9
     cell_g = 2
     cstep = cell_s + cell_g
@@ -749,7 +762,6 @@ def build_education() -> str:
                         cidx = 1 if (c + r) % 2 == 0 else 2
                     cells.append((bx, by, cell_s, cell_s, cidx))
         else:
-            # Tiny quiet unlit slot markers (18x1 dot ticks at baseline so years 2-4 show scale after boot)
             for c in range(0, 18, 2):
                 cells.append((yx + c * cstep + 3, y_grid_top + 14, 3, 3, 0))
 
@@ -764,7 +776,11 @@ def build_education() -> str:
         cells, pal, prefix="edp", rng=rng, num_buckets=num_buckets, halo_pad=2, gold_indices={4, 5}, shimmer_ratio=0.07, n_shimmer=6, cluster_indices=cl_map
     )
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="100%" role="img" aria-label="Education: B.Tech CSE AI and ML at Lovely Professional University 2025-2029, Year 1 of 4">
+    interest_parts = EDUCATION_INTERESTS.split(" | ")
+    interest_line1 = " | ".join(interest_parts[:3])
+    interest_line2 = " | ".join(interest_parts[3:])
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="100%" role="img" aria-label="Education: B.Tech Computer Science and Engineering AI and ML at Lovely Professional University 2025-2029, Year 1 of 4">
   <style>
     {boot_css}
     {sh_css}
@@ -776,15 +792,17 @@ def build_education() -> str:
   {px_markup}
 
   <g class="edp-txt reveal-static" font-family="{FONT_MONO}">
-    <text x="28" y="36" font-size="14.5" font-weight="700" fill="{TEXT_WHITE}">B.Tech CSE (AI &amp; ML)  <tspan fill="{RED_5}">@</tspan>  <tspan fill="{GOLD}">Lovely Professional University</tspan></text>
-    <text x="892" y="36" text-anchor="end" font-size="12" font-weight="700" fill="{GOLD_BRIGHT}">2025 - 2029  [YR 1/4]</text>
+    <text x="28" y="34" font-size="13.5" font-weight="700" fill="{TEXT_WHITE}">B.Tech Computer Science and Engineering (AI &amp; ML)</text>
+    <text x="892" y="34" text-anchor="end" font-size="12" font-weight="700" fill="{GOLD_BRIGHT}">2025-2029  [YR 1/4]</text>
+    <text x="28" y="52" font-size="11.5" fill="{GOLD}">Lovely Professional University</text>
   </g>
 
   {"".join(year_txt)}
 
-  <g class="edp-txt reveal-static" font-family="{FONT_MONO}" font-size="11.5">
-    <text x="28" y="166"><tspan fill="{RED_5}" font-weight="700">COURSEWORK </tspan><tspan fill="{TEXT_MUTED}">[{esc(EDUCATION_COURSEWORK_TODO)}]</tspan></text>
-    <text x="28" y="190"><tspan fill="{GOLD}" font-weight="700">INTERESTS  </tspan><tspan fill="{TEXT_MUTED}">[{esc(EDUCATION_INTERESTS_TODO)}]</tspan></text>
+  <g class="edp-txt reveal-static" font-family="{FONT_MONO}" font-size="11">
+    <text x="28" y="174" fill="{GOLD}" font-weight="700">INTERESTS</text>
+    <text x="108" y="174" fill="{TEXT_SOFT}">{esc(interest_line1)}</text>
+    <text x="108" y="194" fill="{TEXT_SOFT}">{esc(interest_line2)}</text>
   </g>
 </svg>"""
 
@@ -1059,10 +1077,10 @@ def build_focus() -> str:
 
 
 # ============================================================================
-# 10. NOW — date && cat ~/now.txt (920x178, PURE OLED #000000)
+# 10. NOW — date && cat ~/now.txt (920x212, PURE OLED #000000)
 # ============================================================================
 def build_now() -> str:
-    W, H = 920, 178
+    W, H = 920, 212
     rng = random.Random(841)
     pal = [RED_1, RED_3, RED_5, GOLD]
     num_buckets = 48
@@ -1073,26 +1091,26 @@ def build_now() -> str:
     cells: list[tuple[int, int, int, int, int]] = []
     for px, py, role in pixel_border_coords(6, 6, W - 12, H - 12, cell=4, step=14):
         cells.append((px, py, 4, 4, 3 if role == 2 else (2 if role == 1 else 0)))
-    cells.extend(pixel_divider_coords(28, 892, 50, w=4, h=2, step=11, gold_every=10))
+    cells.extend(pixel_divider_coords(24, 896, 50, w=4, h=2, step=11, gold_every=10))
 
     rows_svg: list[str] = []
-    for idx, (num, text) in enumerate(NOW_ITEMS_TODO):
-        ry = 78 + idx * 34
-        cells.append((28, ry - 10, 4, 4, 2))
-        cells.append((34, ry - 10, 4, 4, 3))
-        cells.append((28, ry - 4, 4, 4, 1))
-        cells.append((34, ry - 4, 4, 4, 2))
+    for idx, (num, text) in enumerate(NOW_ITEMS):
+        ry = 80 + idx * 32
+        cells.append((24, ry - 10, 4, 4, 2))
+        cells.append((30, ry - 10, 4, 4, 3))
+        cells.append((24, ry - 4, 4, 4, 1))
+        cells.append((30, ry - 4, 4, 4, 2))
         rows_svg.append(
-            f'<text x="52" y="{ry}" font-family="{FONT_MONO}" font-size="13">'
-            f'<tspan fill="{GOLD}" font-weight="700">[{num}]</tspan>  '
-            f'<tspan fill="{TEXT_SOFT}">{esc(text)}</tspan></text>'
+            f'<text x="46" y="{ry}" font-family="{FONT_MONO}" font-size="11.2">'
+            f'<tspan fill="{GOLD}" font-weight="700">[{num}]</tspan> '
+            f'<tspan fill="{TEXT_WHITE}">{esc(text)}</tspan></text>'
         )
 
     px_markup = render_oled_cells(
         cells, pal, prefix="nwp", rng=rng, num_buckets=num_buckets, halo_pad=2, gold_indices={3}, shimmer_ratio=0.06, n_shimmer=4
     )
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="100%" role="img" aria-label="Currently building now list with editable TODO items">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="100%" role="img" aria-label="Currently building: ORION HELIX AI, ORION Core BLACK-WEB, CampVion, and Singularity Horizon Technologies">
   <style>
     {boot_css}
     {sh_css}
@@ -1103,18 +1121,18 @@ def build_now() -> str:
   {px_markup}
 
   <g class="nwp-txt reveal-static" font-family="{FONT_MONO}">
-    <text x="28" y="38" font-size="12" fill="{TEXT_MUTED}">$ currently_building  //  <tspan fill="{RED_5}">ACTIVE LOG</tspan></text>
-    <text x="892" y="38" text-anchor="end" font-size="11" fill="{GOLD}">edit in scripts/build_static.py</text>
+    <text x="24" y="38" font-size="12" fill="{TEXT_MUTED}">$ currently_building  //  <tspan fill="{RED_5}">ACTIVE LOG</tspan></text>
+    <text x="896" y="38" text-anchor="end" font-size="11" fill="{GOLD}">@debajit-ai // status: active</text>
     {"".join(rows_svg)}
   </g>
 </svg>"""
 
 
 # ============================================================================
-# 11. CONTACT PIXEL BADGES (210x58, PURE OLED #000000 + CRISP VECTOR ICON)
+# 11. CONTACT PIXEL BADGES (238x60, PURE OLED #000000 + CRISP VECTOR ICON)
 # ============================================================================
 def build_contact_badge(key: str, title: str, sub: str, accent: str, seed: int) -> str:
-    W, H = 210, 58
+    W, H = 238, 60
     rng = random.Random(seed)
     pal = [RED_1, RED_3, RED_5, GOLD]
     p = f"c{key}"
@@ -1130,6 +1148,7 @@ def build_contact_badge(key: str, title: str, sub: str, accent: str, seed: int) 
         cells, pal, prefix=p, rng=rng, num_buckets=48, halo_pad=2, gold_indices={3}, shimmer_ratio=0.07, n_shimmer=3
     )
     path_d = ICON_PATHS[title]
+    sub_size = "9.5" if len(sub) >= 20 else "10.5"
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="100%" role="img" aria-label="{esc(title)} — {esc(sub)}">
   <style>
     {boot_css}
@@ -1140,12 +1159,12 @@ def build_contact_badge(key: str, title: str, sub: str, accent: str, seed: int) 
   {crt_backdrop(f"ct-{key}", W, H)}
   {px_markup}
   <g class="{p}-ic reveal-static">
-    <rect x="12" y="12" width="34" height="34" fill="{BG_BLACK}" stroke="{BORDER_MID}" stroke-width="1"/>
-    <g transform="translate(19, 19) scale(0.833)">
+    <rect x="12" y="13" width="34" height="34" fill="{BG_BLACK}" stroke="{BORDER_MID}" stroke-width="1"/>
+    <g transform="translate(19, 20) scale(0.833)">
       <path d="{path_d}" fill="{accent}"/>
     </g>
-    <text x="58" y="28" font-family="{FONT_MONO}" font-size="13.5" font-weight="700" fill="{TEXT_WHITE}">{esc(title)}</text>
-    <text x="58" y="44" font-family="{FONT_MONO}" font-size="10.5" fill="{GOLD if accent == RED_5 else RED_5}">{esc(sub)}</text>
+    <text x="56" y="28" font-family="{FONT_MONO}" font-size="13.5" font-weight="700" fill="{TEXT_WHITE}">{esc(title)}</text>
+    <text x="56" y="45" font-family="{FONT_MONO}" font-size="{sub_size}" fill="{GOLD if accent == RED_5 else RED_5}">{esc(sub)}</text>
   </g>
 </svg>"""
 
@@ -1315,11 +1334,12 @@ def main() -> None:
     write_svg("now.svg", build_now())
 
     write_svg("contact-github.svg", build_contact_badge("gh", "GitHub", "@debajit-ai", TEXT_WHITE, seed=901))
-    write_svg("contact-linkedin.svg", build_contact_badge("li", "LinkedIn", "connect", GOLD, seed=902))
-    write_svg("contact-instagram.svg", build_contact_badge("ig", "Instagram", "profile", RED_5, seed=903))
+    write_svg("contact-linkedin.svg", build_contact_badge("li", "LinkedIn", "debajit-goswami", GOLD, seed=902))
+    write_svg("contact-instagram.svg", build_contact_badge("ig", "Instagram", "@singularity_debajit.ai", RED_5, seed=903))
     write_svg("contact-email.svg", build_contact_badge("em", "Email", "proton.me", GOLD_BRIGHT, seed=904))
+    write_svg("contact-portfolio.svg", build_contact_badge("pf", "Portfolio", "debajit-goswami.vercel.app", GOLD, seed=905))
     write_svg("footer-terminal.svg", build_footer_terminal())
-    print("All OLED Stage B static SVGs built and audited successfully.")
+    print("All OLED static SVGs built and audited successfully.")
 
 
 if __name__ == "__main__":

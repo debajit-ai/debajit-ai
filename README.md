@@ -1,12 +1,11 @@
 <div align="center">
 
-<!-- TODO: Customize the cycling hero taglines in scripts/build_static.py (HERO_TAGLINES) and run `python scripts/build_static.py` -->
-<img src="assets/hero.svg" alt="DEBAJIT — OLED crimson pixel-block hero banner with delayed portrait and cycling tagline" width="100%" />
+<img src="assets/hero.svg" alt="DEBAJIT — OLED crimson pixel-block hero banner with delayed portrait and cycling taglines" width="100%" />
 
 <br />
 
 <img src="assets/header-about.svg" alt="about — git log --graph" width="100%" />
-<img src="assets/about.svg" alt="Debajit profile timeline rendered as git log --graph" width="100%" />
+<img src="assets/about.svg" alt="Debajit Goswami positioning statement and profile timeline rendered as git log --graph" width="100%" />
 
 <br />
 
@@ -20,13 +19,11 @@
 
 <br />
 
-<!-- TODO: Update your coursework and interests in scripts/build_static.py (EDUCATION_COURSEWORK_TODO, EDUCATION_INTERESTS_TODO) -->
 <img src="assets/header-education.svg" alt="education — git log --oneline education" width="100%" />
-<img src="assets/education.svg" alt="Education: B.Tech CSE (AI and ML) at Lovely Professional University 2025-2029, Year 1 of 4 progress matrix" width="100%" />
+<img src="assets/education.svg" alt="Education: B.Tech Computer Science and Engineering (AI and ML) at Lovely Professional University 2025-2029, Year 1 of 4 timeline and technical interests" width="100%" />
 
 <br />
 
-<!-- TODO: Confirm or update the 12 stack tiles in scripts/build_static.py -->
 <img src="assets/header-stack.svg" alt="stack — ls ~/stack | wc -l" width="100%" />
 <img src="assets/stack.svg" alt="Tech stack tiles: Python, JavaScript, TypeScript, React, Vite, Three.js, Node.js, Tailwind, Git, PyTorch, TensorFlow, Hugging Face" width="100%" />
 
@@ -72,16 +69,14 @@
 
 <br />
 
-<!-- TODO: Update active items in scripts/build_static.py (NOW_ITEMS_TODO) and re-run `python scripts/build_static.py` -->
 <img src="assets/header-now.svg" alt="now — date && cat ~/now.txt" width="100%" />
-<img src="assets/now.svg" alt="Currently building now terminal block with TODO placeholders" width="100%" />
+<img src="assets/now.svg" alt="Currently building: ORION HELIX AI, ORION Core / BLACK-WEB, CampVion, and Singularity Horizon Technologies" width="100%" />
 
 <br />
 
 <img src="assets/header-contact.svg" alt="contact — ./connect.sh --all" width="100%" />
 
-<!-- TODO: Replace the LinkedIn and Instagram placeholder URLs below before pushing -->
-<p align="center"><a href="https://github.com/debajit-ai"><img src="assets/contact-github.svg" alt="GitHub — debajit-ai" width="160" /></a> <a href="https://linkedin.com/in/TODO-YOUR-LINKEDIN"><img src="assets/contact-linkedin.svg" alt="LinkedIn — TODO add profile link" width="160" /></a> <a href="https://instagram.com/TODO-YOUR-INSTAGRAM"><img src="assets/contact-instagram.svg" alt="Instagram — TODO add profile link" width="160" /></a> <a href="mailto:debajit.singularity@proton.me"><img src="assets/contact-email.svg" alt="Email — debajit.singularity@proton.me" width="160" /></a></p>
+<p align="center"><a href="https://github.com/debajit-ai"><img src="assets/contact-github.svg" alt="GitHub — debajit-ai" width="162" /></a> <a href="https://www.linkedin.com/in/debajit-goswami-363a8b317/"><img src="assets/contact-linkedin.svg" alt="LinkedIn — debajit-goswami" width="162" /></a> <a href="https://www.instagram.com/singularity_debajit.ai/"><img src="assets/contact-instagram.svg" alt="Instagram — @singularity_debajit.ai" width="162" /></a> <a href="mailto:debajit.singularity@proton.me"><img src="assets/contact-email.svg" alt="Email — debajit.singularity@proton.me" width="162" /></a> <a href="https://debajit-goswami.vercel.app/"><img src="assets/contact-portfolio.svg" alt="Portfolio — debajit-goswami.vercel.app" width="162" /></a></p>
 
 <br />
 
