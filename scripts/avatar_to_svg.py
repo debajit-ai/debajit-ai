@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """
-Converts assets/avatar-source.jpg into a pure-black crimson/gold pixel-mosaic SVG (v6 Elite)
+Converts assets/avatar-source.jpg into a pure-OLED #000000 crimson/gold pixel-mosaic SVG (v6 Elite)
 using Pillow (no external dependencies beyond Pillow).
 
-Motion sequence:
-  - Starts completely black (invisible pixels) while the rest of the hero boots (~3s delay in hero.svg)
-  - Individual pixels ignite in truly random scattered order across the whole portrait over ~6-8s,
-    building slowly from dark ember red into the 10-step crimson mosaic
-  - Final touch: eyes and glasses edges (detected via spatial eye-band + local edge contrast)
-    light up LAST with a slightly brighter crimson-white / royal-gold flash
-  - Post-boot: ~6% random pixels slowly pulse/flicker + tiny cluster micro-glitch every ~9s
+OLED motion sequence:
+  - Starts 100% pure black (#000000, opacity: 0 on all unlit pixels, ZERO faint outlines)
+  - Separate delayed start (~3.1s after hero begins booting) inside hero.svg
+  - Pixels ignite individually in truly random scattered order over ~6-8s with a soft
+    low-opacity halo square behind each LED as it turns on, settling crisply to its final shade
+  - Final touch: eyes & glasses edges ignite LAST with a slightly brighter crimson-white/gold flash + halo
+  - Post-boot: ~6% subtle individual flicker + 2 tiny localized cluster micro-glitches
 """
 
 from collections import deque
@@ -154,11 +154,10 @@ def extract_mosaic_cells(
     p_hi = fg_lumas[int(len(fg_lumas) * 0.99)]
     span = max(1.0, p_hi - p_lo)
 
-    # Compute eye/glasses band edge threshold dynamically (rows 15..22, cols 15..35 on 44x44 grid)
-    r_lo = round(grid_n * 0.34)  # ~15
-    r_hi = round(grid_n * 0.50)  # ~22
-    c_lo = round(grid_n * 0.34)  # ~15
-    c_hi = round(grid_n * 0.80)  # ~35
+    r_lo = round(grid_n * 0.34)
+    r_hi = round(grid_n * 0.50)
+    c_lo = round(grid_n * 0.34)
+    c_hi = round(grid_n * 0.80)
 
     band_edges = sorted(
         e for c, r, _, _, e in cell_info if r_lo <= r <= r_hi and c_lo <= c <= c_hi
@@ -186,7 +185,7 @@ def extract_mosaic_cells(
         is_eye_edge = in_eye_band and (
             avg_e >= edge_thresh
             or (in_pupil_zone and idx <= 2)
-            or (in_eye_band and idx >= 8)  # bright glasses rim specular highlights
+            or (in_eye_band and idx >= 8)
         )
         cells.append((col, row, idx, opacity, is_eye_edge))
 
@@ -201,50 +200,55 @@ def render_avatar_blocks(
     gap: int = 1,
     prefix: str = "av",
     seed: int = 55,
-    start_delay: float = 3.0,
-    body_span: float = 6.2,
-    eye_start: float = 8.9,
+    start_delay: float = 3.1,
+    body_span: float = 5.9,
+    eye_start: float = 8.7,
     eye_span: float = 1.2,
+    halo_pad: int = 2,
 ) -> tuple[str, str]:
     """
-    Returns (css, svg_markup) for embedding the delayed pixel-boot portrait mosaic.
-    - Starts completely black (zero visible pixels until start_delay)
-    - Random-order ember -> warm glow -> crimson settle over body_span (~6.2s)
-    - Eyes & glasses edges ignite last (eye_start .. eye_start + eye_span) with a brighter flash
-    - Post-boot: ~6% slow shimmer + 2 tiny localized cluster micro-glitches
+    Returns (css, svg_markup) for the pure-OLED delayed pixel portrait:
+      - Zero outlines, opacity: 0 until start_delay (~3.1s in hero.svg)
+      - Each LED gets a small soft square halo behind it (peaks softly on ignition, fades to 0 on settle)
+      - Random scatter ignition over ~6s, with eyes/glasses edges flashing slightly brighter LAST
+      - Post-boot ~6% calm pixel flicker + 2 tiny localized cluster micro-glitches
     """
     rng = random.Random(seed)
     step = cell_size + gap
+    halo_size = cell_size + 2 * halo_pad
     num_body_buckets = 56
     num_eye_buckets = 12
     post_boot_t = round(eye_start + eye_span + 1.0, 2)
 
-    # CSS: body ember boot keyframes + brighter eye/glasses finale boot keyframes + delay buckets
     css_lines: list[str] = [
-        f".{prefix}-px {{ opacity: 0; animation-duration: 0.72s; "
+        f".{prefix}-px {{ opacity: 0; animation-duration: 0.78s; "
         f"animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1); animation-fill-mode: forwards; }}",
-        f".{prefix}-epx {{ opacity: 0; animation-duration: 0.76s; "
+        f".{prefix}-epx {{ opacity: 0; animation-duration: 0.84s; "
         f"animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1); animation-fill-mode: forwards; }}",
+        f".{prefix}-hl {{ opacity: 0; fill: {RED_5}; animation-name: {prefix}-hk; animation-duration: 0.78s; "
+        f"animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1); animation-fill-mode: forwards; }}",
+        f".{prefix}-ehl {{ opacity: 0; fill: {GOLD}; animation-name: {prefix}-ehk; animation-duration: 0.84s; "
+        f"animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1); animation-fill-mode: forwards; }}",
+        f"@keyframes {prefix}-hk {{ 0%{{opacity:0}} 26%{{opacity:0.22}} 44%{{opacity:0.30}} 75%{{opacity:0.10}} 100%{{opacity:0}} }}",
+        f"@keyframes {prefix}-ehk {{ 0%{{opacity:0}} 24%{{opacity:0.28}} 42%{{opacity:0.42}} 75%{{opacity:0.14}} 100%{{opacity:0}} }}",
     ]
 
     for i, final_hex in enumerate(AVATAR_PALETTE):
-        # Portrait body pixels: invisible -> dark ember -> subtle hot crimson spark -> final shade
         spark = "#ff7a8a" if i >= 5 else "#cc1635"
-        css_lines.append(f".{prefix}-c{i}{{animation-name:{prefix}-k{i}}}")
+        css_lines.append(f".{prefix}-c{i}{{fill:{final_hex};animation-name:{prefix}-k{i}}}")
         css_lines.append(
             f"@keyframes {prefix}-k{i}{{"
             f"0%{{opacity:0;fill:#220007}}"
-            f"26%{{opacity:0.58;fill:{EMBER_DARK}}}"
-            f"52%{{opacity:1;fill:{spark}}}"
+            f"25%{{opacity:0.58;fill:{EMBER_DARK}}}"
+            f"50%{{opacity:1;fill:{spark}}}"
             f"100%{{opacity:1;fill:{final_hex}}}"
             f"}}"
         )
-        # Eyes & glasses edges: invisible -> ember -> brighter crimson-white / gold flash -> final shade
-        css_lines.append(f".{prefix}-e{i}{{animation-name:{prefix}-ek{i}}}")
+        css_lines.append(f".{prefix}-e{i}{{fill:{final_hex};animation-name:{prefix}-ek{i}}}")
         css_lines.append(
             f"@keyframes {prefix}-ek{i}{{"
             f"0%{{opacity:0;fill:{EMBER_DARK}}}"
-            f"18%{{opacity:0.75;fill:{EMBER_MID}}}"
+            f"20%{{opacity:0.75;fill:{EMBER_MID}}}"
             f"42%{{opacity:1;fill:{FLASH_HOT}}}"
             f"64%{{opacity:1;fill:{FLASH_GOLD}}}"
             f"100%{{opacity:1;fill:{final_hex}}}"
@@ -262,7 +266,6 @@ def render_avatar_blocks(
     css_lines.append(shimmer_groups_css(prefix, post_boot_t=post_boot_t, n_groups=6))
     css_lines.append(cluster_glitch_css(prefix, step_x=step, post_boot_t=round(post_boot_t + 1.2, 2), n_clusters=2))
 
-    # Pick 2 tiny localized glitch clusters (4-5 adjacent pixels each, non-eye body pixels)
     body_indices = [i for i, c in enumerate(cells) if not c[4]]
     cluster_map: dict[int, int] = {}
     cluster_anchors = [(20, 26), (28, 32)]
@@ -274,13 +277,14 @@ def render_avatar_blocks(
         for idx in near[:5]:
             cluster_map[idx] = cid
 
-    # ~6% random pixels pulse gently after boot (excluding cluster glitch cells)
     shimmer_pool = [i for i in range(len(cells)) if i not in cluster_map]
     shimmer_count = max(12, int(len(cells) * 0.06))
     shimmer_set = set(rng.sample(shimmer_pool, min(shimmer_count, len(shimmer_pool))))
 
+    halo_rects: list[str] = []
     normal_rects: list[str] = []
     sh_groups: dict[int, list[str]] = {k: [] for k in range(6)}
+    cl_halos: dict[int, list[str]] = {0: [], 1: []}
     cl_groups: dict[int, list[str]] = {0: [], 1: []}
     cl_ghost_r: dict[int, list[str]] = {0: [], 1: []}
     cl_ghost_g: dict[int, list[str]] = {0: [], 1: []}
@@ -288,40 +292,47 @@ def render_avatar_blocks(
     for idx, (col, row, cidx, op, is_eye_edge) in enumerate(cells):
         x = origin_x + col * step
         y = origin_y + row * step
-        fill = AVATAR_PALETTE[cidx]
         op_attr = f' fill-opacity="{op}"' if op < 1.0 else ""
 
         if is_eye_edge:
             eb = rng.randrange(num_eye_buckets)
             cls = f"{prefix}-epx {prefix}-e{cidx} {prefix}-ed{eb}"
+            hcls = f"{prefix}-ehl {prefix}-ed{eb}"
         else:
             b = rng.randrange(num_body_buckets)
             cls = f"{prefix}-px {prefix}-c{cidx} {prefix}-d{b}"
+            hcls = f"{prefix}-hl {prefix}-d{b}"
 
-        rect_s = f'<rect class="{cls}" x="{x}" y="{y}" width="{cell_size}" height="{cell_size}" fill="{fill}"{op_attr}/>'
+        halo_s = f'<rect class="{hcls}" x="{x - halo_pad}" y="{y - halo_pad}" width="{halo_size}" height="{halo_size}"/>'
+        rect_s = f'<rect class="{cls}" x="{x}" y="{y}" width="{cell_size}" height="{cell_size}"{op_attr}/>'
 
         if idx in cluster_map:
             cid = cluster_map[idx]
+            cl_halos[cid].append(halo_s)
             cl_groups[cid].append(rect_s)
             cl_ghost_r[cid].append(f'<rect x="{x}" y="{y}" width="{cell_size}" height="{cell_size}" fill="{RED_5}"/>')
             cl_ghost_g[cid].append(f'<rect x="{x}" y="{y}" width="{cell_size}" height="{cell_size}" fill="{GOLD}"/>')
         elif idx in shimmer_set:
+            halo_rects.append(halo_s)
             sh_groups[idx % 6].append(rect_s)
         else:
+            halo_rects.append(halo_s)
             normal_rects.append(rect_s)
 
-    parts: list[str] = [f"<g>\n      " + "\n      ".join(normal_rects) + "\n    </g>"]
+    parts: list[str] = [
+        '<g class="oled-halo">' + "".join(halo_rects) + "</g>",
+    ]
+    for cid in range(2):
+        if cl_halos[cid]:
+            parts.append(f'<g class="oled-halo {prefix}-cl{cid}">' + "".join(cl_halos[cid]) + "</g>")
+    parts.append("<g>" + "".join(normal_rects) + "</g>")
     for k in range(6):
         if sh_groups[k]:
-            parts.append(f'<g class="{prefix}-sh{k}">\n      ' + "\n      ".join(sh_groups[k]) + "\n    </g>")
+            parts.append(f'<g class="{prefix}-sh{k}">' + "".join(sh_groups[k]) + "</g>")
     for cid in range(2):
         if cl_groups[cid]:
-            parts.append(
-                f'<g class="glitch-ghost {prefix}-cl{cid}-r">' + "".join(cl_ghost_r[cid]) + "</g>"
-            )
-            parts.append(
-                f'<g class="glitch-ghost {prefix}-cl{cid}-g">' + "".join(cl_ghost_g[cid]) + "</g>"
-            )
+            parts.append(f'<g class="glitch-ghost {prefix}-cl{cid}-r">' + "".join(cl_ghost_r[cid]) + "</g>")
+            parts.append(f'<g class="glitch-ghost {prefix}-cl{cid}-g">' + "".join(cl_ghost_g[cid]) + "</g>")
             parts.append(f'<g class="{prefix}-cl{cid}">' + "".join(cl_groups[cid]) + "</g>")
 
     return "\n    ".join(css_lines), "\n    ".join(parts)
@@ -347,9 +358,9 @@ def build_standalone_avatar_svg(
         cell_size=cell_size,
         gap=gap,
         prefix="av",
-        start_delay=0.25,
-        body_span=5.8,
-        eye_start=5.6,
+        start_delay=0.35,
+        body_span=5.7,
+        eye_start=5.5,
         eye_span=1.1,
     )
 
@@ -361,7 +372,7 @@ def build_standalone_avatar_svg(
     {av_css}
     {reduced_motion_css()}
   </style>
-  {crt_backdrop("av", size, size, border=True, noise=False)}
+  {crt_backdrop("av", size, size)}
   <g>
     {av_markup}
   </g>
