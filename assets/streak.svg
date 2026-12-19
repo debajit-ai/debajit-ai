@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 236" width="100%" role="img" aria-label="OLED contribution heatmap wall: 765 contributions, 1 day current streak, 44 day longest streak">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 236" width="100%" role="img" aria-label="OLED contribution heatmap wall: 765 contributions, 0 day current streak, 44 day longest streak">
   <style>
     
     .strkb-px { opacity: 0; animation-duration: 0.76s; animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1); animation-fill-mode: forwards; }
@@ -288,9 +288,9 @@
       <text x="0" y="0" font-size="22" font-weight="700" fill="#ff1f3d">765</text>
       <text x="0" y="16" font-size="10.5" fill="#7d6b6f">contributions this year</text>
 
-      <text x="0" y="50" font-size="18" font-weight="700" fill="#e8e8e8">1 day</text>
+      <text x="0" y="50" font-size="18" font-weight="700" fill="#d4af37">0 days</text>
       <text x="0" y="66" font-size="10.5" fill="#7d6b6f">current streak</text>
-      <text x="0" y="80" font-size="9.5" fill="#8a6d1c">Dec 17 - Dec 17</text>
+      <text x="0" y="80" font-size="9.5" fill="#8a6d1c">awaiting next push</text>
 
       <text x="0" y="112" font-size="18" font-weight="700" fill="#e8e8e8">44 days</text>
       <text x="0" y="128" font-size="10.5" fill="#7d6b6f">longest streak</text>
